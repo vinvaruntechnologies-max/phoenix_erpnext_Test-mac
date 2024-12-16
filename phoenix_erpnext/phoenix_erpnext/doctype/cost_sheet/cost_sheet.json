@@ -5,17 +5,123 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_ou2w"
+  "cost_sheet_no",
+  "cost_sheet_name",
+  "cost_sheet_date",
+  "item",
+  "batch_size",
+  "alternate_batch_size",
+  "type_of_formulation",
+  "average_weight__fill_weight__fill_volume",
+  "no_of_unit_per_pack",
+  "pack_style",
+  "column_break_nqok",
+  "customer_name",
+  "customer_location",
+  "section_break_dbgw",
+  "raw_materials",
+  "packing_materials"
  ],
  "fields": [
   {
-   "fieldname": "section_break_ou2w",
+   "fieldname": "cost_sheet_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cost Sheet Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_sheet_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cost Sheet No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_sheet_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Cost Sheet Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Finished Product\"]]",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Link",
+   "label": "Customer Name",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer_name.customer_primary_address",
+   "fieldname": "customer_location",
+   "fieldtype": "Data",
+   "label": "Customer Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_size",
+   "fieldtype": "Float",
+   "label": "Batch Size",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_nqok",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "alternate_batch_size",
+   "fieldtype": "Float",
+   "label": "Alternate Batch Size"
+  },
+  {
+   "fieldname": "type_of_formulation",
+   "fieldtype": "Select",
+   "label": "Type Of Formulation"
+  },
+  {
+   "fieldname": "average_weight__fill_weight__fill_volume",
+   "fieldtype": "Select",
+   "label": "Average Weight / Fill Weight / FIll Volume"
+  },
+  {
+   "fieldname": "no_of_unit_per_pack",
+   "fieldtype": "Data",
+   "label": "No of Unit Per Pack"
+  },
+  {
+   "fieldname": "pack_style",
+   "fieldtype": "Data",
+   "label": "Pack Style"
+  },
+  {
+   "fieldname": "section_break_dbgw",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "raw_materials",
+   "fieldtype": "Table",
+   "label": "Raw Materials",
+   "options": "BOM Item"
+  },
+  {
+   "fieldname": "packing_materials",
+   "fieldtype": "Table",
+   "label": "Packing Materials",
+   "options": "BOM Item"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-16 17:40:43.478303",
+ "modified": "2024-12-16 19:02:36.999124",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

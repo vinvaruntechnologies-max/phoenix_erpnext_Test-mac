@@ -2,7 +2,7 @@ app_name = "phoenix_erpnext"
 app_title = "Phoenix Erpnext"
 app_publisher = "Navin R C"
 app_description = "Customizations for Phoenix Erpnext"
-app_email = "navinrc98@icloud.com"
+app_email = "navinrc98@gmail.com"
 app_license = "mit"
 
 # Apps

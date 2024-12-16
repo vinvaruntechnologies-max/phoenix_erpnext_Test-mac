@@ -1,7 +1,7 @@
 [project]
 name = "phoenix_erpnext"
 authors = [
-    { name = "Navin R C", email = "navinrc98@icloud.com"}
+    { name = "Navin R C", email = "navinrc98@gmail.com"}
 ]
 description = "Customizations for Phoenix Erpnext"
 requires-python = ">=3.10"

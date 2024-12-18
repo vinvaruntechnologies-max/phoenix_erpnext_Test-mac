@@ -19,17 +19,36 @@ frappe.ui.form.on("Cost Sheet", {
     });
   },
   retrieve_from_bom(frm) {
-    if(frm.doc.item =="") {
+    console.log("Item", frm.doc.item)
+    if(!frm.doc.item) {
       frappe.msgprint(__("Select an item first"));
     }
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
-    frappe.c
+    frappe.call({
+      method: "frappe.client.get_list",
+      args: {
+        doctype: "BOM",
+        filters: {
+          "custom_for_costing_only": "Yes",
+          "item": frm.doc.item
+        },
+        fields: ["name", "custom_bom_no", "custom_for_costing_only", "custom_is_packing_bom"],
+        as_list: true  // Return the results as a list
+      },
+      callback: function(response) {
+        if (response.message) {
+          // Handle the response here
+          console.log('BOM fetched>>>>>>>>',JSON.stringify(response.message));  // Print the results to the console
+        }
+      }
+    });
+    
   },
 });
 
 // 1) get the items in PM and RM table respectfully on item selection on button click,
-// 2) display message if no item is selected - Select Item for costing first
+// 2) display message if no item is selected - Select Item for costing first - done
 // 3) if custom_for_costing_only == "Yes":
 //  i) if custom_packing_material_bom == "No" load it into Raw Materials table,
 //      else display message - There is no Raw material BOM for costing present for the selected item

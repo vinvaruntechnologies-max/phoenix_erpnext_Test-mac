@@ -5,22 +5,52 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "section_break_full",
+  "company_name",
   "cost_sheet_no",
   "cost_sheet_name",
   "cost_sheet_date",
-  "item",
-  "batch_size",
-  "alternate_batch_size",
-  "type_of_formulation",
-  "average_weight__fill_weight__fill_volume",
-  "no_of_unit_per_pack",
-  "pack_style",
-  "column_break_nqok",
   "customer_name",
   "customer_location",
+  "column_break_pzsy",
+  "item",
+  "uom",
+  "batch_size",
+  "alternate_batch_size",
+  "product_details_section",
+  "type_of_formulation",
+  "average_weight__fill_weight__fill_volume",
+  "pack_style",
+  "label_claim",
+  "column_break_rkmf",
+  "no_of_unit_per_pack",
+  "unit",
   "section_break_dbgw",
+  "retrieve_from_bom",
   "raw_materials",
-  "packing_materials"
+  "packing_materials",
+  "cost_details_section",
+  "raw_material_cost",
+  "packing_material_cost",
+  "total_material_cost",
+  "process_loss_",
+  "value_after_modvat",
+  "testing_charges_rm",
+  "testing_charges_pm",
+  "testing_charges_finished_goods",
+  "column_break_rwyf",
+  "rubber_stereos",
+  "foil_printing_artwork_block_and_film_making",
+  "development_charges",
+  "dpco_conversion_cost",
+  "freight",
+  "others_1",
+  "others_2",
+  "column_break_wynb",
+  "apply_profit_margin",
+  "total_before_profit_margin",
+  "net_total",
+  "cost_per_unit"
  ],
  "fields": [
   {
@@ -57,8 +87,7 @@
    "fieldname": "customer_name",
    "fieldtype": "Link",
    "label": "Customer Name",
-   "options": "Customer",
-   "reqd": 1
+   "options": "Customer"
   },
   {
    "fetch_from": "customer_name.customer_primary_address",
@@ -72,10 +101,6 @@
    "fieldtype": "Float",
    "label": "Batch Size",
    "reqd": 1
-  },
-  {
-   "fieldname": "column_break_nqok",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "alternate_batch_size",
@@ -103,8 +128,10 @@
    "label": "Pack Style"
   },
   {
+   "collapsible": 1,
    "fieldname": "section_break_dbgw",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "label": "Materials"
   },
   {
    "fieldname": "raw_materials",
@@ -117,11 +144,181 @@
    "fieldtype": "Table",
    "label": "Packing Materials",
    "options": "BOM Item"
+  },
+  {
+   "fieldname": "retrieve_from_bom",
+   "fieldtype": "Button",
+   "label": "Retrieve From BOM"
+  },
+  {
+   "fetch_from": "item.stock_uom",
+   "fieldname": "uom",
+   "fieldtype": "Data",
+   "label": "UOM",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "product_details_section",
+   "fieldtype": "Section Break",
+   "label": "Product Details"
+  },
+  {
+   "fieldname": "cost_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cost Details"
+  },
+  {
+   "fieldname": "raw_material_cost",
+   "fieldtype": "Float",
+   "label": "Raw Material Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "packing_material_cost",
+   "fieldtype": "Float",
+   "label": "Packing Material Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_material_cost",
+   "fieldtype": "Float",
+   "label": "Total Material Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "process_loss_",
+   "fieldtype": "Percent",
+   "label": "Process Loss (%)",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "value_after_modvat",
+   "fieldtype": "Float",
+   "label": "Value After MODVAT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "testing_charges_rm",
+   "fieldtype": "Float",
+   "label": "Testing Charges RM"
+  },
+  {
+   "fieldname": "testing_charges_pm",
+   "fieldtype": "Float",
+   "label": "Testing Charges PM"
+  },
+  {
+   "fieldname": "testing_charges_finished_goods",
+   "fieldtype": "Float",
+   "label": "Testing Charges Finished Goods"
+  },
+  {
+   "fieldname": "rubber_stereos",
+   "fieldtype": "Float",
+   "label": "Rubber Stereos"
+  },
+  {
+   "fieldname": "foil_printing_artwork_block_and_film_making",
+   "fieldtype": "Float",
+   "label": "Foil Printing, Artwork, Block And Film Making"
+  },
+  {
+   "fieldname": "column_break_wynb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "development_charges",
+   "fieldtype": "Float",
+   "label": "Development Charges"
+  },
+  {
+   "fieldname": "dpco_conversion_cost",
+   "fieldtype": "Float",
+   "label": "DPCO Conversion Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "freight",
+   "fieldtype": "Float",
+   "label": "Freight"
+  },
+  {
+   "fieldname": "label_claim",
+   "fieldtype": "Select",
+   "label": "Label Claim"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_before_profit_margin",
+   "fieldtype": "Float",
+   "label": "Total Before Profit Margin",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "apply_profit_margin",
+   "fieldtype": "Check",
+   "label": "Apply Profit Margin Only For RM And PM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_full",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_pzsy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_rkmf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit"
+  },
+  {
+   "bold": 1,
+   "fieldname": "net_total",
+   "fieldtype": "Float",
+   "label": "Net Total",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "cost_per_unit",
+   "fieldtype": "Float",
+   "label": "Cost Per Unit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Link",
+   "label": "Company Name",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_rwyf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "others_1",
+   "fieldtype": "Float",
+   "label": "Others 1"
+  },
+  {
+   "fieldname": "others_2",
+   "fieldtype": "Float",
+   "label": "Others 2"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-16 19:02:36.999124",
+ "modified": "2024-12-17 23:04:30.651314",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

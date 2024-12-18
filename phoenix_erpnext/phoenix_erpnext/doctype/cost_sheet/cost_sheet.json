@@ -37,15 +37,13 @@
   "value_after_modvat",
   "testing_charges_rm",
   "testing_charges_pm",
-  "testing_charges_finished_goods",
   "column_break_rwyf",
+  "testing_charges_finished_goods",
   "rubber_stereos",
   "foil_printing_artwork_block_and_film_making",
   "development_charges",
   "dpco_conversion_cost",
   "freight",
-  "others_1",
-  "others_2",
   "column_break_wynb",
   "apply_profit_margin",
   "total_before_profit_margin",
@@ -304,21 +302,11 @@
   {
    "fieldname": "column_break_rwyf",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "others_1",
-   "fieldtype": "Float",
-   "label": "Others 1"
-  },
-  {
-   "fieldname": "others_2",
-   "fieldtype": "Float",
-   "label": "Others 2"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-17 23:04:30.651314",
+ "modified": "2024-12-18 15:23:00.906044",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

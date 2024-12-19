@@ -24,7 +24,7 @@ frappe.ui.form.on("Cost Sheet", {
    * retrieve_from_bom(frm)
    *
    * This function fetches BOMs related to the selected item and populates the
-   * raw materials and packing materials child tables in the custom doctype.
+   * raw materials and packing materials child tables in the Cost Sheet doctype.
    *
    * Workflow:
    * 1. Validate Input:
@@ -47,7 +47,7 @@ frappe.ui.form.on("Cost Sheet", {
    *    - Extract `items` child table from the fetched BOM.
    *
    * 5. Populate Child Tables:
-   *    - Populate the `packing_materials` or `raw_materials` child tables in the custom doctype
+   *    - Populate the `packing_materials` or `raw_materials` child tables in the Cost Sheet doctype
    *      with the data retrieved from the BOM's `items` child table.
    *    - Add fields like `item_code`, `item_name`, `qty`, `uom`, and `rate` for each item.
    *
@@ -140,6 +140,14 @@ frappe.ui.form.on("Cost Sheet", {
                     entry.qty = item.qty;
                     entry.uom = item.uom;
                     entry.rate = item.rate;
+                    entry.amount = item.amount;
+                    entry.conversion_factor = item.conversion_factor;
+                    entry.stock_qty = item.stock_qty;
+                    entry.stock_uom = item.stock_uom;
+                    entry.operation = item.operation;
+                    entry.bom_no = item.bom_no;
+                    entry.source_warehouse = item.source_warehouse;
+                    entry.do_not_explode = item.do_not_explode;
                   });
 
                   frm.refresh_field(

@@ -29,17 +29,22 @@
   "retrieve_from_bom",
   "raw_materials",
   "packing_materials",
-  "cost_details_section",
+  "section_break_gnfa",
+  "raw_material_qty",
+  "packing_material_qty",
+  "total_material_qty",
+  "column_break_dkvg",
   "raw_material_cost",
   "packing_material_cost",
   "total_material_cost",
+  "cost_details_section",
   "process_loss_rm_",
   "process_loss_pm_",
   "total_process_loss",
   "testing_charges_rm",
   "testing_charges_pm",
-  "column_break_rwyf",
   "testing_charges_finished_goods",
+  "column_break_rwyf",
   "rubber_stereos",
   "foil_printing_artwork_block_and_film_making",
   "development_charges",
@@ -106,7 +111,8 @@
   {
    "fieldname": "alternate_batch_size",
    "fieldtype": "Float",
-   "label": "Alternate Batch Size"
+   "label": "Alternate Batch Size",
+   "reqd": 1
   },
   {
    "fieldname": "type_of_formulation",
@@ -129,7 +135,6 @@
    "label": "Pack Style"
   },
   {
-   "collapsible": 1,
    "fieldname": "section_break_dbgw",
    "fieldtype": "Section Break",
    "label": "Materials"
@@ -138,13 +143,15 @@
    "fieldname": "raw_materials",
    "fieldtype": "Table",
    "label": "Raw Materials",
-   "options": "BOM Item"
+   "options": "BOM Item",
+   "read_only": 1
   },
   {
    "fieldname": "packing_materials",
    "fieldtype": "Table",
    "label": "Packing Materials",
-   "options": "BOM Item"
+   "options": "BOM Item",
+   "read_only": 1
   },
   {
    "fieldname": "retrieve_from_bom",
@@ -170,44 +177,52 @@
    "label": "Cost Details"
   },
   {
+   "default": "0",
    "fieldname": "raw_material_cost",
    "fieldtype": "Float",
    "label": "Raw Material Cost",
    "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "packing_material_cost",
    "fieldtype": "Float",
    "label": "Packing Material Cost",
    "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "total_material_cost",
    "fieldtype": "Float",
    "label": "Total Material Cost",
    "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "testing_charges_rm",
    "fieldtype": "Float",
    "label": "Testing Charges RM"
   },
   {
+   "default": "0",
    "fieldname": "testing_charges_pm",
    "fieldtype": "Float",
    "label": "Testing Charges PM"
   },
   {
+   "default": "0",
    "fieldname": "testing_charges_finished_goods",
    "fieldtype": "Float",
    "label": "Testing Charges Finished Goods"
   },
   {
+   "default": "0",
    "fieldname": "rubber_stereos",
    "fieldtype": "Float",
    "label": "Rubber Stereos"
   },
   {
+   "default": "0",
    "fieldname": "foil_printing_artwork_block_and_film_making",
    "fieldtype": "Float",
    "label": "Foil Printing, Artwork, Block And Film Making"
@@ -217,17 +232,20 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "0",
    "fieldname": "development_charges",
    "fieldtype": "Float",
    "label": "Development Charges"
   },
   {
+   "default": "0",
    "fieldname": "dpco_conversion_cost",
    "fieldtype": "Float",
    "label": "DPCO Conversion Cost",
    "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "freight",
    "fieldtype": "Float",
    "label": "Freight"
@@ -239,6 +257,7 @@
   },
   {
    "bold": 1,
+   "default": "0",
    "fieldname": "total_before_profit_margin",
    "fieldtype": "Float",
    "label": "Total Before Profit Margin",
@@ -270,6 +289,7 @@
   },
   {
    "bold": 1,
+   "default": "0",
    "fieldname": "net_total",
    "fieldtype": "Float",
    "label": "Net Total",
@@ -277,6 +297,7 @@
   },
   {
    "bold": 1,
+   "default": "0",
    "fieldname": "cost_per_unit",
    "fieldtype": "Float",
    "label": "Cost Per Unit",
@@ -294,44 +315,74 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "0",
    "fieldname": "process_loss_rm_",
    "fieldtype": "Percent",
-   "label": "Process Loss RM (%)",
-   "read_only": 1,
-   "reqd": 1
+   "label": "Process Loss RM (%)"
   },
   {
+   "default": "0",
    "fieldname": "process_loss_pm_",
    "fieldtype": "Percent",
-   "label": "Process Loss PM (%)",
-   "read_only": 1,
-   "reqd": 1
+   "label": "Process Loss PM (%)"
   },
   {
+   "default": "0",
    "fieldname": "total_process_loss",
    "fieldtype": "Percent",
    "label": "Total Process Loss (Rs)",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "bold": 1,
-   "fieldname": "profit_margin_",
-   "fieldtype": "Percent",
-   "label": "Profit Margin (%)",
    "read_only": 1
   },
   {
    "bold": 1,
+   "default": "0",
+   "fieldname": "profit_margin_",
+   "fieldtype": "Percent",
+   "label": "Profit Margin (%)"
+  },
+  {
+   "bold": 1,
+   "default": "0",
    "fieldname": "profit_margin_rs",
    "fieldtype": "Float",
    "label": "Profit Margin (Rs)",
    "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_gnfa",
+   "fieldtype": "Section Break",
+   "label": "Materials Summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "raw_material_qty",
+   "fieldtype": "Float",
+   "label": "Raw Material Qty",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "packing_material_qty",
+   "fieldtype": "Float",
+   "label": "Packing Material Qty",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_material_qty",
+   "fieldtype": "Float",
+   "label": "Total Material Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_dkvg",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-19 18:35:21.216786",
+ "modified": "2024-12-20 02:29:43.118008",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

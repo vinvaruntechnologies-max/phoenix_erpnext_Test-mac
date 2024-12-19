@@ -6,7 +6,7 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_query("item_code", "raw_materials", function (doc, cdt, cdn) {
       return {
         filters: {
-          // colors, flavours, in active, excipients, solvents
+          //TODO: add colors, flavours, in active, excipients, solvents
           item_group: ["in", ["RM", "Active"]],
         },
       };
@@ -19,7 +19,9 @@ frappe.ui.form.on("Cost Sheet", {
       };
     });
   },
-
+  batch_size(frm) {
+    frm.set_value("alternate_batch_size", frm.doc.batch_size);
+  },
   /**
    * retrieve_from_bom(frm)
    *
@@ -79,7 +81,7 @@ frappe.ui.form.on("Cost Sheet", {
           custom_for_costing_only: "Yes",
           item: frm.doc.item,
         },
-        fields: ["name", "custom_is_packing_bom"], // Fetch BOM name and packing indicator
+        fields: ["name", "custom_is_packing_bom", "quantity"], // Fetch BOM name and packing indicator
       },
       callback: function (response) {
         const bom_items = response.message;
@@ -95,13 +97,13 @@ frappe.ui.form.on("Cost Sheet", {
           if (packing_boms.length === 0) {
             frappe.msgprint(
               __(
-                "There is no packing material BOM for costing present for the selected item"
+                "There is no packing material costing BOM present for the selected item"
               )
             );
           } else if (packing_boms.length > 1) {
             frappe.msgprint(
               __(
-                "Found multiple packing material BOMs for costing for the selected item"
+                "Found multiple packing material costing BOMs for the selected item"
               )
             );
           }
@@ -109,19 +111,53 @@ frappe.ui.form.on("Cost Sheet", {
           if (raw_boms.length === 0) {
             frappe.msgprint(
               __(
-                "There is no raw material BOM for costing present for the selected item"
+                "There is no raw material costing BOM present for the selected item"
               )
             );
           } else if (raw_boms.length > 1) {
             frappe.msgprint(
               __(
-                "Found multiple raw material BOMs for costing for the selected item"
+                "Found multiple raw material costing BOMs for the selected item"
               )
             );
           }
 
+          if (!frm.doc.batch_size) {
+            frappe.msgprint(__("Enter Batch Size for costing"));
+            return;
+          }
+
+          if (!frm.doc.alternate_batch_size) {
+            frm.set_value("alternate_batch_size", frm.doc.batch_size);
+          }
+
+          if (frm.doc.batch_size <= 0) {
+            frappe.msgprint(__("Enter valid Batch Size"));
+            return;
+          }
+
+          if (frm.doc.alternate_batch_size <= 0) {
+            frappe.msgprint(__("Enter valid Alternate Batch Size"));
+            return;
+          }
+
+          let raw_material_cost = 0;
+          let packing_material_cost = 0;
+          let total_material_cost = 0;
+        
+          let raw_material_qty = 0;
+          let packing_material_qty = 0;
+          let total_material_qty = 0;
           // Fetch and populate child items from each BOM
           const fetch_bom_details = (bom_name, is_packing) => {
+            let pm_bom_qty = packing_boms[0].quantity;
+            let rm_bom_qty = raw_boms[0].quantity;
+
+            let batch_size_rm_conversion_factor =
+              frm.doc.batch_size / rm_bom_qty;
+            let batch_size_pm_conversion_factor =
+              frm.doc.alternate_batch_size / pm_bom_qty;
+
             frappe.call({
               method: "frappe.client.get",
               args: {
@@ -137,10 +173,22 @@ frappe.ui.form.on("Cost Sheet", {
                     );
                     entry.item_code = item.item_code;
                     entry.item_name = item.item_name;
-                    entry.qty = item.qty;
+                    entry.qty =
+                      item.qty *
+                      (is_packing
+                        ? batch_size_pm_conversion_factor
+                        : batch_size_rm_conversion_factor);
                     entry.uom = item.uom;
-                    entry.rate = item.rate;
-                    entry.amount = item.amount;
+                    entry.rate =
+                      item.rate *
+                      (is_packing
+                        ? batch_size_pm_conversion_factor
+                        : batch_size_rm_conversion_factor);
+                    entry.amount =
+                      item.amount *
+                      (is_packing
+                        ? batch_size_pm_conversion_factor
+                        : batch_size_rm_conversion_factor);
                     entry.conversion_factor = item.conversion_factor;
                     entry.stock_qty = item.stock_qty;
                     entry.stock_uom = item.stock_uom;
@@ -148,15 +196,37 @@ frappe.ui.form.on("Cost Sheet", {
                     entry.bom_no = item.bom_no;
                     entry.source_warehouse = item.source_warehouse;
                     entry.do_not_explode = item.do_not_explode;
+
+                    // calculation for materials summary on retrieval
+                    if (is_packing) {
+                      packing_material_cost += entry.amount;
+                      packing_material_qty += entry.qty;
+                    } else {
+                      raw_material_cost += entry.amount;
+                      raw_material_qty += entry.qty;
+                    }
                   });
 
+                  total_material_cost =
+                    raw_material_cost + packing_material_cost;
+                  total_material_qty = raw_material_qty + packing_material_qty;
+                  console.log(raw_material_qty, packing_material_qty, raw_material_cost, packing_material_cost)
+                  
                   frm.refresh_field(
                     is_packing ? "packing_materials" : "raw_materials"
                   );
+                  
+                  frm.set_value("raw_material_qty", raw_material_qty);
+                  frm.set_value("packing_material_qty", packing_material_qty);
+                  frm.set_value("total_material_qty", total_material_qty);
+                  frm.set_value("raw_material_cost", raw_material_cost);
+                  frm.set_value("packing_material_cost", packing_material_cost);
+                  frm.set_value("total_material_cost", total_material_cost);
                 }
               },
             });
           };
+  
 
           packing_boms.forEach((bom) => fetch_bom_details(bom.name, true));
           raw_boms.forEach((bom) => fetch_bom_details(bom.name, false));
@@ -168,17 +238,10 @@ frappe.ui.form.on("Cost Sheet", {
   },
 });
 
-// 1) get the items in PM and RM table respectfully on item selection on button click,
-// 2) display message if no item is selected - Select Item for costing first - done
-// 3) if custom_for_costing_only == "Yes":
-//  i) if custom_packing_material_bom == "No" load it into Raw Materials table,
-//      else display message - There is no Raw material BOM for costing present for the selected item
-//  ii) if custom_packing_material_bom == "Yes" then load it into Packing Materials table,
-//      else display message - There is no packing material BOM for costing present for the selected item
-// calculate cost_of_packing_materials, cost_of_raw_materials and cost_of_all_materials
-// adding new item should reflect in all three variables above as well on save
 
-// Add on - client script to BOM doctype with set_query filters
+
+//TODO: add freight itemwise in bom dt and calculate them in amount calculation and total cost calculation in costing and bom both dt's
+//TODO: Add on - client script to BOM doctype with set_query filters
 // if custom_packing_material_bom = "Yes" then only Items with PM should come in dropdown
 // if custom_packing_material_bom = "No" then only Items with RM, "Active"  should come in dropdown
 // else by default only RM, PM, Active should come if custom_packing_material_bom is not selected ( initial form load )

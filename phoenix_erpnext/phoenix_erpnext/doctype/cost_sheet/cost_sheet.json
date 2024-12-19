@@ -33,8 +33,9 @@
   "raw_material_cost",
   "packing_material_cost",
   "total_material_cost",
-  "process_loss_",
-  "value_after_modvat",
+  "process_loss_rm_",
+  "process_loss_pm_",
+  "total_process_loss",
   "testing_charges_rm",
   "testing_charges_pm",
   "column_break_rwyf",
@@ -44,9 +45,11 @@
   "development_charges",
   "dpco_conversion_cost",
   "freight",
+  "total_before_profit_margin",
   "column_break_wynb",
   "apply_profit_margin",
-  "total_before_profit_margin",
+  "profit_margin_",
+  "profit_margin_rs",
   "net_total",
   "cost_per_unit"
  ],
@@ -185,19 +188,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "process_loss_",
-   "fieldtype": "Percent",
-   "label": "Process Loss (%)",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "value_after_modvat",
-   "fieldtype": "Float",
-   "label": "Value After MODVAT",
-   "read_only": 1
-  },
-  {
    "fieldname": "testing_charges_rm",
    "fieldtype": "Float",
    "label": "Testing Charges RM"
@@ -302,11 +292,46 @@
   {
    "fieldname": "column_break_rwyf",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "process_loss_rm_",
+   "fieldtype": "Percent",
+   "label": "Process Loss RM (%)",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_loss_pm_",
+   "fieldtype": "Percent",
+   "label": "Process Loss PM (%)",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_process_loss",
+   "fieldtype": "Percent",
+   "label": "Total Process Loss (Rs)",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "profit_margin_",
+   "fieldtype": "Percent",
+   "label": "Profit Margin (%)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "profit_margin_rs",
+   "fieldtype": "Float",
+   "label": "Profit Margin (Rs)",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-18 15:23:00.906044",
+ "modified": "2024-12-19 18:35:21.216786",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

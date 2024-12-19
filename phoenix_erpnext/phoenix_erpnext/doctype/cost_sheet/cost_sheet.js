@@ -210,12 +210,11 @@ frappe.ui.form.on("Cost Sheet", {
                   total_material_cost =
                     raw_material_cost + packing_material_cost;
                   total_material_qty = raw_material_qty + packing_material_qty;
-                  console.log(raw_material_qty, packing_material_qty, raw_material_cost, packing_material_cost)
                   
                   frm.refresh_field(
                     is_packing ? "packing_materials" : "raw_materials"
                   );
-                  
+
                   frm.set_value("raw_material_qty", raw_material_qty);
                   frm.set_value("packing_material_qty", packing_material_qty);
                   frm.set_value("total_material_qty", total_material_qty);

@@ -21,6 +21,12 @@ frappe.ui.form.on("Cost Sheet", {
   },
   batch_size(frm) {
     frm.set_value("alternate_batch_size", frm.doc.batch_size);
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
+  },
+  alternate_batch_size(frm) {
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
   },
   /**
    * retrieve_from_bom(frm)

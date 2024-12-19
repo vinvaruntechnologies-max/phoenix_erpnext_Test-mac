@@ -329,7 +329,7 @@
   {
    "default": "0",
    "fieldname": "total_process_loss",
-   "fieldtype": "Percent",
+   "fieldtype": "Float",
    "label": "Total Process Loss (Rs)",
    "read_only": 1
   },
@@ -382,7 +382,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-20 02:29:43.118008",
+ "modified": "2024-12-20 02:59:50.220028",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

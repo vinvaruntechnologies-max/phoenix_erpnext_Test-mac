@@ -154,6 +154,7 @@ frappe.ui.form.on("Cost Sheet", {
           let raw_material_qty = 0;
           let packing_material_qty = 0;
           let total_material_qty = 0;
+          let total_freight_cost = 0;
           // Fetch and populate child items from each BOM
           const fetch_bom_details = (bom_name, is_packing) => {
             let pm_bom_qty = packing_boms[0].quantity;
@@ -190,11 +191,17 @@ frappe.ui.form.on("Cost Sheet", {
                       (is_packing
                         ? batch_size_pm_conversion_factor
                         : batch_size_rm_conversion_factor);
-                    entry.amount =
-                      item.amount *
+                    entry.freight =
+                      item.freight *
                       (is_packing
                         ? batch_size_pm_conversion_factor
-                        : batch_size_rm_conversion_factor);
+                        : batch_size_rm_conversion_factor); //? will freight require conversion factor or will be constant
+                    entry.amount =
+                      item.amount *
+                        (is_packing
+                          ? batch_size_pm_conversion_factor
+                          : batch_size_rm_conversion_factor) +
+                      item.freight;
                     entry.conversion_factor = item.conversion_factor;
                     entry.stock_qty = item.stock_qty;
                     entry.stock_uom = item.stock_uom;
@@ -202,7 +209,7 @@ frappe.ui.form.on("Cost Sheet", {
                     entry.bom_no = item.bom_no;
                     entry.source_warehouse = item.source_warehouse;
                     entry.do_not_explode = item.do_not_explode;
-
+                    total_freight_cost += entry.freight;
                     // calculation for materials summary on retrieval
                     if (is_packing) {
                       packing_material_cost += entry.amount;
@@ -227,6 +234,7 @@ frappe.ui.form.on("Cost Sheet", {
                   frm.set_value("raw_material_cost", raw_material_cost);
                   frm.set_value("packing_material_cost", packing_material_cost);
                   frm.set_value("total_material_cost", total_material_cost);
+                  frm.set_value("freight", total_freight_cost);
                 }
               },
             });
@@ -265,11 +273,12 @@ frappe.ui.form.on("Cost Sheet", {
           apply_profit_margin: frm.doc.apply_profit_margin,
           profit_margin_: frm.doc.profit_margin_,
           batch_size: frm.doc.batch_size,
+          freight: frm.doc.freight
         },
       },
       callback: (res) => {
         response = res.message;
-        
+
         if (response) {
           const fieldsToUpdate = {
             process_loss_cost: response.process_loss_cost,

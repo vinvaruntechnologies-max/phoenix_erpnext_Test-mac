@@ -251,7 +251,7 @@
    "default": "0",
    "fieldname": "freight",
    "fieldtype": "Float",
-   "label": "Freight",
+   "label": "Total Freight Cost",
    "read_only": 1
   },
   {
@@ -397,7 +397,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-20 16:50:37.585645",
+ "modified": "2024-12-20 19:08:46.536310",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

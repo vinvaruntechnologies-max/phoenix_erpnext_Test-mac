@@ -32,6 +32,7 @@ def calculate_cost(data):
     apply_profit_margin = data.get("apply_profit_margin", 0)
     profit_margin_ = float(data.get("profit_margin_", 0))
     batch_size = float(data.get("batch_size", 0))
+    freight = float(data.get("freight", 0))
 
     net_total = 0
     # Calculate process loss = process loss % on rm + process loss % on pm
@@ -40,13 +41,14 @@ def calculate_cost(data):
     ) + calculate_percentage_on_total(pm_cost, process_loss_pm)
     total_cost_after_process_loss = total_material_cost + process_loss_cost
     total_before_profit_margin = total_cost_after_process_loss + (
-        +testing_charges_rm
+        + testing_charges_rm
         + testing_charges_pm
         + testing_charges_finished_goods
         + rubber_stereos
         + foil_printing_artwork_block_and_film_making
         + development_charges
         + dpco_conversion_cost
+        + freight
     )
     # ? apply profit margin only for rm and pm incl. process loss or excluding ?
     profit_margin_rs = 0
@@ -67,7 +69,7 @@ def calculate_cost(data):
 
     # TODO: calculate
     # * total_cost_after_process_loss, dpco_conversion_cost, freight, total_before_profit_margin, profit_margin_rs, net_total, cost_per_unit
-    # ? dependency check later - dpco_conversion_cost, freight
+    # ? dependency check later - dpco_conversion_cost
     return {
         "process_loss_cost": process_loss_cost,
         "total_cost_after_process_loss": total_cost_after_process_loss,

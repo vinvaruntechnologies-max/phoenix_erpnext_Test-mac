@@ -304,8 +304,11 @@ frappe.ui.form.on("Cost Sheet", {
   },
 });
 
-//TODO: add freight itemwise in bom dt and calculate them in amount calculation and total cost calculation in costing and bom both dt's
+//TODO: CCPC list and group dt to be created for DPCO conversion factor calculation
+//TODO: label claim dt and link in BOM and should be fetched in cost sheet also
+//TODO: good to have is a clear button which clears the cost section fields
 //TODO: Add on - client script to BOM doctype with set_query filters
 // if custom_packing_material_bom = "Yes" then only Items with PM should come in dropdown
 // if custom_packing_material_bom = "No" then only Items with RM, "Active"  should come in dropdown
 // else by default only RM, PM, Active should come if custom_packing_material_bom is not selected ( initial form load )
+//TODO: need script to add freight cost to amount in BOM dt row-wise

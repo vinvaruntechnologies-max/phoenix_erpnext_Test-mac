@@ -150,7 +150,7 @@ frappe.ui.form.on("Cost Sheet", {
           let raw_material_cost = 0;
           let packing_material_cost = 0;
           let total_material_cost = 0;
-        
+
           let raw_material_qty = 0;
           let packing_material_qty = 0;
           let total_material_qty = 0;
@@ -216,7 +216,7 @@ frappe.ui.form.on("Cost Sheet", {
                   total_material_cost =
                     raw_material_cost + packing_material_cost;
                   total_material_qty = raw_material_qty + packing_material_qty;
-                  
+
                   frm.refresh_field(
                     is_packing ? "packing_materials" : "raw_materials"
                   );
@@ -231,7 +231,6 @@ frappe.ui.form.on("Cost Sheet", {
               },
             });
           };
-  
 
           packing_boms.forEach((bom) => fetch_bom_details(bom.name, true));
           raw_boms.forEach((bom) => fetch_bom_details(bom.name, false));
@@ -241,9 +240,60 @@ frappe.ui.form.on("Cost Sheet", {
       },
     });
   },
+
+  calculate_cost(frm) {
+    //TODO: check if Material summary is present and BOM items are loaded before calculation of cost
+    // Call calculate method from BE
+    frappe.call({
+      method:
+        "phoenix_erpnext.phoenix_erpnext.doctype.cost_sheet.cost_sheet.calculate_cost",
+      args: {
+        data: {
+          rm_cost: frm.doc.raw_material_cost,
+          pm_cost: frm.doc.packing_material_cost,
+          total_material_cost: frm.doc.total_material_cost,
+          process_loss_rm: frm.doc.process_loss_rm_,
+          process_loss_pm: frm.doc.process_loss_pm_,
+          testing_charges_rm: frm.doc.testing_charges_rm,
+          testing_charges_pm: frm.doc.testing_charges_pm,
+          testing_charges_finished_goods:
+            frm.doc.testing_charges_finished_goods,
+          rubber_stereos: frm.doc.rubber_stereos,
+          foil_printing_artwork_block_and_film_making:
+            frm.doc.foil_printing_artwork_block_and_film_making,
+          development_charges: frm.doc.development_charges,
+          apply_profit_margin: frm.doc.apply_profit_margin,
+          profit_margin_: frm.doc.profit_margin_,
+          batch_size: frm.doc.batch_size,
+        },
+      },
+      callback: (res) => {
+        response = res.message;
+        
+        if (response) {
+          const fieldsToUpdate = {
+            process_loss_cost: response.process_loss_cost,
+            total_cost_after_process_loss:
+              response.total_cost_after_process_loss,
+            total_before_profit_margin: response.total_before_profit_margin,
+            total_before_profit_margin: response.total_before_profit_margin,
+            profit_margin_rs: response.profit_margin_rs,
+            net_total: response.net_total,
+            cost_per_unit: response.cost_per_unit,
+          };
+
+          for (let field in fieldsToUpdate) {
+            if (fieldsToUpdate.hasOwnProperty(field)) {
+              frm.set_value(field, fieldsToUpdate[field]);
+              frm.refresh_field(field); // Refresh to reflect the change immediately
+            }
+          }
+        }
+        frappe.msgprint("Cost Calculated 🤑🎉");
+      },
+    });
+  },
 });
-
-
 
 //TODO: add freight itemwise in bom dt and calculate them in amount calculation and total cost calculation in costing and bom both dt's
 //TODO: Add on - client script to BOM doctype with set_query filters

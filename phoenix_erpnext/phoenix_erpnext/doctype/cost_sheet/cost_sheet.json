@@ -40,7 +40,8 @@
   "cost_details_section",
   "process_loss_rm_",
   "process_loss_pm_",
-  "total_process_loss",
+  "process_loss_cost",
+  "total_cost_after_process_loss",
   "testing_charges_rm",
   "testing_charges_pm",
   "testing_charges_finished_goods",
@@ -56,7 +57,8 @@
   "profit_margin_",
   "profit_margin_rs",
   "net_total",
-  "cost_per_unit"
+  "cost_per_unit",
+  "calculate_cost"
  ],
  "fields": [
   {
@@ -191,6 +193,7 @@
    "read_only": 1
   },
   {
+   "bold": 1,
    "default": "0",
    "fieldname": "total_material_cost",
    "fieldtype": "Float",
@@ -248,7 +251,8 @@
    "default": "0",
    "fieldname": "freight",
    "fieldtype": "Float",
-   "label": "Freight"
+   "label": "Freight",
+   "read_only": 1
   },
   {
    "fieldname": "label_claim",
@@ -317,21 +321,14 @@
   {
    "default": "0",
    "fieldname": "process_loss_rm_",
-   "fieldtype": "Percent",
+   "fieldtype": "Float",
    "label": "Process Loss RM (%)"
   },
   {
    "default": "0",
    "fieldname": "process_loss_pm_",
-   "fieldtype": "Percent",
-   "label": "Process Loss PM (%)"
-  },
-  {
-   "default": "0",
-   "fieldname": "total_process_loss",
    "fieldtype": "Float",
-   "label": "Total Process Loss (Rs)",
-   "read_only": 1
+   "label": "Process Loss PM (%)"
   },
   {
    "bold": 1,
@@ -341,7 +338,6 @@
    "label": "Profit Margin (%)"
   },
   {
-   "bold": 1,
    "default": "0",
    "fieldname": "profit_margin_rs",
    "fieldtype": "Float",
@@ -349,7 +345,6 @@
    "read_only": 1
   },
   {
-   "collapsible": 1,
    "fieldname": "section_break_gnfa",
    "fieldtype": "Section Break",
    "label": "Materials Summary"
@@ -378,11 +373,31 @@
   {
    "fieldname": "column_break_dkvg",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calculate_cost",
+   "fieldtype": "Button",
+   "label": "Calculate Cost"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "total_cost_after_process_loss",
+   "fieldtype": "Float",
+   "label": "Total Cost After Process Loss",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "process_loss_cost",
+   "fieldtype": "Float",
+   "label": "Process Loss Cost",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-20 02:59:50.220028",
+ "modified": "2024-12-20 16:50:37.585645",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

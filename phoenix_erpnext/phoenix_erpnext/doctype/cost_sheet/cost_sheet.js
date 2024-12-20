@@ -307,6 +307,7 @@ frappe.ui.form.on("Cost Sheet", {
 //TODO: CCPC list and group dt to be created for DPCO conversion factor calculation
 //TODO: label claim dt and link in BOM and should be fetched in cost sheet also
 //TODO: good to have is a clear button which clears the cost section fields
+//TODO: form validation client side to be added for manual entry fields
 //TODO: Add on - client script to BOM doctype with set_query filters
 // if custom_packing_material_bom = "Yes" then only Items with PM should come in dropdown
 // if custom_packing_material_bom = "No" then only Items with RM, "Active"  should come in dropdown

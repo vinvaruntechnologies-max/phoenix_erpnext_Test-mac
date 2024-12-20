@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "creation": "2024-12-16 17:40:43.478303",
  "doctype": "DocType",
@@ -17,14 +18,6 @@
   "uom",
   "batch_size",
   "alternate_batch_size",
-  "product_details_section",
-  "type_of_formulation",
-  "average_weight__fill_weight__fill_volume",
-  "pack_style",
-  "label_claim",
-  "column_break_rkmf",
-  "no_of_unit_per_pack",
-  "unit",
   "section_break_dbgw",
   "retrieve_from_bom",
   "raw_materials",
@@ -37,6 +30,15 @@
   "raw_material_cost",
   "packing_material_cost",
   "total_material_cost",
+  "product_details_section",
+  "type_of_formulation",
+  "average_weight",
+  "fill_weight_fill_volume",
+  "pack_style",
+  "column_break_rkmf",
+  "label_claim",
+  "no_of_unit_per_pack",
+  "unit",
   "cost_details_section",
   "process_loss_rm_",
   "process_loss_pm_",
@@ -58,6 +60,7 @@
   "profit_margin_rs",
   "net_total",
   "cost_per_unit",
+  "cost_per",
   "calculate_cost"
  ],
  "fields": [
@@ -120,11 +123,6 @@
    "fieldname": "type_of_formulation",
    "fieldtype": "Select",
    "label": "Type Of Formulation"
-  },
-  {
-   "fieldname": "average_weight__fill_weight__fill_volume",
-   "fieldtype": "Select",
-   "label": "Average Weight / Fill Weight / FIll Volume"
   },
   {
    "fieldname": "no_of_unit_per_pack",
@@ -244,13 +242,13 @@
    "default": "0",
    "fieldname": "dpco_conversion_cost",
    "fieldtype": "Float",
-   "label": "DPCO Conversion Cost",
-   "read_only": 1
+   "label": "DPCO Conversion Cost"
   },
   {
    "default": "0",
    "fieldname": "freight",
    "fieldtype": "Float",
+   "hidden": 1,
    "label": "Total Freight Cost",
    "read_only": 1
   },
@@ -289,7 +287,8 @@
   {
    "fieldname": "unit",
    "fieldtype": "Data",
-   "label": "Unit"
+   "label": "Unit (10 / 30 / 100)",
+   "reqd": 1
   },
   {
    "bold": 1,
@@ -393,11 +392,29 @@
    "fieldtype": "Float",
    "label": "Process Loss Cost",
    "read_only": 1
+  },
+  {
+   "fieldname": "average_weight",
+   "fieldtype": "Select",
+   "label": "Average Weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_per",
+   "fieldtype": "Float",
+   "label": "Cost Per",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fill_weight_fill_volume",
+   "fieldtype": "Select",
+   "label": "Fill Weight / FIll Volume",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-20 19:08:46.536310",
+ "modified": "2024-12-21 02:00:13.413719",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

@@ -33,6 +33,7 @@ def calculate_cost(data):
     profit_margin_ = float(data.get("profit_margin_", 0))
     batch_size = float(data.get("batch_size", 0))
     freight = float(data.get("freight", 0))
+    unit = float(data.get("unit", 0))
 
     net_total = 0
     # Calculate process loss = process loss % on rm + process loss % on pm
@@ -54,21 +55,19 @@ def calculate_cost(data):
     profit_margin_rs = 0
     if apply_profit_margin:
         profit_margin_rs = calculate_percentage_on_total(
-        total_material_cost, profit_margin_
-    )
+            total_material_cost, profit_margin_
+        )
     else:
         profit_margin_rs = calculate_percentage_on_total(
-        total_before_profit_margin, profit_margin_
-    )
+            total_before_profit_margin, profit_margin_
+        )
 
     net_total = total_before_profit_margin + profit_margin_rs
     if batch_size != 0:
         cost_per_unit = net_total / batch_size
     else:
         cost_per_unit = 0
-
-    # TODO: calculate
-    # * total_cost_after_process_loss, dpco_conversion_cost, freight, total_before_profit_margin, profit_margin_rs, net_total, cost_per_unit
+    cost_per = net_total / batch_size * unit
     # ? dependency check later - dpco_conversion_cost
     return {
         "process_loss_cost": process_loss_cost,
@@ -77,6 +76,7 @@ def calculate_cost(data):
         "profit_margin_rs": profit_margin_rs,
         "net_total": net_total,
         "cost_per_unit": cost_per_unit,
+        "cost_per": cost_per
     }
 
 

@@ -27,6 +27,20 @@ frappe.ui.form.on("Cost Sheet", {
   alternate_batch_size(frm) {
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
+    frm.set_value("raw_material_qty", 0);
+    frm.set_value("packing_material_qty", 0);
+    frm.set_value("total_material_qty", 0);
+    frm.set_value("raw_material_cost", 0);
+    frm.set_value("packing_material_cost", 0);
+    frm.set_value("total_material_cost", 0);
+  },
+  unit(frm) {
+    console.log('unit', frm.doc.unit)
+      frm.set_df_property(
+        "cost_per",
+        "label",
+        `Cost Per ${frm.doc.unit} ${frm.doc.type_of_formulation}`
+      );
   },
   /**
    * retrieve_from_bom(frm)
@@ -186,22 +200,9 @@ frappe.ui.form.on("Cost Sheet", {
                         ? batch_size_pm_conversion_factor
                         : batch_size_rm_conversion_factor);
                     entry.uom = item.uom;
-                    entry.rate =
-                      item.rate *
-                      (is_packing
-                        ? batch_size_pm_conversion_factor
-                        : batch_size_rm_conversion_factor);
-                    entry.freight =
-                      item.freight *
-                      (is_packing
-                        ? batch_size_pm_conversion_factor
-                        : batch_size_rm_conversion_factor); //? will freight require conversion factor or will be constant
-                    entry.amount =
-                      item.amount *
-                        (is_packing
-                          ? batch_size_pm_conversion_factor
-                          : batch_size_rm_conversion_factor) +
-                      item.freight;
+                    entry.rate = item.rate;
+                    entry.freight = item.freight;
+                    entry.amount = (item.rate + item.freight) * entry.qty;
                     entry.conversion_factor = item.conversion_factor;
                     entry.stock_qty = item.stock_qty;
                     entry.stock_uom = item.stock_uom;
@@ -250,7 +251,23 @@ frappe.ui.form.on("Cost Sheet", {
   },
 
   calculate_cost(frm) {
-    //TODO: check if Material summary is present and BOM items are loaded before calculation of cost
+    if (!frm.doc.unit) {
+      frappe.msgprint(__("Enter 'unit' first under Product Details section"));
+      return;
+    }
+
+    if (
+      !(frm.doc.raw_materials && frm.doc.packing_materials) ||
+      (frm.doc.raw_materials.length === 0 &&
+        frm.doc.packing_materials.length === 0)
+    ) {
+      frappe.throw(
+        __(
+          "BOM Items under Materials section are empty click 'Retrieve From BOM' again"
+        )
+      );
+      return;
+    }
     // Call calculate method from BE
     frappe.call({
       method:
@@ -273,7 +290,8 @@ frappe.ui.form.on("Cost Sheet", {
           apply_profit_margin: frm.doc.apply_profit_margin,
           profit_margin_: frm.doc.profit_margin_,
           batch_size: frm.doc.batch_size,
-          freight: frm.doc.freight
+          freight: frm.doc.freight,
+          unit: frm.doc.unit
         },
       },
       callback: (res) => {
@@ -289,6 +307,7 @@ frappe.ui.form.on("Cost Sheet", {
             profit_margin_rs: response.profit_margin_rs,
             net_total: response.net_total,
             cost_per_unit: response.cost_per_unit,
+            cost_per: response.cost_per,
           };
 
           for (let field in fieldsToUpdate) {
@@ -304,10 +323,25 @@ frappe.ui.form.on("Cost Sheet", {
   },
 });
 
-//TODO: CCPC list and group dt to be created for DPCO conversion factor calculation
-//TODO: label claim dt and link in BOM and should be fetched in cost sheet also
+//TODO: make dpco a data field - done
+//TODO: change unit label dynamically and move it below materials summary - done
+//TODO: label claim dt new, should be a child table in cost sheet
+//TODO: for label claim
+/**
+ * Each tablets contains
+ * and table below with item, strength, uom
+ */
+//TODO: make all rows readable except check box in pm and rm table, calculate avg weight
+//TODO: average weight if type of forumlation is tablets else fill weight / fill volume will be selected
+//TODO: create link fields for others in product details
 //TODO: good to have is a clear button which clears the cost section fields
 //TODO: form validation client side to be added for manual entry fields
+//TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save
+//---------------------------------------------------
+
+//TODOs: for future enhancements v2
+//TODO: CCPC list and group dt to be created for DPCO conversion factor calculation
+//TODO: future DPCO - rm and pm separate
 //TODO: Add on - client script to BOM doctype with set_query filters
 // if custom_packing_material_bom = "Yes" then only Items with PM should come in dropdown
 // if custom_packing_material_bom = "No" then only Items with RM, "Active"  should come in dropdown

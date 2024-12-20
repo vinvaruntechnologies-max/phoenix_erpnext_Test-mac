@@ -331,7 +331,7 @@ frappe.ui.form.on("Cost Sheet", {
  * Each tablets contains
  * and table below with item, strength, uom
  */
-//TODO: make all rows readable except check box in pm and rm table, calculate avg weight
+//TODO: make all rows read only except check box in pm and rm table, calculate avg weight
 //TODO: average weight if type of forumlation is tablets else fill weight / fill volume will be selected
 //TODO: create link fields for others in product details
 //TODO: good to have is a clear button which clears the cost section fields

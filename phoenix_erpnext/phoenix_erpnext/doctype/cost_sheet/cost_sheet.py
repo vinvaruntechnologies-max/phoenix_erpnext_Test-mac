@@ -49,9 +49,16 @@ def calculate_cost(data):
         + dpco_conversion_cost
     )
     # ? apply profit margin only for rm and pm incl. process loss or excluding ?
-    profit_margin_rs = calculate_percentage_on_total(
+    profit_margin_rs = 0
+    if apply_profit_margin:
+        profit_margin_rs = calculate_percentage_on_total(
+        total_material_cost, profit_margin_
+    )
+    else:
+        profit_margin_rs = calculate_percentage_on_total(
         total_before_profit_margin, profit_margin_
-    )  # 8,81,186.684
+    )
+
     net_total = total_before_profit_margin + profit_margin_rs
     if batch_size != 0:
         cost_per_unit = net_total / batch_size

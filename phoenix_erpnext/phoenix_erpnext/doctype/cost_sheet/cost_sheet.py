@@ -41,7 +41,7 @@ def calculate_cost(data):
     ) + calculate_percentage_on_total(pm_cost, process_loss_pm)
     total_cost_after_process_loss = total_material_cost + process_loss_cost
     total_before_profit_margin = total_cost_after_process_loss + (
-        + testing_charges_rm
+        +testing_charges_rm
         + testing_charges_pm
         + testing_charges_finished_goods
         + rubber_stereos
@@ -66,6 +66,16 @@ def calculate_cost(data):
     else:
         cost_per_unit = 0
     cost_per = net_total / batch_size * unit
+    cash_inflow = (
+        testing_charges_rm
+        + testing_charges_pm
+        + testing_charges_finished_goods
+        + rubber_stereos
+        + foil_printing_artwork_block_and_film_making
+        + development_charges
+        + dpco_conversion_cost
+        + profit_margin_rs
+    )
     # ? dependency check later - dpco_conversion_cost
     return {
         "process_loss_cost": process_loss_cost,
@@ -74,7 +84,8 @@ def calculate_cost(data):
         "profit_margin_rs": profit_margin_rs,
         "net_total": net_total,
         "cost_per_unit": cost_per_unit,
-        "cost_per": cost_per
+        "cost_per": cost_per,
+        "cash_inflow": cash_inflow
     }
 
 

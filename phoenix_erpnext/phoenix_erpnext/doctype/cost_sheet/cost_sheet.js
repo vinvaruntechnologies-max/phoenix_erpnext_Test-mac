@@ -1,6 +1,6 @@
 // Copyright (c) 2024, Navin R C and contributors
 // For license information, please see license.txt
-
+let total_cash_inflow = -1;
 frappe.ui.form.on("Cost Sheet", {
   refresh: function (frm) {
     frm.set_query("item_code", "raw_materials", function (doc, cdt, cdn) {
@@ -18,6 +18,11 @@ frappe.ui.form.on("Cost Sheet", {
         },
       };
     });
+    frm.set_df_property(
+      "cost_per",
+      "label",
+      `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
+    );
   },
   batch_size(frm) {
     frm.set_value("alternate_batch_size", frm.doc.batch_size);
@@ -38,18 +43,17 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_df_property(
       "cost_per",
       "label",
-      `Cost Per ${frm.doc.unit || ''} ${frm.doc.alternate_batch_size_uom || ''}`
+      `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
   },
   alternate_batch_size_uom(frm) {
     frm.set_df_property(
       "cost_per",
       "label",
-      `Cost Per ${frm.doc.unit || ''} ${frm.doc.alternate_batch_size_uom || ''}`
+      `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
   },
   type_of_formulation(frm) {
-    console.log("dddd", frm.doc.type_of_formulation);
     if (
       frm.doc.type_of_formulation === "Tablets" ||
       frm.doc.type_of_formulation === "Capsules"
@@ -327,6 +331,7 @@ frappe.ui.form.on("Cost Sheet", {
   },
 
   calculate_cost(frm) {
+    cash_inflow = 0; // to indicate calculate cost button is clicked
     if (!frm.doc.unit) {
       frappe.throw(__("Enter 'unit' first under Product Details section"));
       return;
@@ -376,6 +381,7 @@ frappe.ui.form.on("Cost Sheet", {
         response = res.message;
 
         if (response) {
+          total_cash_inflow = response.cash_inflow;
           const fieldsToUpdate = {
             process_loss_cost: response.process_loss_cost,
             total_cost_after_process_loss:
@@ -399,6 +405,22 @@ frappe.ui.form.on("Cost Sheet", {
       },
     });
   },
+  cash_inflow(frm) {
+    if (total_cash_inflow !== -1) {
+      frappe.msgprint(
+        __(`
+        Total Cash Margin for the batch size of <b>${frm.doc.batch_size}</b> is: <b>${total_cash_inflow} ₹</b> derived from
+        RM PM Cost, Testing Charges, DPCO, Profit Margin, and Miscellaneous Charges.
+        `)
+      );
+    } else {
+      frappe.msgprint(
+        __(`
+          Please recalculate the cost
+        `)
+      );
+    }
+  },
 });
 
 //TODO: make dpco a data field - done
@@ -412,8 +434,8 @@ frappe.ui.form.on("Cost Sheet", {
 //TODO: make all rows read only except check box in pm and rm table, calculate avg weight - done
 //TODO: average weight if type of forumlation is tablets or capsules else fill weight / fill volume will be selected - done
 //TODO: create link fields for others in product details - done
-//TODO: add checkbox to allow production BOM in cost sheet also and retrieve it, have to change the get query condition based on this in main frappe call
-//TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total?
+//TODO: add checkbox to allow production BOM in cost sheet also and retrieve it, have to change the get query condition based on this in main frappe call - done
+//TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total? - done
 //TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0
 //TODO: form validation client side to be added for manual entry fields
 //TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save

@@ -20,6 +20,11 @@
   "uom",
   "alternate_batch_size",
   "alternate_batch_size_uom",
+  "section_break_dbgw",
+  "retrieve_bom_from",
+  "retrieve_from_bom",
+  "raw_materials",
+  "packing_materials",
   "product_details_section",
   "type_of_formulation",
   "average_weight",
@@ -27,11 +32,6 @@
   "column_break_xgvl",
   "no_of_unit_per_pack",
   "unit",
-  "section_break_dbgw",
-  "retrieve_bom_from",
-  "retrieve_from_bom",
-  "raw_materials",
-  "packing_materials",
   "cost_details_section",
   "process_loss_rm_",
   "process_loss_pm_",
@@ -55,6 +55,7 @@
   "cost_per_unit",
   "cost_per",
   "calculate_cost",
+  "cash_inflow",
   "materials_summary_tab",
   "section_break_gnfa",
   "raw_material_qty",
@@ -170,6 +171,7 @@
    "read_only": 1
   },
   {
+   "collapsible": 1,
    "fieldname": "product_details_section",
    "fieldtype": "Section Break",
    "label": "Product Details"
@@ -454,11 +456,16 @@
    "label": "Retrieve BOM From",
    "options": "\nCosting BOM\nRegular Production BOM",
    "reqd": 1
+  },
+  {
+   "fieldname": "cash_inflow",
+   "fieldtype": "Button",
+   "label": "Cash Inflow"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-21 22:32:12.805293",
+ "modified": "2024-12-21 23:26:41.831016",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

@@ -49,6 +49,7 @@ frappe.ui.form.on("Cost Sheet", {
       "label",
       `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
+    disable_save_button_with_tooltip(frm);
   },
   alternate_batch_size_uom(frm) {
     frm.set_df_property(

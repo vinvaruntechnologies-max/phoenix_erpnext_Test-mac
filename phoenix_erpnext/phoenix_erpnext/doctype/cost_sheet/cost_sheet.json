@@ -126,9 +126,9 @@
   },
   {
    "fieldname": "type_of_formulation",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Type Of Formulation",
-   "options": "Tablets\nCapsules\nOintments and Creams\nLiquids\nAmpoules\nSterile Liquid Vials"
+   "options": "Type Of Formulation"
   },
   {
    "fieldname": "no_of_unit_per_pack",
@@ -397,8 +397,7 @@
    "default": "0",
    "fieldname": "average_weight",
    "fieldtype": "Float",
-   "label": "Average Weight",
-   "read_only": 1
+   "label": "Average Weight"
   },
   {
    "fieldname": "cost_per",
@@ -451,7 +450,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-21 20:36:54.871458",
+ "modified": "2024-12-21 21:20:06.171746",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

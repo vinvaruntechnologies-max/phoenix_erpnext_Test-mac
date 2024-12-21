@@ -48,6 +48,21 @@ frappe.ui.form.on("Cost Sheet", {
       `Cost Per ${frm.doc.unit} ${frm.doc.alternate_batch_size_uom}`
     );
   },
+  type_of_formulation(frm) {
+    console.log("dddd", frm.doc.type_of_formulation);
+    if (
+      frm.doc.type_of_formulation === "Tablets" ||
+      frm.doc.type_of_formulation === "Capsules"
+    ) {
+      frm.set_df_property("average_weight", "label", "Average Weight");
+    } else {
+      frm.set_df_property(
+        "average_weight",
+        "label",
+        "Fill Volume / Fill Weight"
+      );
+    }
+  },
   /**
    * retrieve_from_bom(frm)
    *
@@ -234,8 +249,28 @@ frappe.ui.form.on("Cost Sheet", {
                   total_material_cost =
                     raw_material_cost + packing_material_cost;
                   total_material_qty = raw_material_qty + packing_material_qty;
-                  //!Assuming input only KG converting to mg
-                  average_weight = (average_weight / bom_data.quantity) * 1000000;
+                  if (
+                    frm.doc.type_of_formulation === "Tablets" ||
+                    frm.doc.type_of_formulation === "Capsules"
+                  ) {
+                    //!Assuming input only KG converting to mg
+                    average_weight =
+                      (average_weight / bom_data.quantity) * 1000000;
+                    //!Assuming input only KG converting to mg - hard coded
+                    frm.set_value("average_weight_uom", "mg");
+                  } else if (
+                    frm.doc.type_of_formulation === "Ointments" ||
+                    frm.doc.type_of_formulation === "Creams" ||
+                    frm.doc.type_of_formulation === "Gel"
+                  ) {
+                    average_weight =
+                      (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+                    frm.set_value("average_weight_uom", "KG");
+                  } else {
+                    average_weight =
+                      (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+                    frm.set_value("average_weight_uom", "Litre");
+                  }
                   frm.refresh_field(
                     is_packing ? "packing_materials" : "raw_materials"
                   );
@@ -247,11 +282,10 @@ frappe.ui.form.on("Cost Sheet", {
                   frm.set_value("packing_material_cost", packing_material_cost);
                   frm.set_value("total_material_cost", total_material_cost);
                   frm.set_value("average_weight", average_weight);
-                  //!Assuming input only KG converting to mg - hard coded
-                  frm.set_value("average_weight_uom", 'mg');
                 }
                 if (!is_packing) {
                   frm.set_value("label_claim_type", bom_data.label_claim_type);
+                  frm.set_value("label_claim", []);
                   if (
                     bom_data &&
                     bom_data.label_claim_items &&
@@ -369,9 +403,9 @@ frappe.ui.form.on("Cost Sheet", {
  * Each tablets contains
  * and table below with item, strength, uom
  */
-//TODO: make all rows read only except check box in pm and rm table, calculate avg weight
-//TODO: average weight if type of forumlation is tablets or capsules else fill weight / fill volume will be selected
-//TODO: create link fields for others in product details
+//TODO: make all rows read only except check box in pm and rm table, calculate avg weight - done
+//TODO: average weight if type of forumlation is tablets or capsules else fill weight / fill volume will be selected - done
+//TODO: create link fields for others in product details - done
 //TODO: add checkbox to allow production BOM in cost sheet also and retrieve it, have to change the get query condition based on this in main frappe call
 //TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total?
 //TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0

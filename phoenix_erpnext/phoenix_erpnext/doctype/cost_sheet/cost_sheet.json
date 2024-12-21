@@ -2,14 +2,15 @@
  "actions": [],
  "allow_import": 1,
  "allow_rename": 1,
+ "autoname": "naming_series:",
  "creation": "2024-12-16 17:40:43.478303",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "costing_details_tab",
   "section_break_full",
+  "naming_series",
   "company_name",
-  "cost_sheet_no",
   "cost_sheet_name",
   "cost_sheet_date",
   "customer_name",
@@ -76,13 +77,6 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Cost Sheet Name",
-   "reqd": 1
-  },
-  {
-   "fieldname": "cost_sheet_no",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Cost Sheet No",
    "reqd": 1
   },
   {
@@ -461,14 +455,22 @@
    "fieldname": "cash_inflow",
    "fieldtype": "Button",
    "label": "Cash Inflow"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Naming Series",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-21 23:26:41.831016",
+ "modified": "2024-12-22 00:13:45.773741",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

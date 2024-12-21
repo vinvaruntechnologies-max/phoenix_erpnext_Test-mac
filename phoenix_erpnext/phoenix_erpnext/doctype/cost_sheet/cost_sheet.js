@@ -38,14 +38,14 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_df_property(
       "cost_per",
       "label",
-      `Cost Per ${frm.doc.unit} ${frm.doc.alternate_batch_size_uom}`
+      `Cost Per ${frm.doc.unit || ''} ${frm.doc.alternate_batch_size_uom || ''}`
     );
   },
   alternate_batch_size_uom(frm) {
     frm.set_df_property(
       "cost_per",
       "label",
-      `Cost Per ${frm.doc.unit} ${frm.doc.alternate_batch_size_uom}`
+      `Cost Per ${frm.doc.unit || ''} ${frm.doc.alternate_batch_size_uom || ''}`
     );
   },
   type_of_formulation(frm) {
@@ -111,6 +111,15 @@ frappe.ui.form.on("Cost Sheet", {
       return;
     }
 
+    if (!frm.doc.retrieve_bom_from) {
+      frappe.throw(__("Choose 'Retrieve BOM From' first"));
+      return;
+    }
+    const filter_condition =
+      frm.doc.retrieve_bom_from === "Costing BOM"
+        ? { custom_for_costing_only: "Yes", item: frm.doc.item }
+        : { custom_for_costing_only: "No", item: frm.doc.item };
+
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
 
@@ -118,10 +127,7 @@ frappe.ui.form.on("Cost Sheet", {
       method: "frappe.client.get_list",
       args: {
         doctype: "BOM",
-        filters: {
-          custom_for_costing_only: "Yes",
-          item: frm.doc.item,
-        },
+        filters: filter_condition,
         fields: ["name", "custom_is_packing_bom", "quantity"], // Fetch BOM name and packing indicator
       },
       callback: function (response) {

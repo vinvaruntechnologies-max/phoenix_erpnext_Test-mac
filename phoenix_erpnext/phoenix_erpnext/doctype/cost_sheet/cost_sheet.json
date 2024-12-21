@@ -60,7 +60,7 @@
   "product_details_section",
   "type_of_formulation",
   "average_weight",
-  "fill_weight_fill_volume",
+  "average_weight_uom",
   "column_break_xgvl",
   "no_of_unit_per_pack",
   "unit",
@@ -394,6 +394,7 @@
    "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "average_weight",
    "fieldtype": "Float",
    "label": "Average Weight",
@@ -403,12 +404,6 @@
    "fieldname": "cost_per",
    "fieldtype": "Float",
    "label": "Cost Per"
-  },
-  {
-   "fieldname": "fill_weight_fill_volume",
-   "fieldtype": "Float",
-   "label": "Fill Weight / Fill Volume",
-   "read_only": 1
   },
   {
    "fieldname": "alternate_batch_size_uom",
@@ -445,11 +440,18 @@
    "fieldtype": "Link",
    "label": "Label Claim Type",
    "options": "Label Contains"
+  },
+  {
+   "default": "mg",
+   "fieldname": "average_weight_uom",
+   "fieldtype": "Data",
+   "label": "Average Weight UOM",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-21 17:21:11.314539",
+ "modified": "2024-12-21 20:36:54.871458",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

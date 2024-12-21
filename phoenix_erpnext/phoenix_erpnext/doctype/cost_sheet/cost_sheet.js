@@ -174,6 +174,7 @@ frappe.ui.form.on("Cost Sheet", {
           let raw_material_qty = 0;
           let packing_material_qty = 0;
           let total_material_qty = 0;
+          let average_weight = 0;
           // Fetch and populate child items from each BOM
           const fetch_bom_details = (bom_name, is_packing) => {
             let pm_bom_qty = packing_boms[0].quantity;
@@ -215,6 +216,8 @@ frappe.ui.form.on("Cost Sheet", {
                     entry.bom_no = item.bom_no;
                     entry.source_warehouse = item.source_warehouse;
                     entry.do_not_explode = item.do_not_explode;
+                    entry.custom_include_in_avg_wt_ =
+                      item.custom_include_in_avg_wt_;
                     // calculation for materials summary on retrieval
                     if (is_packing) {
                       packing_material_cost += entry.amount;
@@ -222,13 +225,17 @@ frappe.ui.form.on("Cost Sheet", {
                     } else {
                       raw_material_cost += entry.amount;
                       raw_material_qty += entry.qty;
+                      // average weight / fill wt calculation
+                      if (item.custom_include_in_avg_wt_ === 1)
+                        average_weight += entry.qty;
                     }
                   });
 
                   total_material_cost =
                     raw_material_cost + packing_material_cost;
                   total_material_qty = raw_material_qty + packing_material_qty;
-
+                  //!Assuming input only KG converting to mg
+                  average_weight = (average_weight / bom_data.quantity) * 1000000;
                   frm.refresh_field(
                     is_packing ? "packing_materials" : "raw_materials"
                   );
@@ -239,6 +246,9 @@ frappe.ui.form.on("Cost Sheet", {
                   frm.set_value("raw_material_cost", raw_material_cost);
                   frm.set_value("packing_material_cost", packing_material_cost);
                   frm.set_value("total_material_cost", total_material_cost);
+                  frm.set_value("average_weight", average_weight);
+                  //!Assuming input only KG converting to mg - hard coded
+                  frm.set_value("average_weight_uom", 'mg');
                 }
                 if (!is_packing) {
                   frm.set_value("label_claim_type", bom_data.label_claim_type);
@@ -378,3 +388,4 @@ frappe.ui.form.on("Cost Sheet", {
 // else by default only RM, PM, Active should come if custom_packing_material_bom is not selected ( initial form load )
 //TODO: need script to add freight cost to amount in BOM dt row-wise
 //TODO: highlight the missing mandatory field in the form for better ux
+//TODO: Average wt conversion factor to change based on item level uom to mg

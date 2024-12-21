@@ -395,7 +395,8 @@
    "default": "0",
    "fieldname": "average_weight",
    "fieldtype": "Float",
-   "label": "Average Weight"
+   "label": "Average Weight",
+   "read_only": 1
   },
   {
    "fieldname": "cost_per",
@@ -473,7 +474,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-22 01:10:42.298196",
+ "modified": "2024-12-22 02:01:15.382174",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

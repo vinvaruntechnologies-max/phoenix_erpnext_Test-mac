@@ -389,6 +389,10 @@ frappe.ui.form.on("Cost Sheet", {
       "development_charges",
       "dpco_conversion_cost",
       "profit_margin_",
+      //"no_of_unit_per_pack",
+      //"unit",
+      "batch_size",
+      "alternate_batch_size"
     ];
 
     let invalidFields = [];

@@ -35,12 +35,18 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("total_material_cost", 0);
   },
   unit(frm) {
-    console.log('unit', frm.doc.unit)
-      frm.set_df_property(
-        "cost_per",
-        "label",
-        `Cost Per ${frm.doc.unit} ${frm.doc.type_of_formulation}`
-      );
+    frm.set_df_property(
+      "cost_per",
+      "label",
+      `Cost Per ${frm.doc.unit} ${frm.doc.alternate_batch_size_uom}`
+    );
+  },
+  alternate_batch_size_uom(frm) {
+    frm.set_df_property(
+      "cost_per",
+      "label",
+      `Cost Per ${frm.doc.unit} ${frm.doc.alternate_batch_size_uom}`
+    );
   },
   /**
    * retrieve_from_bom(frm)
@@ -255,7 +261,10 @@ frappe.ui.form.on("Cost Sheet", {
       frappe.msgprint(__("Enter 'unit' first under Product Details section"));
       return;
     }
-
+    if (!frm.doc.alternate_batch_size_uom) {
+      frappe.msgprint(__("Enter 'Alternate Batch Size UOM' first"));
+      return;
+    }
     if (
       !(frm.doc.raw_materials && frm.doc.packing_materials) ||
       (frm.doc.raw_materials.length === 0 &&
@@ -291,7 +300,7 @@ frappe.ui.form.on("Cost Sheet", {
           profit_margin_: frm.doc.profit_margin_,
           batch_size: frm.doc.batch_size,
           freight: frm.doc.freight,
-          unit: frm.doc.unit
+          unit: frm.doc.unit,
         },
       },
       callback: (res) => {
@@ -325,7 +334,7 @@ frappe.ui.form.on("Cost Sheet", {
 
 //TODO: make dpco a data field - done
 //TODO: change unit label dynamically and move it below materials summary - done
-//TODO: label claim dt new, should be a child table in cost sheet
+//TODO: label claim dt new, should be a child table in cost sheet pulled from BOM
 //TODO: for label claim
 /**
  * Each tablets contains
@@ -334,6 +343,7 @@ frappe.ui.form.on("Cost Sheet", {
 //TODO: make all rows read only except check box in pm and rm table, calculate avg weight
 //TODO: average weight if type of forumlation is tablets else fill weight / fill volume will be selected
 //TODO: create link fields for others in product details
+//TODO: add checkbox to allow production BOM in cost sheet before retrieving it
 //TODO: good to have is a clear button which clears the cost section fields
 //TODO: form validation client side to be added for manual entry fields
 //TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save

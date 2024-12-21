@@ -15,9 +15,10 @@
   "customer_location",
   "column_break_pzsy",
   "item",
-  "uom",
   "batch_size",
+  "uom",
   "alternate_batch_size",
+  "alternate_batch_size_uom",
   "section_break_dbgw",
   "retrieve_from_bom",
   "raw_materials",
@@ -122,7 +123,8 @@
   {
    "fieldname": "type_of_formulation",
    "fieldtype": "Select",
-   "label": "Type Of Formulation"
+   "label": "Type Of Formulation",
+   "options": "Tablets\nCapsules\nOintments and Creams\nLiquids\nAmpoules\nSterile Liquid Vials"
   },
   {
    "fieldname": "no_of_unit_per_pack",
@@ -162,7 +164,7 @@
    "fetch_from": "item.stock_uom",
    "fieldname": "uom",
    "fieldtype": "Data",
-   "label": "UOM",
+   "label": "Batch Size UOM",
    "read_only": 1
   },
   {
@@ -395,26 +397,32 @@
   },
   {
    "fieldname": "average_weight",
-   "fieldtype": "Select",
+   "fieldtype": "Float",
    "label": "Average Weight",
    "read_only": 1
   },
   {
    "fieldname": "cost_per",
    "fieldtype": "Float",
-   "label": "Cost Per",
-   "read_only": 1
+   "label": "Cost Per"
   },
   {
    "fieldname": "fill_weight_fill_volume",
-   "fieldtype": "Select",
+   "fieldtype": "Float",
    "label": "Fill Weight / FIll Volume",
    "read_only": 1
+  },
+  {
+   "fieldname": "alternate_batch_size_uom",
+   "fieldtype": "Link",
+   "label": "Alternate Batch Size UOM",
+   "options": "UOM",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-21 02:00:13.413719",
+ "modified": "2024-12-21 12:26:43.740586",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

@@ -30,6 +30,7 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("alternate_batch_size", frm.doc.batch_size);
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
+    disable_save_button_with_tooltip(frm);
   },
   alternate_batch_size(frm) {
     frm.set_value("raw_materials", []);
@@ -40,6 +41,7 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("raw_material_cost", 0);
     frm.set_value("packing_material_cost", 0);
     frm.set_value("total_material_cost", 0);
+    disable_save_button_with_tooltip(frm);
   },
   unit(frm) {
     frm.set_df_property(
@@ -68,6 +70,39 @@ frappe.ui.form.on("Cost Sheet", {
         "Fill Volume / Fill Weight"
       );
     }
+  },
+  process_loss_rm_(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  process_loss_pm_(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  testing_charges_rm(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  testing_charges_pm(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  testing_charges_finished_goods(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  rubber_stereos(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  foil_printing_artwork_block_and_film_making(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  development_charges(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  dpco_conversion_cost(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  profit_margin_(frm) {
+    disable_save_button_with_tooltip(frm);
+  },
+  apply_profit_margin(frm) {
+    disable_save_button_with_tooltip(frm);
   },
   /**
    * retrieve_from_bom(frm)
@@ -340,6 +375,7 @@ frappe.ui.form.on("Cost Sheet", {
 
           packing_boms.forEach((bom) => fetch_bom_details(bom.name, true));
           raw_boms.forEach((bom) => fetch_bom_details(bom.name, false));
+          disable_save_button_with_tooltip(frm);
         } else {
           frappe.msgprint(__("No BOMs found for the selected item."));
         }
@@ -392,7 +428,7 @@ frappe.ui.form.on("Cost Sheet", {
       //"no_of_unit_per_pack",
       //"unit",
       "batch_size",
-      "alternate_batch_size"
+      "alternate_batch_size",
     ];
 
     let invalidFields = [];
@@ -473,6 +509,8 @@ frappe.ui.form.on("Cost Sheet", {
           }
         }
         frappe.msgprint("Cost Calculated 🤑🎉");
+        frm.refresh(); // Refresh the form to fetch updated values
+        enable_save_button(frm); // Re-enable the save button
       },
     });
   },
@@ -515,6 +553,26 @@ frappe.ui.form.on("Cost Sheet", {
   },
 });
 
+// Function to disable the save button and add a tooltip
+function disable_save_button_with_tooltip(frm) {
+  const saveButton = document.querySelector('.btn-primary[data-label="Save"]');
+  if (saveButton) {
+    saveButton.disabled = true; // Disable the button
+    saveButton.style.opacity = "0.6"; // Visual indication of being disabled
+    saveButton.title = 'Save is disabled, "Calculate Cost" to enable it.'; // Tooltip message
+  }
+}
+
+// Function to enable the save button and remove the tooltip
+function enable_save_button(frm) {
+  const saveButton = document.querySelector('.btn-primary[data-label="Save"]');
+  if (saveButton) {
+    saveButton.disabled = false; // Re-enable the button
+    saveButton.style.opacity = "1"; // Restore original style
+    saveButton.title = ""; // Remove the tooltip
+  }
+}
+
 //TODO: make dpco a data field - done
 //TODO: change unit label dynamically and move it below materials summary - done
 //TODO: label claim dt new, should be a child table in cost sheet pulled from BOM - done
@@ -530,7 +588,7 @@ frappe.ui.form.on("Cost Sheet", {
 //TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total? - done
 //TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0 - done
 //TODO: form validation client side to be added for manual entry fields - done
-//TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save
+//TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save - done
 //---------------------------------------------------
 
 //TODOs: for future enhancements v2

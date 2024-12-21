@@ -174,7 +174,6 @@ frappe.ui.form.on("Cost Sheet", {
           let raw_material_qty = 0;
           let packing_material_qty = 0;
           let total_material_qty = 0;
-          let total_freight_cost = 0;
           // Fetch and populate child items from each BOM
           const fetch_bom_details = (bom_name, is_packing) => {
             let pm_bom_qty = packing_boms[0].quantity;
@@ -216,7 +215,6 @@ frappe.ui.form.on("Cost Sheet", {
                     entry.bom_no = item.bom_no;
                     entry.source_warehouse = item.source_warehouse;
                     entry.do_not_explode = item.do_not_explode;
-                    total_freight_cost += entry.freight;
                     // calculation for materials summary on retrieval
                     if (is_packing) {
                       packing_material_cost += entry.amount;
@@ -241,7 +239,6 @@ frappe.ui.form.on("Cost Sheet", {
                   frm.set_value("raw_material_cost", raw_material_cost);
                   frm.set_value("packing_material_cost", packing_material_cost);
                   frm.set_value("total_material_cost", total_material_cost);
-                  frm.set_value("freight", total_freight_cost);
                 }
               },
             });
@@ -299,7 +296,6 @@ frappe.ui.form.on("Cost Sheet", {
           apply_profit_margin: frm.doc.apply_profit_margin,
           profit_margin_: frm.doc.profit_margin_,
           batch_size: frm.doc.batch_size,
-          freight: frm.doc.freight,
           unit: frm.doc.unit,
         },
       },
@@ -347,6 +343,7 @@ frappe.ui.form.on("Cost Sheet", {
 //TODO: good to have is a clear button which clears the cost section fields
 //TODO: form validation client side to be added for manual entry fields
 //TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save
+//TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total?
 //---------------------------------------------------
 
 //TODOs: for future enhancements v2
@@ -357,3 +354,4 @@ frappe.ui.form.on("Cost Sheet", {
 // if custom_packing_material_bom = "No" then only Items with RM, "Active"  should come in dropdown
 // else by default only RM, PM, Active should come if custom_packing_material_bom is not selected ( initial form load )
 //TODO: need script to add freight cost to amount in BOM dt row-wise
+//TODO: highlight the missing mandatory field in the form for better ux

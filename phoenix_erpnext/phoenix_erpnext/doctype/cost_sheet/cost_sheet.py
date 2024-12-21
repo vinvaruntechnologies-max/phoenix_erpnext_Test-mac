@@ -32,7 +32,6 @@ def calculate_cost(data):
     apply_profit_margin = data.get("apply_profit_margin", 0)
     profit_margin_ = float(data.get("profit_margin_", 0))
     batch_size = float(data.get("batch_size", 0))
-    freight = float(data.get("freight", 0))
     unit = float(data.get("unit", 0))
 
     net_total = 0
@@ -49,7 +48,6 @@ def calculate_cost(data):
         + foil_printing_artwork_block_and_film_making
         + development_charges
         + dpco_conversion_cost
-        + freight
     )
     # ? apply profit margin only for rm and pm incl. process loss or excluding ?
     profit_margin_rs = 0

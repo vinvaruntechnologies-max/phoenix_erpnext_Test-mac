@@ -57,6 +57,7 @@
   "cost_per",
   "calculate_cost",
   "cash_inflow",
+  "clear",
   "materials_summary_tab",
   "section_break_gnfa",
   "raw_material_qty",
@@ -399,7 +400,8 @@
   {
    "fieldname": "cost_per",
    "fieldtype": "Float",
-   "label": "Cost Per"
+   "label": "Cost Per",
+   "read_only": 1
   },
   {
    "fieldname": "alternate_batch_size_uom",
@@ -462,11 +464,16 @@
    "in_list_view": 1,
    "label": "Naming Series",
    "reqd": 1
+  },
+  {
+   "fieldname": "clear",
+   "fieldtype": "Button",
+   "label": "Clear"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-22 00:13:45.773741",
+ "modified": "2024-12-22 01:10:42.298196",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

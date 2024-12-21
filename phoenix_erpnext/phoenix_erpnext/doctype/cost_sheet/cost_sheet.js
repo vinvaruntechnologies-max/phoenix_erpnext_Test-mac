@@ -1,6 +1,8 @@
 // Copyright (c) 2024, Navin R C and contributors
 // For license information, please see license.txt
 let total_cash_inflow = -1;
+let cost_per_unit = 0;
+let cost_per_ = 0;
 frappe.ui.form.on("Cost Sheet", {
   refresh: function (frm) {
     frm.set_query("item_code", "raw_materials", function (doc, cdt, cdn) {
@@ -393,7 +395,8 @@ frappe.ui.form.on("Cost Sheet", {
             cost_per_unit: response.cost_per_unit,
             cost_per: response.cost_per,
           };
-
+          cost_per_unit = response.cost_per_unit;
+          cost_per_ = response.cost_per;
           for (let field in fieldsToUpdate) {
             if (fieldsToUpdate.hasOwnProperty(field)) {
               frm.set_value(field, fieldsToUpdate[field]);
@@ -410,7 +413,7 @@ frappe.ui.form.on("Cost Sheet", {
       frappe.msgprint(
         __(`
         Total Cash Margin for the batch size of <b>${frm.doc.batch_size}</b> is: <b>${total_cash_inflow} ₹</b> derived from
-        RM PM Cost, Testing Charges, DPCO, Profit Margin, and Miscellaneous Charges.
+        RM PM Cost, Testing Charges, DPCO, Profit Margin, and Miscellaneous Charges.💰
         `)
       );
     } else {
@@ -420,6 +423,28 @@ frappe.ui.form.on("Cost Sheet", {
         `)
       );
     }
+  },
+  clear(frm) {
+    frm.set_value("process_loss_rm_", 0);
+    frm.set_value("process_loss_pm_", 0);
+    frm.set_value("process_loss_cost", 0);
+    frm.set_value("testing_charges_rm", 0);
+    frm.set_value("testing_charges_pm", 0);
+    frm.set_value("testing_charges_finished_goods", 0);
+    frm.set_value("foil_printing_artwork_block_and_film_making", 0);
+    frm.set_value("development_charges", 0);
+    frm.set_value("dpco_conversion_cost", 0);
+    frm.set_value("profit_margin_", 0);
+    frm.set_value("profit_margin_rs", 0);
+    frm.set_value("apply_profit_margin", 0);
+    frm.set_value("cost_per_unit", 0);
+    frm.set_value("cost_per", 0);
+    frm.set_value("total_cost_after_process_loss", frm.doc.total_material_cost);
+    frm.set_value("total_before_profit_margin", frm.doc.total_material_cost);
+    frm.set_value("net_total", frm.doc.total_material_cost);
+    frm.set_value("cost_per_unit", cost_per_unit);
+    frm.set_value("cost_per", cost_per_);
+    frappe.msgprint("Cleared! 🤙")
   },
 });
 

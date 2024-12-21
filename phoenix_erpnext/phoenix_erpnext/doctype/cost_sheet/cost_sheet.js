@@ -92,7 +92,7 @@ frappe.ui.form.on("Cost Sheet", {
 
   retrieve_from_bom(frm) {
     if (!frm.doc.item) {
-      frappe.msgprint(__("Select an item first"));
+      frappe.throw(__("Select an item first"));
       return;
     }
 
@@ -149,7 +149,7 @@ frappe.ui.form.on("Cost Sheet", {
           }
 
           if (!frm.doc.batch_size) {
-            frappe.msgprint(__("Enter Batch Size for costing"));
+            frappe.throw(__("Enter Batch Size for costing"));
             return;
           }
 
@@ -158,12 +158,12 @@ frappe.ui.form.on("Cost Sheet", {
           }
 
           if (frm.doc.batch_size <= 0) {
-            frappe.msgprint(__("Enter valid Batch Size"));
+            frappe.throw(__("Enter valid Batch Size"));
             return;
           }
 
           if (frm.doc.alternate_batch_size <= 0) {
-            frappe.msgprint(__("Enter valid Alternate Batch Size"));
+            frappe.throw(__("Enter valid Alternate Batch Size"));
             return;
           }
 
@@ -240,6 +240,29 @@ frappe.ui.form.on("Cost Sheet", {
                   frm.set_value("packing_material_cost", packing_material_cost);
                   frm.set_value("total_material_cost", total_material_cost);
                 }
+                if (!is_packing) {
+                  frm.set_value("label_claim_type", bom_data.label_claim_type);
+                  if (
+                    bom_data &&
+                    bom_data.label_claim_items &&
+                    bom_data.label_claim_items.length > 0
+                  ) {
+                    bom_data.label_claim_items.forEach((item) => {
+                      let label_claim_entry = frm.add_child("label_claim");
+                      label_claim_entry.item = item.item;
+                      label_claim_entry.description = item.description;
+                      label_claim_entry.strength = item.strength;
+                      label_claim_entry.uom = item.uom;
+                    });
+                    frm.refresh_field("label_claim");
+                  } else {
+                    frappe.msgprint(
+                      __(
+                        "There is no label claim details added for this product's raw material BOM"
+                      )
+                    );
+                  }
+                }
               },
             });
           };
@@ -255,11 +278,11 @@ frappe.ui.form.on("Cost Sheet", {
 
   calculate_cost(frm) {
     if (!frm.doc.unit) {
-      frappe.msgprint(__("Enter 'unit' first under Product Details section"));
+      frappe.throw(__("Enter 'unit' first under Product Details section"));
       return;
     }
     if (!frm.doc.alternate_batch_size_uom) {
-      frappe.msgprint(__("Enter 'Alternate Batch Size UOM' first"));
+      frappe.throw(__("Enter 'Alternate Batch Size UOM' first"));
       return;
     }
     if (
@@ -330,20 +353,20 @@ frappe.ui.form.on("Cost Sheet", {
 
 //TODO: make dpco a data field - done
 //TODO: change unit label dynamically and move it below materials summary - done
-//TODO: label claim dt new, should be a child table in cost sheet pulled from BOM
-//TODO: for label claim
+//TODO: label claim dt new, should be a child table in cost sheet pulled from BOM - done
+//TODO: for label claim - done
 /**
  * Each tablets contains
  * and table below with item, strength, uom
  */
 //TODO: make all rows read only except check box in pm and rm table, calculate avg weight
-//TODO: average weight if type of forumlation is tablets else fill weight / fill volume will be selected
+//TODO: average weight if type of forumlation is tablets or capsules else fill weight / fill volume will be selected
 //TODO: create link fields for others in product details
-//TODO: add checkbox to allow production BOM in cost sheet before retrieving it
-//TODO: good to have is a clear button which clears the cost section fields
+//TODO: add checkbox to allow production BOM in cost sheet also and retrieve it, have to change the get query condition based on this in main frappe call
+//TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total?
+//TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0
 //TODO: form validation client side to be added for manual entry fields
 //TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save
-//TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total?
 //---------------------------------------------------
 
 //TODOs: for future enhancements v2

@@ -65,6 +65,7 @@
   "no_of_unit_per_pack",
   "unit",
   "section_break_vpaz",
+  "label_claim_type",
   "label_claim"
  ],
  "fields": [
@@ -399,7 +400,6 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.unit && doc.alternate_batch_size_uom\n",
    "fieldname": "cost_per",
    "fieldtype": "Float",
    "label": "Cost Per"
@@ -439,11 +439,17 @@
   {
    "fieldname": "section_break_vpaz",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "label_claim_type",
+   "fieldtype": "Link",
+   "label": "Label Claim Type",
+   "options": "Label Contains"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-21 16:31:07.960318",
+ "modified": "2024-12-21 17:21:11.314539",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

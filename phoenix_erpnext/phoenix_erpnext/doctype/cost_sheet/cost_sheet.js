@@ -113,12 +113,18 @@ frappe.ui.form.on("Cost Sheet", {
 
   retrieve_from_bom(frm) {
     if (!frm.doc.item) {
-      frappe.throw(__("Select an item first"));
+      frappe.msgprint({
+        message: __("Select an item first"),
+        indicator: "red",
+      });
       return;
     }
 
     if (!frm.doc.retrieve_bom_from) {
-      frappe.throw(__("Choose 'Retrieve BOM From' first"));
+      frappe.msgprint({
+        message: __("Choose 'Retrieve BOM From' first"),
+        indicator: "red",
+      });
       return;
     }
     const filter_condition =
@@ -176,7 +182,10 @@ frappe.ui.form.on("Cost Sheet", {
           }
 
           if (!frm.doc.batch_size) {
-            frappe.throw(__("Enter Batch Size for costing"));
+            frappe.msgprint({
+              message: __("Enter Batch Size for costing"),
+              indicator: "red",
+            });
             return;
           }
 
@@ -185,12 +194,18 @@ frappe.ui.form.on("Cost Sheet", {
           }
 
           if (frm.doc.batch_size <= 0) {
-            frappe.throw(__("Enter valid Batch Size"));
+            frappe.msgprint({
+              message: __("Enter valid Batch Size"),
+              indicator: "red",
+            });
             return;
           }
 
           if (frm.doc.alternate_batch_size <= 0) {
-            frappe.throw(__("Enter valid Alternate Batch Size"));
+            frappe.msgprint({
+              message: __("Enter valid Alternate Batch Size"),
+              indicator: "red",
+            });
             return;
           }
 
@@ -335,11 +350,17 @@ frappe.ui.form.on("Cost Sheet", {
   calculate_cost(frm) {
     cash_inflow = 0; // to indicate calculate cost button is clicked
     if (!frm.doc.unit) {
-      frappe.throw(__("Enter 'unit' first under Product Details section"));
+      frappe.msgprint({
+        message: __("Enter 'unit' first under Product Details section"),
+        indicator: "red",
+      });
       return;
     }
     if (!frm.doc.alternate_batch_size_uom) {
-      frappe.throw(__("Enter 'Alternate Batch Size UOM' first"));
+      frappe.msgprint({
+        message: __("Enter 'Alternate Batch Size UOM' first"),
+        indicator: "red",
+      });
       return;
     }
     if (
@@ -347,11 +368,54 @@ frappe.ui.form.on("Cost Sheet", {
       (frm.doc.raw_materials.length === 0 &&
         frm.doc.packing_materials.length === 0)
     ) {
-      frappe.throw(
-        __(
+      frappe.msgprint({
+        message: __(
           "BOM Items under Materials section are empty click 'Retrieve From BOM' again"
-        )
-      );
+        ),
+        indicator: "red",
+      });
+      return;
+    }
+
+    const field_list = [
+      "process_loss_rm_",
+      "process_loss_pm_",
+      "process_loss_cost",
+      "testing_charges_rm",
+      "testing_charges_pm",
+      "testing_charges_finished_goods",
+      "rubber_stereos",
+      "foil_printing_artwork_block_and_film_making",
+      "development_charges",
+      "dpco_conversion_cost",
+      "profit_margin_",
+    ];
+
+    let invalidFields = [];
+
+    field_list.forEach((value) => {
+      let value_to_check = frm.doc[value];
+
+      // Check if the value is not a number or is less than 0
+      if (
+        typeof value_to_check !== "number" ||
+        !isFinite(value_to_check) ||
+        value_to_check < 0
+      ) {
+        invalidFields.push(value);
+      }
+    });
+
+    if (invalidFields.length > 0) {
+      // Prepare the error message with a list of invalid fields
+      let errorMessage =
+        "The following fields contain invalid values or are less than 0:<br>";
+      invalidFields.forEach((field) => {
+        errorMessage += `- ${field}<br>`;
+      });
+
+      // Show the error message in a single popup
+      frappe.msgprint({ message: __(errorMessage), indicator: "red" });
       return;
     }
     // Call calculate method from BE
@@ -431,20 +495,19 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("testing_charges_rm", 0);
     frm.set_value("testing_charges_pm", 0);
     frm.set_value("testing_charges_finished_goods", 0);
+    frm.set_value("rubber_stereos", 0);
     frm.set_value("foil_printing_artwork_block_and_film_making", 0);
     frm.set_value("development_charges", 0);
     frm.set_value("dpco_conversion_cost", 0);
     frm.set_value("profit_margin_", 0);
     frm.set_value("profit_margin_rs", 0);
     frm.set_value("apply_profit_margin", 0);
-    frm.set_value("cost_per_unit", 0);
-    frm.set_value("cost_per", 0);
     frm.set_value("total_cost_after_process_loss", frm.doc.total_material_cost);
     frm.set_value("total_before_profit_margin", frm.doc.total_material_cost);
     frm.set_value("net_total", frm.doc.total_material_cost);
     frm.set_value("cost_per_unit", cost_per_unit);
     frm.set_value("cost_per", cost_per_);
-    frappe.msgprint("Cleared! 🤙")
+    frappe.msgprint("Cleared! 🤙");
   },
 });
 
@@ -461,8 +524,8 @@ frappe.ui.form.on("Cost Sheet", {
 //TODO: create link fields for others in product details - done
 //TODO: add checkbox to allow production BOM in cost sheet also and retrieve it, have to change the get query condition based on this in main frappe call - done
 //TODO: actual earnings to company calculation shown with fields and values - can we show it in a table as key values and total? - done
-//TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0
-//TODO: form validation client side to be added for manual entry fields
+//TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0 - done
+//TODO: form validation client side to be added for manual entry fields - done
 //TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save
 //---------------------------------------------------
 

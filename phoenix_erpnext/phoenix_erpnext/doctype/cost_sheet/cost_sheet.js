@@ -20,67 +20,34 @@ frappe.ui.form.on("Cost Sheet", {
         },
       };
     });
-    frm.add_custom_button(__("Retrieve BOMs"), function () {
-      disable_save_button_with_tooltip(frm);
-      if (!frm.doc.item) {
-        frappe.msgprint({
-          message: __("Select an item first"),
-          indicator: "red",
-        });
-        return;
-      }
-
-      if (!frm.doc.retrieve_bom_for) {
-        frappe.msgprint({
-          message: __("Choose 'Retrieve BOM For' first"),
-          indicator: "red",
-        });
-        return;
-      }
-
-      if (!frm.doc.select_raw_material_bom) {
-        frappe.msgprint({
-          message: __("Choose Raw Material BOM first"),
-          indicator: "red",
-        });
-        return;
-      }
-
-      if (!frm.doc.type_of_formulation) {
-        frappe.msgprint({
-          message: __("Choose Type Of Formulation first"),
-          indicator: "red",
-        });
-        return;
-      }
-
-      if (!frm.doc.select_packing_bom) {
-        frappe.msgprint({
-          message: __("Choose Raw Material BOM first"),
-          indicator: "red",
-        });
-        return;
-      }
-      frm.set_value("raw_materials", []);
-      frm.set_value("packing_materials", []);
-
-      const field_list = [
-        "batch_size",
-        "alternate_batch_size",
-        "costing_batch_size",
-        "costing_alternate_batch_size",
-      ];
-
-      validate_fields(frm, field_list);
-
-      fetch_bom_details(frm, frm.doc.select_packing_bom, true);
-      fetch_bom_details(frm, frm.doc.select_raw_material_bom, false);
-    });
     frm.set_df_property(
       "cost_per",
       "label",
       `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
+    const filter_condition =
+      frm.doc.retrieve_bom_for === "Costing BOM"
+        ? {
+            custom_for_costing_only: "Yes",
+            item: frm.doc.item,
+            docstatus: ["!=", 2],
+          }
+        : {
+            custom_for_costing_only: "No",
+            item: frm.doc.item,
+            docstatus: ["!=", 2],
+          };
+
+    frm.set_query("select_raw_material_bom", () => {
+      return {
+        filters: { custom_is_packing_bom: "No", ...filter_condition },
+      };
+    });
+    frm.set_query("select_packing_bom", () => {
+      return {
+        filters: { custom_is_packing_bom: "Yes", ...filter_condition },
+      };
+    });
   },
   validate: function (frm) {
     if (frm.save_disabled) {
@@ -232,32 +199,63 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("raw_material_cost", 0);
     frm.set_value("packing_material_cost", 0);
     frm.set_value("total_material_cost", 0);
-
-    const filter_condition =
-      frm.doc.retrieve_bom_for === "Costing BOM"
-        ? {
-            custom_for_costing_only: "Yes",
-            item: frm.doc.item,
-            docstatus: ["!=", 2],
-          }
-        : {
-            custom_for_costing_only: "No",
-            item: frm.doc.item,
-            docstatus: ["!=", 2],
-          };
-
-    frm.set_query("select_raw_material_bom", () => {
-      return {
-        filters: { custom_is_packing_bom: "No", ...filter_condition },
-      };
-    });
-    frm.set_query("select_packing_bom", () => {
-      return {
-        filters: { custom_is_packing_bom: "Yes", ...filter_condition },
-      };
-    });
   },
+  retrieve_bom(frm) {
+    disable_save_button_with_tooltip(frm);
+    if (!frm.doc.item) {
+      frappe.msgprint({
+        message: __("Select an item first"),
+        indicator: "red",
+      });
+      return;
+    }
 
+    if (!frm.doc.retrieve_bom_for) {
+      frappe.msgprint({
+        message: __("Choose 'Retrieve BOM For' first"),
+        indicator: "red",
+      });
+      return;
+    }
+
+    if (!frm.doc.select_raw_material_bom) {
+      frappe.msgprint({
+        message: __("Choose Raw Material BOM first"),
+        indicator: "red",
+      });
+      return;
+    }
+
+    if (!frm.doc.type_of_formulation) {
+      frappe.msgprint({
+        message: __("Choose Type Of Formulation first"),
+        indicator: "red",
+      });
+      return;
+    }
+
+    if (!frm.doc.select_packing_bom) {
+      frappe.msgprint({
+        message: __("Choose Raw Material BOM first"),
+        indicator: "red",
+      });
+      return;
+    }
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
+
+    const field_list = [
+      "batch_size",
+      "alternate_batch_size",
+      "costing_batch_size",
+      "costing_alternate_batch_size",
+    ];
+
+    validate_fields(frm, field_list);
+
+    fetch_bom_details(frm, frm.doc.select_packing_bom, true);
+    fetch_bom_details(frm, frm.doc.select_raw_material_bom, false);
+  },
   calculate_cost(frm) {
     cash_inflow = 0; // to indicate calculate cost button is clicked
     if (!frm.doc.unit) {
@@ -548,8 +546,8 @@ function enable_save_button(frm) {
     saveButton.style.opacity = "1"; // Restore original style
     saveButton.title = ""; // Remove the tooltip
   }
-   // Allow Save programmatically
-   frm.save_disabled = false; // Clear the custom flag
+  // Allow Save programmatically
+  frm.save_disabled = false; // Clear the custom flag
 }
 
 function validate_fields(frm, field_list) {
@@ -602,7 +600,7 @@ function validate_fields(frm, field_list) {
 //TODO: Keep 2 dropdowns, Select packing BOM and RM BOM for the item ( filter it based on dropdown on ui ), values are filtered based on Costing and Production dropdown value - done
 //TODO: on clicking retrieve from BOM button, Batch size and uom from RM BOM selected and alt batch size and uom from packing BOM selected should be fetched and loaded - done
 //TODO: retrieve the selected BOMs with calculations set with default batch sizes and post change in batch sizes should be retrieved again and recalculated, (button logic on change to be handled) - done
-//TODO: FIX save button getting clickable on clicking retrieve from BOM
+//TODO: FIX save button getting clickable on clicking retrieve from BOM - done
 //TODO: Export as fixtures verify all fixtures and test locally on another bench site setup
 //---------------------------------------------------
 

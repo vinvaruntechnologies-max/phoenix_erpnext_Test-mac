@@ -31,6 +31,7 @@
   "costing_with_custom_batch_size",
   "costing_batch_size",
   "costing_alternate_batch_size",
+  "retrieve_bom",
   "section_break_dbgw",
   "raw_materials",
   "packing_materials",
@@ -139,8 +140,6 @@
    "reqd": 1
   },
   {
-   "collapsible": 1,
-   "collapsible_depends_on": "eval: (doc.raw_materials && doc.raw_materials.length != 0) && (doc.packing_materials && doc.packing_materials.length != 0)\n",
    "fieldname": "section_break_dbgw",
    "fieldtype": "Section Break",
    "label": "Materials"
@@ -538,11 +537,16 @@
    "fieldname": "costing_with_custom_batch_size",
    "fieldtype": "Check",
    "label": "Costing With Custom Batch Size Needed?"
+  },
+  {
+   "fieldname": "retrieve_bom",
+   "fieldtype": "Button",
+   "label": "Retrieve BOM"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-22 23:10:08.716989",
+ "modified": "2024-12-23 01:09:23.912125",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

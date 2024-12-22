@@ -172,6 +172,7 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("select_packing_bom", 0);
     clear_bom_list_defaults(frm);
   },
+
   retrieve_bom(frm) {
     disable_save_button_with_tooltip(frm);
     if (!frm.doc.item) {
@@ -225,6 +226,141 @@ frappe.ui.form.on("Cost Sheet", {
 
     validate_fields(frm, field_list);
 
+    let raw_material_cost = 0;
+    let packing_material_cost = 0;
+    let total_material_cost = 0;
+
+    let raw_material_qty = 0;
+    let packing_material_qty = 0;
+    let total_material_qty = 0;
+
+    // Fetch and populate child items from each BOM
+    const fetch_bom_details = (frm, bom_name, is_packing) => {
+      let average_weight = 0;
+      let pm_bom_qty = frm.doc.alternate_batch_size;
+      let rm_bom_qty = frm.doc.batch_size;
+      let costing_rm_qty = frm.doc.costing_batch_size;
+      let costing_pm_qty = frm.doc.costing_alternate_batch_size;
+
+      let batch_size_rm_conversion_factor =
+        costing_rm_qty && costing_rm_qty > 0 ? costing_rm_qty / rm_bom_qty : 1;
+      let batch_size_pm_conversion_factor =
+        costing_pm_qty && costing_pm_qty > 0 ? costing_pm_qty / pm_bom_qty : 1;
+
+      frappe.call({
+        method: "frappe.client.get",
+        args: {
+          doctype: "BOM",
+          name: bom_name,
+        },
+        callback: function (res) {
+          const bom_data = res.message;
+          if (bom_data && bom_data.items) {
+            bom_data.items.forEach((item) => {
+              let entry = frm.add_child(
+                is_packing ? "packing_materials" : "raw_materials"
+              );
+              entry.item_code = item.item_code;
+              entry.item_name = item.item_name;
+              entry.qty =
+                item.qty *
+                (is_packing
+                  ? batch_size_pm_conversion_factor
+                  : batch_size_rm_conversion_factor);
+              entry.uom = item.uom;
+              entry.rate = item.rate;
+              entry.freight = item.freight;
+              entry.amount = (item.rate + item.freight) * entry.qty;
+              entry.conversion_factor = item.conversion_factor;
+              entry.stock_qty = item.stock_qty;
+              entry.stock_uom = item.stock_uom;
+              entry.operation = item.operation;
+              entry.bom_no = item.bom_no;
+              entry.source_warehouse = item.source_warehouse;
+              entry.do_not_explode = item.do_not_explode;
+              entry.custom_include_in_avg_wt_ = item.custom_include_in_avg_wt_;
+              // calculation for materials summary on retrieval
+              if (is_packing) {
+                packing_material_cost += entry.amount;
+                packing_material_qty += entry.qty;
+              } else {
+                raw_material_cost += entry.amount;
+                raw_material_qty += entry.qty;
+                // average weight / fill wt calculation
+                if (item.custom_include_in_avg_wt_ === 1)
+                  average_weight += entry.qty;
+              }
+            });
+
+            total_material_cost = raw_material_cost + packing_material_cost;
+            total_material_qty = raw_material_qty + packing_material_qty;
+            if (
+              frm.doc.type_of_formulation === "Tablets" ||
+              frm.doc.type_of_formulation === "Capsules"
+            ) {
+              //!Assuming input only KG converting to mg
+              average_weight = (average_weight / bom_data.quantity) * 1000000;
+              //!Assuming input only KG converting to mg - hard coded
+              frm.set_value("average_weight_uom", "mg");
+            } else if (
+              frm.doc.type_of_formulation === "Ointments" ||
+              frm.doc.type_of_formulation === "Creams" ||
+              frm.doc.type_of_formulation === "Gel"
+            ) {
+              average_weight =
+                (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+              frm.set_value("average_weight_uom", "KG");
+            } else {
+              average_weight =
+                (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+              frm.set_value("average_weight_uom", "Litre");
+            }
+            frm.refresh_field(
+              is_packing ? "packing_materials" : "raw_materials"
+            );
+
+            frm.set_value("raw_material_qty", raw_material_qty);
+            frm.set_value("packing_material_qty", packing_material_qty);
+            frm.set_value("total_material_qty", total_material_qty);
+            frm.set_value("raw_material_cost", raw_material_cost);
+            frm.set_value("packing_material_cost", packing_material_cost);
+            frm.set_value("total_material_cost", total_material_cost);
+            frm.set_value("average_weight", average_weight);
+            frm.refresh_field("raw_material_qty");
+            frm.refresh_field("packing_material_qty");
+            frm.refresh_field("total_material_qty");
+            frm.refresh_field("raw_material_cost");
+            frm.refresh_field("packing_material_cost");
+            frm.refresh_field("total_material_cost");
+            frm.refresh_field("average_weight");
+          }
+          if (!is_packing) {
+            frm.set_value("label_claim_type", bom_data.label_claim_type);
+            frm.set_value("label_claim", []);
+            if (
+              bom_data &&
+              bom_data.label_claim_items &&
+              bom_data.label_claim_items.length > 0
+            ) {
+              bom_data.label_claim_items.forEach((item) => {
+                let label_claim_entry = frm.add_child("label_claim");
+                label_claim_entry.item = item.item;
+                label_claim_entry.description = item.description;
+                label_claim_entry.strength = item.strength;
+                label_claim_entry.uom = item.uom;
+              });
+              frm.refresh_field("label_claim");
+            } else {
+              frappe.msgprint(
+                __(
+                  "There is no label claim details added for this product's raw material BOM"
+                )
+              );
+            }
+          }
+        },
+      });
+    };
     fetch_bom_details(frm, frm.doc.select_packing_bom, true);
     fetch_bom_details(frm, frm.doc.select_raw_material_bom, false);
   },
@@ -372,133 +508,6 @@ frappe.ui.form.on("Cost Sheet", {
   },
 });
 
-// Fetch and populate child items from each BOM
-const fetch_bom_details = (frm, bom_name, is_packing) => {
-  let raw_material_cost = 0;
-  let packing_material_cost = 0;
-  let total_material_cost = 0;
-
-  let raw_material_qty = 0;
-  let packing_material_qty = 0;
-  let total_material_qty = 0;
-  let average_weight = 0;
-  let pm_bom_qty = frm.doc.alternate_batch_size;
-  let rm_bom_qty = frm.doc.batch_size;
-  let costing_rm_qty = frm.doc.costing_batch_size;
-  let costing_pm_qty = frm.doc.costing_alternate_batch_size;
-
-  let batch_size_rm_conversion_factor =
-    costing_rm_qty && costing_rm_qty > 0 ? costing_rm_qty / rm_bom_qty : 1;
-  let batch_size_pm_conversion_factor =
-    costing_pm_qty && costing_pm_qty > 0 ? costing_pm_qty / pm_bom_qty : 1;
-
-  frappe.call({
-    method: "frappe.client.get",
-    args: {
-      doctype: "BOM",
-      name: bom_name,
-    },
-    callback: function (res) {
-      const bom_data = res.message;
-      if (bom_data && bom_data.items) {
-        bom_data.items.forEach((item) => {
-          let entry = frm.add_child(
-            is_packing ? "packing_materials" : "raw_materials"
-          );
-          entry.item_code = item.item_code;
-          entry.item_name = item.item_name;
-          entry.qty =
-            item.qty *
-            (is_packing
-              ? batch_size_pm_conversion_factor
-              : batch_size_rm_conversion_factor);
-          entry.uom = item.uom;
-          entry.rate = item.rate;
-          entry.freight = item.freight;
-          entry.amount = (item.rate + item.freight) * entry.qty;
-          entry.conversion_factor = item.conversion_factor;
-          entry.stock_qty = item.stock_qty;
-          entry.stock_uom = item.stock_uom;
-          entry.operation = item.operation;
-          entry.bom_no = item.bom_no;
-          entry.source_warehouse = item.source_warehouse;
-          entry.do_not_explode = item.do_not_explode;
-          entry.custom_include_in_avg_wt_ = item.custom_include_in_avg_wt_;
-          // calculation for materials summary on retrieval
-          if (is_packing) {
-            packing_material_cost += entry.amount;
-            packing_material_qty += entry.qty;
-          } else {
-            raw_material_cost += entry.amount;
-            raw_material_qty += entry.qty;
-            // average weight / fill wt calculation
-            if (item.custom_include_in_avg_wt_ === 1)
-              average_weight += entry.qty;
-          }
-        });
-
-        total_material_cost = raw_material_cost + packing_material_cost;
-        total_material_qty = raw_material_qty + packing_material_qty;
-        if (
-          frm.doc.type_of_formulation === "Tablets" ||
-          frm.doc.type_of_formulation === "Capsules"
-        ) {
-          //!Assuming input only KG converting to mg
-          average_weight = (average_weight / bom_data.quantity) * 1000000;
-          //!Assuming input only KG converting to mg - hard coded
-          frm.set_value("average_weight_uom", "mg");
-        } else if (
-          frm.doc.type_of_formulation === "Ointments" ||
-          frm.doc.type_of_formulation === "Creams" ||
-          frm.doc.type_of_formulation === "Gel"
-        ) {
-          average_weight =
-            (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
-          frm.set_value("average_weight_uom", "KG");
-        } else {
-          average_weight =
-            (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
-          frm.set_value("average_weight_uom", "Litre");
-        }
-        frm.refresh_field(is_packing ? "packing_materials" : "raw_materials");
-
-        frm.set_value("raw_material_qty", raw_material_qty);
-        frm.set_value("packing_material_qty", packing_material_qty);
-        frm.set_value("total_material_qty", total_material_qty);
-        frm.set_value("raw_material_cost", raw_material_cost);
-        frm.set_value("packing_material_cost", packing_material_cost);
-        frm.set_value("total_material_cost", total_material_cost);
-        frm.set_value("average_weight", average_weight);
-        frm.refresh_field("average_weight");
-      }
-      if (!is_packing) {
-        frm.set_value("label_claim_type", bom_data.label_claim_type);
-        frm.set_value("label_claim", []);
-        if (
-          bom_data &&
-          bom_data.label_claim_items &&
-          bom_data.label_claim_items.length > 0
-        ) {
-          bom_data.label_claim_items.forEach((item) => {
-            let label_claim_entry = frm.add_child("label_claim");
-            label_claim_entry.item = item.item;
-            label_claim_entry.description = item.description;
-            label_claim_entry.strength = item.strength;
-            label_claim_entry.uom = item.uom;
-          });
-          frm.refresh_field("label_claim");
-        } else {
-          frappe.msgprint(
-            __(
-              "There is no label claim details added for this product's raw material BOM"
-            )
-          );
-        }
-      }
-    },
-  });
-};
-
 // Function to disable the save button and add a tooltip
 function disable_save_button_with_tooltip(frm) {
   const saveButton = document.querySelector('.btn-primary[data-label="Save"]');
@@ -561,13 +570,13 @@ function clear_bom_list_defaults(frm) {
   frm.set_value("raw_material_cost", 0);
   frm.set_value("packing_material_cost", 0);
   frm.set_value("total_material_cost", 0);
-  frm.set_value("batch_size", 0);//!fetch from field
-  frm.set_value("uom", "");//!fetch from field
-  frm.set_value("alternate_batch_size", 0);//!fetch from field
-  frm.set_value("alternate_batch_size_uom", "");//!fetch from field
+  frm.set_value("batch_size", 0); //!fetch from field
+  frm.set_value("uom", ""); //!fetch from field
+  frm.set_value("alternate_batch_size", 0); //!fetch from field
+  frm.set_value("alternate_batch_size_uom", ""); //!fetch from field
   frm.set_value("costing_batch_size", 0);
   frm.set_value("costing_alternate_batch_size", 0);
- //frm.set_value("average_weight", 0);
+  //frm.set_value("average_weight", 0);
   frm.set_value("average_weight_uom", "");
   disable_save_button_with_tooltip(frm);
 }

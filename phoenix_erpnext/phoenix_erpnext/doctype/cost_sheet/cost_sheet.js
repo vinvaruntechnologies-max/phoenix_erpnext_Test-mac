@@ -27,12 +27,27 @@ frappe.ui.form.on("Cost Sheet", {
     );
   },
   batch_size(frm) {
-    frm.set_value("alternate_batch_size", frm.doc.batch_size);
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
     disable_save_button_with_tooltip(frm);
   },
   alternate_batch_size(frm) {
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
+    frm.set_value("raw_material_qty", 0);
+    frm.set_value("packing_material_qty", 0);
+    frm.set_value("total_material_qty", 0);
+    frm.set_value("raw_material_cost", 0);
+    frm.set_value("packing_material_cost", 0);
+    frm.set_value("total_material_cost", 0);
+    disable_save_button_with_tooltip(frm);
+  },
+  costing_batch_size(frm) {
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
+    disable_save_button_with_tooltip(frm);
+  },
+  costing_alternate_batch_size(frm) {
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
     frm.set_value("raw_material_qty", 0);
@@ -71,6 +86,22 @@ frappe.ui.form.on("Cost Sheet", {
         "Fill Volume / Fill Weight"
       );
     }
+    if (
+      frm.doc.type_of_formulation === "Tablets" ||
+      frm.doc.type_of_formulation === "Capsules"
+    ) {
+      //!Assuming input only KG converting to mg - hard coded
+      frm.set_value("average_weight_uom", "mg");
+    } else if (
+      frm.doc.type_of_formulation === "Ointments" ||
+      frm.doc.type_of_formulation === "Creams" ||
+      frm.doc.type_of_formulation === "Gel"
+    ) {
+      frm.set_value("average_weight_uom", "KG");
+    } else {
+      frm.set_value("average_weight_uom", "Litre");
+    }
+    frm.refresh_field(" frm.doc.type_of_formulation");
   },
   process_loss_rm_(frm) {
     disable_save_button_with_tooltip(frm);
@@ -105,49 +136,64 @@ frappe.ui.form.on("Cost Sheet", {
   apply_profit_margin(frm) {
     disable_save_button_with_tooltip(frm);
   },
-  /**
-   * retrieve_from_bom(frm)
-   *
-   * This function fetches BOMs related to the selected item and populates the
-   * raw materials and packing materials child tables in the Cost Sheet doctype.
-   *
-   * Workflow:
-   * 1. Validate Input:
-   *    - Ensure an item is selected before proceeding. Display an error message if no item is selected.
-   *
-   * 2. Fetch BOMs:
-   *    - Use `frappe.client.get_list` to retrieve BOMs for the selected item that are marked with `custom_for_costing_only`.
-   *    - Filter BOMs into two categories based on `custom_is_packing_bom`:
-   *      a) Packing BOMs (`custom_is_packing_bom === "Yes"`)
-   *      b) Raw Material BOMs (`custom_is_packing_bom === "No"`)
-   *
-   * 3. Validation on Retrieved BOMs:
-   *    - Display appropriate messages if:
-   *      a) No packing BOMs are found.
-   *      b) No raw material BOMs are found.
-   *      c) Multiple BOMs are found for either packing or raw materials.
-   *
-   * 4. Fetch Detailed BOM Data:
-   *    - For each BOM retrieved, use `frappe.client.get` to fetch the full BOM details.
-   *    - Extract `items` child table from the fetched BOM.
-   *
-   * 5. Populate Child Tables:
-   *    - Populate the `packing_materials` or `raw_materials` child tables in the Cost Sheet doctype
-   *      with the data retrieved from the BOM's `items` child table.
-   *    - Add fields like `item_code`, `item_name`, `qty`, `uom`, and `rate` for each item.
-   *
-   * 6. Refresh Fields:
-   *    - Use `frm.refresh_field` to ensure the child tables are updated and displayed correctly.
-   *
-   * Notes:
-   * - If no BOMs are found for the selected item, an appropriate error message is displayed.
-   * - The function dynamically handles multiple BOMs and ensures correct categorization.
-   *
-   * Function Dependencies:
-   * - Requires Frappe framework methods: `frappe.client.get_list` and `frappe.client.get`.
-   */
 
-  retrieve_from_bom(frm) {
+  retrieve_bom_for(frm) {
+    if (!frm.doc.item) {
+      frappe.msgprint({
+        message: __("Select an item first"),
+        indicator: "red",
+      });
+      return;
+    }
+    if (!frm.doc.retrieve_bom_for) {
+      frappe.msgprint({
+        message: __("Choose a valid option"),
+        indicator: "red",
+      });
+      return;
+    }
+
+    frm.set_value("select_raw_material_bom", 0);
+    frm.set_value("select_packing_bom", 0);
+    frm.set_value("batch_size", 0);
+    //frm.set_value("uom", "");
+    frm.set_value("alternate_batch_size", 0);
+    frm.set_value("alternate_batch_size_uom", "");
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
+    frm.set_value("raw_material_qty", 0);
+    frm.set_value("packing_material_qty", 0);
+    frm.set_value("total_material_qty", 0);
+    frm.set_value("raw_material_cost", 0);
+    frm.set_value("packing_material_cost", 0);
+    frm.set_value("total_material_cost", 0);
+
+    const filter_condition =
+      frm.doc.retrieve_bom_for === "Costing BOM"
+        ? {
+            custom_for_costing_only: "Yes",
+            item: frm.doc.item,
+            docstatus: ["!=", 2],
+          }
+        : {
+            custom_for_costing_only: "No",
+            item: frm.doc.item,
+            docstatus: ["!=", 2],
+          };
+
+    frm.set_query("select_raw_material_bom", () => {
+      return {
+        filters: { custom_is_packing_bom: "No", ...filter_condition },
+      };
+    });
+    frm.set_query("select_packing_bom", () => {
+      return {
+        filters: { custom_is_packing_bom: "Yes", ...filter_condition },
+      };
+    });
+  },
+
+  retrieve_boms(frm) {
     if (!frm.doc.item) {
       frappe.msgprint({
         message: __("Select an item first"),
@@ -156,232 +202,46 @@ frappe.ui.form.on("Cost Sheet", {
       return;
     }
 
-    if (!frm.doc.retrieve_bom_from) {
+    if (!frm.doc.retrieve_bom_for) {
       frappe.msgprint({
-        message: __("Choose 'Retrieve BOM From' first"),
+        message: __("Choose 'Retrieve BOM For' first"),
         indicator: "red",
       });
       return;
     }
-    const filter_condition =
-      frm.doc.retrieve_bom_from === "Costing BOM"
-        ? { custom_for_costing_only: "Yes", item: frm.doc.item }
-        : { custom_for_costing_only: "No", item: frm.doc.item };
+
+    if (!frm.doc.select_raw_material_bom) {
+      frappe.msgprint({
+        message: __("Choose Raw Material BOM first"),
+        indicator: "red",
+      });
+      return;
+    }
+
+    if (!frm.doc.select_packing_bom) {
+      frappe.msgprint({
+        message: __("Choose Raw Material BOM first"),
+        indicator: "red",
+      });
+      return;
+    }
 
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
 
-    frappe.call({
-      method: "frappe.client.get_list",
-      args: {
-        doctype: "BOM",
-        filters: filter_condition,
-        fields: ["name", "custom_is_packing_bom", "quantity"], // Fetch BOM name and packing indicator
-      },
-      callback: function (response) {
-        const bom_items = response.message;
+    const field_list = [
+      "batch_size",
+      "alternate_batch_size",
+      "costing_batch_size",
+      "costing_alternate_batch_size",
+    ];
 
-        if (bom_items && Array.isArray(bom_items) && bom_items.length) {
-          const packing_boms = bom_items.filter(
-            (bom) => bom.custom_is_packing_bom === "Yes"
-          );
-          const raw_boms = bom_items.filter(
-            (bom) => bom.custom_is_packing_bom === "No"
-          );
+    validate_fields(frm, field_list);
 
-          if (packing_boms.length === 0) {
-            frappe.msgprint(
-              __(
-                "There is no packing material costing BOM present for the selected item"
-              )
-            );
-          } else if (packing_boms.length > 1) {
-            frappe.msgprint(
-              __(
-                "Found multiple packing material costing BOMs for the selected item"
-              )
-            );
-          }
+    fetch_bom_details(frm, frm.doc.select_packing_bom, true);
+    fetch_bom_details(frm, frm.doc.select_raw_material_bom, false);
 
-          if (raw_boms.length === 0) {
-            frappe.msgprint(
-              __(
-                "There is no raw material costing BOM present for the selected item"
-              )
-            );
-          } else if (raw_boms.length > 1) {
-            frappe.msgprint(
-              __(
-                "Found multiple raw material costing BOMs for the selected item"
-              )
-            );
-          }
-
-          if (!frm.doc.batch_size) {
-            frappe.msgprint({
-              message: __("Enter Batch Size for costing"),
-              indicator: "red",
-            });
-            return;
-          }
-
-          if (!frm.doc.alternate_batch_size) {
-            frm.set_value("alternate_batch_size", frm.doc.batch_size);
-          }
-
-          if (frm.doc.batch_size <= 0) {
-            frappe.msgprint({
-              message: __("Enter valid Batch Size"),
-              indicator: "red",
-            });
-            return;
-          }
-
-          if (frm.doc.alternate_batch_size <= 0) {
-            frappe.msgprint({
-              message: __("Enter valid Alternate Batch Size"),
-              indicator: "red",
-            });
-            return;
-          }
-
-          let raw_material_cost = 0;
-          let packing_material_cost = 0;
-          let total_material_cost = 0;
-
-          let raw_material_qty = 0;
-          let packing_material_qty = 0;
-          let total_material_qty = 0;
-          let average_weight = 0;
-          // Fetch and populate child items from each BOM
-          const fetch_bom_details = (bom_name, is_packing) => {
-            let pm_bom_qty = packing_boms[0].quantity;
-            let rm_bom_qty = raw_boms[0].quantity;
-
-            let batch_size_rm_conversion_factor =
-              frm.doc.batch_size / rm_bom_qty;
-            let batch_size_pm_conversion_factor =
-              frm.doc.alternate_batch_size / pm_bom_qty;
-
-            frappe.call({
-              method: "frappe.client.get",
-              args: {
-                doctype: "BOM",
-                name: bom_name,
-              },
-              callback: function (res) {
-                const bom_data = res.message;
-                if (bom_data && bom_data.items) {
-                  bom_data.items.forEach((item) => {
-                    let entry = frm.add_child(
-                      is_packing ? "packing_materials" : "raw_materials"
-                    );
-                    entry.item_code = item.item_code;
-                    entry.item_name = item.item_name;
-                    entry.qty =
-                      item.qty *
-                      (is_packing
-                        ? batch_size_pm_conversion_factor
-                        : batch_size_rm_conversion_factor);
-                    entry.uom = item.uom;
-                    entry.rate = item.rate;
-                    entry.freight = item.freight;
-                    entry.amount = (item.rate + item.freight) * entry.qty;
-                    entry.conversion_factor = item.conversion_factor;
-                    entry.stock_qty = item.stock_qty;
-                    entry.stock_uom = item.stock_uom;
-                    entry.operation = item.operation;
-                    entry.bom_no = item.bom_no;
-                    entry.source_warehouse = item.source_warehouse;
-                    entry.do_not_explode = item.do_not_explode;
-                    entry.custom_include_in_avg_wt_ =
-                      item.custom_include_in_avg_wt_;
-                    // calculation for materials summary on retrieval
-                    if (is_packing) {
-                      packing_material_cost += entry.amount;
-                      packing_material_qty += entry.qty;
-                    } else {
-                      raw_material_cost += entry.amount;
-                      raw_material_qty += entry.qty;
-                      // average weight / fill wt calculation
-                      if (item.custom_include_in_avg_wt_ === 1)
-                        average_weight += entry.qty;
-                    }
-                  });
-
-                  total_material_cost =
-                    raw_material_cost + packing_material_cost;
-                  total_material_qty = raw_material_qty + packing_material_qty;
-                  if (
-                    frm.doc.type_of_formulation === "Tablets" ||
-                    frm.doc.type_of_formulation === "Capsules"
-                  ) {
-                    //!Assuming input only KG converting to mg
-                    average_weight =
-                      (average_weight / bom_data.quantity) * 1000000;
-                    //!Assuming input only KG converting to mg - hard coded
-                    frm.set_value("average_weight_uom", "mg");
-                  } else if (
-                    frm.doc.type_of_formulation === "Ointments" ||
-                    frm.doc.type_of_formulation === "Creams" ||
-                    frm.doc.type_of_formulation === "Gel"
-                  ) {
-                    average_weight =
-                      (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
-                    frm.set_value("average_weight_uom", "KG");
-                  } else {
-                    average_weight =
-                      (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
-                    frm.set_value("average_weight_uom", "Litre");
-                  }
-                  frm.refresh_field(
-                    is_packing ? "packing_materials" : "raw_materials"
-                  );
-
-                  frm.set_value("raw_material_qty", raw_material_qty);
-                  frm.set_value("packing_material_qty", packing_material_qty);
-                  frm.set_value("total_material_qty", total_material_qty);
-                  frm.set_value("raw_material_cost", raw_material_cost);
-                  frm.set_value("packing_material_cost", packing_material_cost);
-                  frm.set_value("total_material_cost", total_material_cost);
-                  frm.set_value("average_weight", average_weight);
-                }
-                if (!is_packing) {
-                  frm.set_value("label_claim_type", bom_data.label_claim_type);
-                  frm.set_value("label_claim", []);
-                  if (
-                    bom_data &&
-                    bom_data.label_claim_items &&
-                    bom_data.label_claim_items.length > 0
-                  ) {
-                    bom_data.label_claim_items.forEach((item) => {
-                      let label_claim_entry = frm.add_child("label_claim");
-                      label_claim_entry.item = item.item;
-                      label_claim_entry.description = item.description;
-                      label_claim_entry.strength = item.strength;
-                      label_claim_entry.uom = item.uom;
-                    });
-                    frm.refresh_field("label_claim");
-                  } else {
-                    frappe.msgprint(
-                      __(
-                        "There is no label claim details added for this product's raw material BOM"
-                      )
-                    );
-                  }
-                }
-              },
-            });
-          };
-
-          packing_boms.forEach((bom) => fetch_bom_details(bom.name, true));
-          raw_boms.forEach((bom) => fetch_bom_details(bom.name, false));
-          disable_save_button_with_tooltip(frm);
-        } else {
-          frappe.msgprint(__("No BOMs found for the selected item."));
-        }
-      },
-    });
+    disable_save_button_with_tooltip(frm);
   },
 
   calculate_cost(frm) {
@@ -429,34 +289,10 @@ frappe.ui.form.on("Cost Sheet", {
       //"unit",
       "batch_size",
       "alternate_batch_size",
+      "costing_batch_size",
+      "costing_alternate_batch_size",
     ];
-
-    let invalidFields = [];
-    field_list.forEach((value) => {
-      let value_to_check = frm.doc[value];
-
-      // Check if the value is not a number or is less than 0
-      if (
-        typeof value_to_check !== "number" ||
-        !isFinite(value_to_check) ||
-        value_to_check < 0
-      ) {
-        invalidFields.push(value);
-      }
-    });
-
-    if (invalidFields.length > 0) {
-      // Prepare the error message with a list of invalid fields
-      let errorMessage =
-        "The following fields contain invalid values or are less than 0:<br>";
-      invalidFields.forEach((field) => {
-        errorMessage += `- ${field}<br>`;
-      });
-
-      // Show the error message in a single popup
-      frappe.msgprint({ message: __(errorMessage), indicator: "red" });
-      return;
-    }
+    validate_fields(frm, field_list);
     // Call calculate method from BE
     frappe.call({
       method:
@@ -552,6 +388,132 @@ frappe.ui.form.on("Cost Sheet", {
   },
 });
 
+// Fetch and populate child items from each BOM
+const fetch_bom_details = (frm, bom_name, is_packing) => {
+  let raw_material_cost = 0;
+  let packing_material_cost = 0;
+  let total_material_cost = 0;
+
+  let raw_material_qty = 0;
+  let packing_material_qty = 0;
+  let total_material_qty = 0;
+  let average_weight = 0;
+  let pm_bom_qty = frm.doc.alternate_batch_size;
+  let rm_bom_qty = frm.doc.batch_size;
+  let costing_rm_qty = frm.doc.costing_batch_size;
+  let costing_pm_qty = frm.doc.costing_alternate_batch_size;
+
+  let batch_size_rm_conversion_factor =
+    costing_rm_qty && costing_rm_qty > 0 ? costing_rm_qty / rm_bom_qty : 1;
+  let batch_size_pm_conversion_factor =
+    costing_pm_qty && costing_pm_qty > 0 ? costing_pm_qty / pm_bom_qty : 1;
+
+  frappe.call({
+    method: "frappe.client.get",
+    args: {
+      doctype: "BOM",
+      name: bom_name,
+    },
+    callback: function (res) {
+      const bom_data = res.message;
+      if (bom_data && bom_data.items) {
+        bom_data.items.forEach((item) => {
+          let entry = frm.add_child(
+            is_packing ? "packing_materials" : "raw_materials"
+          );
+          entry.item_code = item.item_code;
+          entry.item_name = item.item_name;
+          entry.qty =
+            item.qty *
+            (is_packing
+              ? batch_size_pm_conversion_factor
+              : batch_size_rm_conversion_factor);
+          entry.uom = item.uom;
+          entry.rate = item.rate;
+          entry.freight = item.freight;
+          entry.amount = (item.rate + item.freight) * entry.qty;
+          entry.conversion_factor = item.conversion_factor;
+          entry.stock_qty = item.stock_qty;
+          entry.stock_uom = item.stock_uom;
+          entry.operation = item.operation;
+          entry.bom_no = item.bom_no;
+          entry.source_warehouse = item.source_warehouse;
+          entry.do_not_explode = item.do_not_explode;
+          entry.custom_include_in_avg_wt_ = item.custom_include_in_avg_wt_;
+          // calculation for materials summary on retrieval
+          if (is_packing) {
+            packing_material_cost += entry.amount;
+            packing_material_qty += entry.qty;
+          } else {
+            raw_material_cost += entry.amount;
+            raw_material_qty += entry.qty;
+            // average weight / fill wt calculation
+            if (item.custom_include_in_avg_wt_ === 1)
+              average_weight += entry.qty;
+          }
+        });
+
+        total_material_cost = raw_material_cost + packing_material_cost;
+        total_material_qty = raw_material_qty + packing_material_qty;
+        if (
+          frm.doc.type_of_formulation === "Tablets" ||
+          frm.doc.type_of_formulation === "Capsules"
+        ) {
+          //!Assuming input only KG converting to mg
+          average_weight = (average_weight / bom_data.quantity) * 1000000;
+          //!Assuming input only KG converting to mg - hard coded
+          frm.set_value("average_weight_uom", "mg");
+        } else if (
+          frm.doc.type_of_formulation === "Ointments" ||
+          frm.doc.type_of_formulation === "Creams" ||
+          frm.doc.type_of_formulation === "Gel"
+        ) {
+          average_weight =
+            (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+          frm.set_value("average_weight_uom", "KG");
+        } else {
+          average_weight =
+            (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+          frm.set_value("average_weight_uom", "Litre");
+        }
+        frm.refresh_field(is_packing ? "packing_materials" : "raw_materials");
+
+        frm.set_value("raw_material_qty", raw_material_qty);
+        frm.set_value("packing_material_qty", packing_material_qty);
+        frm.set_value("total_material_qty", total_material_qty);
+        frm.set_value("raw_material_cost", raw_material_cost);
+        frm.set_value("packing_material_cost", packing_material_cost);
+        frm.set_value("total_material_cost", total_material_cost);
+        frm.set_value("average_weight", average_weight);
+      }
+      if (!is_packing) {
+        frm.set_value("label_claim_type", bom_data.label_claim_type);
+        frm.set_value("label_claim", []);
+        if (
+          bom_data &&
+          bom_data.label_claim_items &&
+          bom_data.label_claim_items.length > 0
+        ) {
+          bom_data.label_claim_items.forEach((item) => {
+            let label_claim_entry = frm.add_child("label_claim");
+            label_claim_entry.item = item.item;
+            label_claim_entry.description = item.description;
+            label_claim_entry.strength = item.strength;
+            label_claim_entry.uom = item.uom;
+          });
+          frm.refresh_field("label_claim");
+        } else {
+          frappe.msgprint(
+            __(
+              "There is no label claim details added for this product's raw material BOM"
+            )
+          );
+        }
+      }
+    },
+  });
+};
+
 // Function to disable the save button and add a tooltip
 function disable_save_button_with_tooltip(frm) {
   const saveButton = document.querySelector('.btn-primary[data-label="Save"]');
@@ -572,6 +534,35 @@ function enable_save_button(frm) {
   }
 }
 
+function validate_fields(frm, field_list) {
+  let invalidFields = [];
+  field_list.forEach((value) => {
+    let value_to_check = frm.doc[value];
+
+    // Check if the value is not a number or is less than 0
+    if (
+      typeof value_to_check !== "number" ||
+      !isFinite(value_to_check) ||
+      value_to_check < 0
+    ) {
+      invalidFields.push(value);
+    }
+  });
+
+  if (invalidFields.length > 0) {
+    // Prepare the error message with a list of invalid fields
+    let errorMessage =
+      "The following fields contain invalid values or are less than 0:<br>";
+    invalidFields.forEach((field) => {
+      errorMessage += `- ${field}<br>`;
+    });
+
+    // Show the error message in a single popup
+    frappe.msgprint({ message: __(errorMessage), indicator: "red" });
+    return;
+  }
+}
+
 //TODO: make dpco a data field - done
 //TODO: change unit label dynamically and move it below materials summary - done
 //TODO: label claim dt new, should be a child table in cost sheet pulled from BOM - done
@@ -588,6 +579,13 @@ function enable_save_button(frm) {
 //TODO: good to have is a clear button which clears the cost section fields, subtract the values in Toatal fields and reset entry fields to 0 - done
 //TODO: form validation client side to be added for manual entry fields - done
 //TODO: recalculate cost counter which increases if dependant fields are changed and clears on each button click to get latest cost - on_save - done
+//-------------------
+//TODO: Add pack style in BOM and fetch it in Cost sheet - done
+//TODO: Keep 2 dropdowns, Select packing BOM and RM BOM for the item ( filter it based on dropdown on ui ), values are filtered based on Costing and Production dropdown value - done
+//TODO: on clicking retrieve from BOM button, Batch size and uom from RM BOM selected and alt batch size and uom from packing BOM selected should be fetched and loaded - done
+//TODO: retrieve the selected BOMs with calculations set with default batch sizes and post change in batch sizes should be retrieved again and recalculated, (button logic on change to be handled)
+//TODO: FIX save button getting clickable on clicking retrieve from BOM
+//TODO: Export as fixtures verify all fixtures and test locally on another bench site setup
 //---------------------------------------------------
 
 //TODOs: for future enhancements v2

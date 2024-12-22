@@ -13,17 +13,25 @@
   "company_name",
   "cost_sheet_name",
   "cost_sheet_date",
+  "column_break_cvrg",
   "customer_name",
   "customer_location",
+  "item_and_bom_details_section",
   "column_break_pzsy",
   "item",
+  "retrieve_bom_for",
+  "select_raw_material_bom",
+  "select_packing_bom",
+  "retrieve_boms",
+  "column_break_nvdw",
   "batch_size",
   "uom",
   "alternate_batch_size",
   "alternate_batch_size_uom",
+  "costing_with_custom_batch_size",
+  "costing_batch_size",
+  "costing_alternate_batch_size",
   "section_break_dbgw",
-  "retrieve_bom_from",
-  "retrieve_from_bom",
   "raw_materials",
   "packing_materials",
   "product_details_section",
@@ -111,12 +119,14 @@
    "read_only": 1
   },
   {
+   "fetch_from": "select_raw_material_bom.quantity",
    "fieldname": "batch_size",
    "fieldtype": "Float",
    "label": "Batch Size",
    "reqd": 1
   },
   {
+   "fetch_from": "select_packing_bom.quantity",
    "fieldname": "alternate_batch_size",
    "fieldtype": "Float",
    "label": "Alternate Batch Size",
@@ -131,7 +141,7 @@
   },
   {
    "collapsible": 1,
-   "collapsible_depends_on": "eval:(doc.raw_materials && doc.raw_materials.length > 0) || (doc.packing_materials && doc.packing_materials.length > 0)\n",
+   "collapsible_depends_on": "eval:(doc.raw_materials && doc.raw_materials.length == 0) || (doc.packing_materials && doc.packing_materials.length == 0)\n",
    "fieldname": "section_break_dbgw",
    "fieldtype": "Section Break",
    "label": "Materials"
@@ -151,16 +161,11 @@
    "read_only": 1
   },
   {
-   "fieldname": "retrieve_from_bom",
-   "fieldtype": "Button",
-   "label": "Retrieve From BOM"
-  },
-  {
-   "fetch_from": "item.stock_uom",
+   "fetch_from": "select_raw_material_bom.custom_unit",
    "fieldname": "uom",
    "fieldtype": "Data",
    "label": "Batch Size UOM",
-   "read_only": 1
+   "reqd": 1
   },
   {
    "collapsible": 1,
@@ -402,6 +407,7 @@
    "read_only": 1
   },
   {
+   "fetch_from": "select_packing_bom.custom_unit",
    "fieldname": "alternate_batch_size_uom",
    "fieldtype": "Link",
    "label": "Alternate Batch Size UOM",
@@ -445,13 +451,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "retrieve_bom_from",
-   "fieldtype": "Select",
-   "label": "Retrieve BOM From",
-   "options": "\nCosting BOM\nRegular Production BOM",
-   "reqd": 1
-  },
-  {
    "fieldname": "cash_inflow",
    "fieldtype": "Button",
    "label": "Cash Inflow"
@@ -476,16 +475,78 @@
    "reqd": 1
   },
   {
+   "fetch_from": "select_packing_bom.custom_pack_style",
    "fieldname": "pack_style",
    "fieldtype": "Link",
    "label": "Pack Style",
    "options": "Pack Style",
    "reqd": 1
+  },
+  {
+   "fieldname": "select_packing_bom",
+   "fieldtype": "Link",
+   "label": "Select Packing BOM",
+   "options": "BOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "select_raw_material_bom",
+   "fieldtype": "Link",
+   "label": "Select Raw Material BOM",
+   "options": "BOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_cvrg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "item_and_bom_details_section",
+   "fieldtype": "Section Break",
+   "label": "Item And BOM Details"
+  },
+  {
+   "fieldname": "column_break_nvdw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retrieve_bom_for",
+   "fieldtype": "Select",
+   "label": "Retrieve BOM For",
+   "options": "\nCosting BOM\nRegular Production BOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "retrieve_boms",
+   "fieldtype": "Button",
+   "label": "Retrieve BOMs"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.costing_with_custom_batch_size == 1",
+   "fieldname": "costing_batch_size",
+   "fieldtype": "Float",
+   "label": "Costing Batch Size"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.costing_with_custom_batch_size == 1",
+   "fieldname": "costing_alternate_batch_size",
+   "fieldtype": "Float",
+   "label": "Costing Alternate Batch Size"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.batch_size > 0 && doc.alternate_batch_size > 0",
+   "fieldname": "costing_with_custom_batch_size",
+   "fieldtype": "Check",
+   "label": "Costing With Custom Batch Size Needed?"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-22 14:56:41.397891",
+ "modified": "2024-12-22 19:37:40.621677",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

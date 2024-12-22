@@ -20,11 +20,76 @@ frappe.ui.form.on("Cost Sheet", {
         },
       };
     });
+    frm.add_custom_button(__("Retrieve BOMs"), function () {
+      disable_save_button_with_tooltip(frm);
+      if (!frm.doc.item) {
+        frappe.msgprint({
+          message: __("Select an item first"),
+          indicator: "red",
+        });
+        return;
+      }
+
+      if (!frm.doc.retrieve_bom_for) {
+        frappe.msgprint({
+          message: __("Choose 'Retrieve BOM For' first"),
+          indicator: "red",
+        });
+        return;
+      }
+
+      if (!frm.doc.select_raw_material_bom) {
+        frappe.msgprint({
+          message: __("Choose Raw Material BOM first"),
+          indicator: "red",
+        });
+        return;
+      }
+
+      if (!frm.doc.type_of_formulation) {
+        frappe.msgprint({
+          message: __("Choose Type Of Formulation first"),
+          indicator: "red",
+        });
+        return;
+      }
+
+      if (!frm.doc.select_packing_bom) {
+        frappe.msgprint({
+          message: __("Choose Raw Material BOM first"),
+          indicator: "red",
+        });
+        return;
+      }
+      frm.set_value("raw_materials", []);
+      frm.set_value("packing_materials", []);
+
+      const field_list = [
+        "batch_size",
+        "alternate_batch_size",
+        "costing_batch_size",
+        "costing_alternate_batch_size",
+      ];
+
+      validate_fields(frm, field_list);
+
+      fetch_bom_details(frm, frm.doc.select_packing_bom, true);
+      fetch_bom_details(frm, frm.doc.select_raw_material_bom, false);
+    });
     frm.set_df_property(
       "cost_per",
       "label",
       `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
+  },
+  validate: function (frm) {
+    if (frm.save_disabled) {
+      frappe.msgprint({
+        message: __("Save is disabled. Please calculate the cost first."),
+        indicator: "red",
+      });
+      frappe.validated = false; // Abort save operation
+    }
   },
   batch_size(frm) {
     frm.set_value("raw_materials", []);
@@ -191,57 +256,6 @@ frappe.ui.form.on("Cost Sheet", {
         filters: { custom_is_packing_bom: "Yes", ...filter_condition },
       };
     });
-  },
-
-  retrieve_boms(frm) {
-    if (!frm.doc.item) {
-      frappe.msgprint({
-        message: __("Select an item first"),
-        indicator: "red",
-      });
-      return;
-    }
-
-    if (!frm.doc.retrieve_bom_for) {
-      frappe.msgprint({
-        message: __("Choose 'Retrieve BOM For' first"),
-        indicator: "red",
-      });
-      return;
-    }
-
-    if (!frm.doc.select_raw_material_bom) {
-      frappe.msgprint({
-        message: __("Choose Raw Material BOM first"),
-        indicator: "red",
-      });
-      return;
-    }
-
-    if (!frm.doc.select_packing_bom) {
-      frappe.msgprint({
-        message: __("Choose Raw Material BOM first"),
-        indicator: "red",
-      });
-      return;
-    }
-
-    frm.set_value("raw_materials", []);
-    frm.set_value("packing_materials", []);
-
-    const field_list = [
-      "batch_size",
-      "alternate_batch_size",
-      "costing_batch_size",
-      "costing_alternate_batch_size",
-    ];
-
-    validate_fields(frm, field_list);
-
-    fetch_bom_details(frm, frm.doc.select_packing_bom, true);
-    fetch_bom_details(frm, frm.doc.select_raw_material_bom, false);
-
-    disable_save_button_with_tooltip(frm);
   },
 
   calculate_cost(frm) {
@@ -522,6 +536,8 @@ function disable_save_button_with_tooltip(frm) {
     saveButton.style.opacity = "0.6"; // Visual indication of being disabled
     saveButton.title = 'Save is disabled, "Calculate Cost" to enable it.'; // Tooltip message
   }
+  // Prevent Save programmatically
+  frm.save_disabled = true; // Custom flag to track disable state
 }
 
 // Function to enable the save button and remove the tooltip
@@ -532,6 +548,8 @@ function enable_save_button(frm) {
     saveButton.style.opacity = "1"; // Restore original style
     saveButton.title = ""; // Remove the tooltip
   }
+   // Allow Save programmatically
+   frm.save_disabled = false; // Clear the custom flag
 }
 
 function validate_fields(frm, field_list) {
@@ -583,7 +601,7 @@ function validate_fields(frm, field_list) {
 //TODO: Add pack style in BOM and fetch it in Cost sheet - done
 //TODO: Keep 2 dropdowns, Select packing BOM and RM BOM for the item ( filter it based on dropdown on ui ), values are filtered based on Costing and Production dropdown value - done
 //TODO: on clicking retrieve from BOM button, Batch size and uom from RM BOM selected and alt batch size and uom from packing BOM selected should be fetched and loaded - done
-//TODO: retrieve the selected BOMs with calculations set with default batch sizes and post change in batch sizes should be retrieved again and recalculated, (button logic on change to be handled)
+//TODO: retrieve the selected BOMs with calculations set with default batch sizes and post change in batch sizes should be retrieved again and recalculated, (button logic on change to be handled) - done
 //TODO: FIX save button getting clickable on clicking retrieve from BOM
 //TODO: Export as fixtures verify all fixtures and test locally on another bench site setup
 //---------------------------------------------------

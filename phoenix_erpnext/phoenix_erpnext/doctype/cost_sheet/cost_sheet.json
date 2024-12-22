@@ -16,13 +16,13 @@
   "column_break_cvrg",
   "customer_name",
   "customer_location",
+  "item",
+  "type_of_formulation",
   "item_and_bom_details_section",
   "column_break_pzsy",
-  "item",
   "retrieve_bom_for",
   "select_raw_material_bom",
   "select_packing_bom",
-  "retrieve_boms",
   "column_break_nvdw",
   "batch_size",
   "uom",
@@ -35,7 +35,6 @@
   "raw_materials",
   "packing_materials",
   "product_details_section",
-  "type_of_formulation",
   "average_weight",
   "average_weight_uom",
   "column_break_xgvl",
@@ -141,7 +140,7 @@
   },
   {
    "collapsible": 1,
-   "collapsible_depends_on": "eval:(doc.raw_materials && doc.raw_materials.length == 0) || (doc.packing_materials && doc.packing_materials.length == 0)\n",
+   "collapsible_depends_on": "eval: (doc.raw_materials && doc.raw_materials.length != 0) && (doc.packing_materials && doc.packing_materials.length != 0)\n",
    "fieldname": "section_break_dbgw",
    "fieldtype": "Section Break",
    "label": "Materials"
@@ -476,10 +475,12 @@
   },
   {
    "fetch_from": "select_packing_bom.custom_pack_style",
+   "fetch_if_empty": 1,
    "fieldname": "pack_style",
    "fieldtype": "Link",
    "label": "Pack Style",
    "options": "Pack Style",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -504,7 +505,7 @@
    "collapsible": 1,
    "fieldname": "item_and_bom_details_section",
    "fieldtype": "Section Break",
-   "label": "Item And BOM Details"
+   "label": "BOM Details"
   },
   {
    "fieldname": "column_break_nvdw",
@@ -516,11 +517,6 @@
    "label": "Retrieve BOM For",
    "options": "\nCosting BOM\nRegular Production BOM",
    "reqd": 1
-  },
-  {
-   "fieldname": "retrieve_boms",
-   "fieldtype": "Button",
-   "label": "Retrieve BOMs"
   },
   {
    "default": "0",
@@ -546,7 +542,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-22 19:37:40.621677",
+ "modified": "2024-12-22 23:10:08.716989",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

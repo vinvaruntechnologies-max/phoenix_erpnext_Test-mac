@@ -49,11 +49,10 @@ def calculate_cost(data):
         + development_charges
         + dpco_conversion_cost
     )
-    # ? apply profit margin only for rm and pm incl. process loss or excluding ?
     profit_margin_rs = 0
     if apply_profit_margin:
         profit_margin_rs = calculate_percentage_on_total(
-            total_material_cost, profit_margin_
+            total_cost_after_process_loss, profit_margin_
         )
     else:
         profit_margin_rs = calculate_percentage_on_total(

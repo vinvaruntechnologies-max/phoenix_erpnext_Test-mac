@@ -58,37 +58,20 @@ frappe.ui.form.on("Cost Sheet", {
       frappe.validated = false; // Abort save operation
     }
   },
-  batch_size(frm) {
-    frm.set_value("raw_materials", []);
-    frm.set_value("packing_materials", []);
-    disable_save_button_with_tooltip(frm);
+  item(frm) {
+    clear_bom_list_defaults(frm);
   },
-  alternate_batch_size(frm) {
-    frm.set_value("raw_materials", []);
-    frm.set_value("packing_materials", []);
-    frm.set_value("raw_material_qty", 0);
-    frm.set_value("packing_material_qty", 0);
-    frm.set_value("total_material_qty", 0);
-    frm.set_value("raw_material_cost", 0);
-    frm.set_value("packing_material_cost", 0);
-    frm.set_value("total_material_cost", 0);
-    disable_save_button_with_tooltip(frm);
+  select_raw_material_bom(frm) {
+    clear_bom_list_required_defaults(frm);
+  },
+  select_packing_bom(frm) {
+    clear_bom_list_required_defaults(frm);
   },
   costing_batch_size(frm) {
-    frm.set_value("raw_materials", []);
-    frm.set_value("packing_materials", []);
-    disable_save_button_with_tooltip(frm);
+    clear_bom_list_required_defaults(frm);
   },
   costing_alternate_batch_size(frm) {
-    frm.set_value("raw_materials", []);
-    frm.set_value("packing_materials", []);
-    frm.set_value("raw_material_qty", 0);
-    frm.set_value("packing_material_qty", 0);
-    frm.set_value("total_material_qty", 0);
-    frm.set_value("raw_material_cost", 0);
-    frm.set_value("packing_material_cost", 0);
-    frm.set_value("total_material_cost", 0);
-    disable_save_button_with_tooltip(frm);
+    clear_bom_list_required_defaults(frm);
   },
   unit(frm) {
     frm.set_df_property(
@@ -187,18 +170,7 @@ frappe.ui.form.on("Cost Sheet", {
 
     frm.set_value("select_raw_material_bom", 0);
     frm.set_value("select_packing_bom", 0);
-    frm.set_value("batch_size", 0);
-    //frm.set_value("uom", "");
-    frm.set_value("alternate_batch_size", 0);
-    frm.set_value("alternate_batch_size_uom", "");
-    frm.set_value("raw_materials", []);
-    frm.set_value("packing_materials", []);
-    frm.set_value("raw_material_qty", 0);
-    frm.set_value("packing_material_qty", 0);
-    frm.set_value("total_material_qty", 0);
-    frm.set_value("raw_material_cost", 0);
-    frm.set_value("packing_material_cost", 0);
-    frm.set_value("total_material_cost", 0);
+    clear_bom_list_defaults(frm);
   },
   retrieve_bom(frm) {
     disable_save_button_with_tooltip(frm);
@@ -577,6 +549,40 @@ function validate_fields(frm, field_list) {
     frappe.msgprint({ message: __(errorMessage), indicator: "red" });
     return;
   }
+}
+
+function clear_bom_list_defaults(frm) {
+  frm.set_value("raw_materials", []);
+  frm.set_value("packing_materials", []);
+  frm.set_value("raw_material_qty", 0);
+  frm.set_value("packing_material_qty", 0);
+  frm.set_value("total_material_qty", 0);
+  frm.set_value("raw_material_cost", 0);
+  frm.set_value("packing_material_cost", 0);
+  frm.set_value("total_material_cost", 0);
+  frm.set_value("batch_size", 0);//!fetch from field
+  frm.set_value("uom", "");//!fetch from field
+  frm.set_value("alternate_batch_size", 0);//!fetch from field
+  frm.set_value("alternate_batch_size_uom", "");//!fetch from field
+  frm.set_value("costing_batch_size", 0);
+  frm.set_value("costing_alternate_batch_size", 0);
+  frm.set_value("average_weight", 0);
+  frm.set_value("average_weight_uom", "");
+  disable_save_button_with_tooltip(frm);
+}
+
+function clear_bom_list_required_defaults(frm) {
+  frm.set_value("raw_materials", []);
+  frm.set_value("packing_materials", []);
+  frm.set_value("raw_material_qty", 0);
+  frm.set_value("packing_material_qty", 0);
+  frm.set_value("total_material_qty", 0);
+  frm.set_value("raw_material_cost", 0);
+  frm.set_value("packing_material_cost", 0);
+  frm.set_value("total_material_cost", 0);
+  frm.set_value("average_weight", 0);
+  frm.set_value("average_weight_uom", "");
+  disable_save_button_with_tooltip(frm);
 }
 
 //TODO: make dpco a data field - done

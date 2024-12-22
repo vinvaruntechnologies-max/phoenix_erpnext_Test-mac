@@ -119,6 +119,7 @@
    "read_only": 1
   },
   {
+   "description": "Value Fetched From RM BOM",
    "fetch_from": "select_raw_material_bom.quantity",
    "fieldname": "batch_size",
    "fieldtype": "Float",
@@ -126,6 +127,7 @@
    "reqd": 1
   },
   {
+   "description": "Value Fetched From Packing BOM",
    "fetch_from": "select_packing_bom.quantity",
    "fieldname": "alternate_batch_size",
    "fieldtype": "Float",
@@ -159,6 +161,7 @@
    "read_only": 1
   },
   {
+   "description": "Value Fetched From RM BOM",
    "fetch_from": "select_raw_material_bom.custom_unit",
    "fieldname": "uom",
    "fieldtype": "Data",
@@ -405,6 +408,7 @@
    "read_only": 1
   },
   {
+   "description": "Value Fetched From Packing BOM",
    "fetch_from": "select_packing_bom.custom_unit",
    "fieldname": "alternate_batch_size_uom",
    "fieldtype": "Link",
@@ -456,9 +460,9 @@
   {
    "fieldname": "naming_series",
    "fieldtype": "Select",
+   "hidden": 1,
    "in_list_view": 1,
-   "label": "Naming Series",
-   "reqd": 1
+   "label": "Naming Series"
   },
   {
    "fieldname": "clear",
@@ -546,7 +550,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-23 01:09:23.912125",
+ "modified": "2024-12-23 02:32:36.344327",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

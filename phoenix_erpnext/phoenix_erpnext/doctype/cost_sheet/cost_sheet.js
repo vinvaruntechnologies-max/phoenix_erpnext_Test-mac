@@ -426,14 +426,12 @@ frappe.ui.form.on("Cost Sheet", {
       "development_charges",
       "dpco_conversion_cost",
       "profit_margin_",
-      //"no_of_unit_per_pack",
       //"unit",
       "batch_size",
       "alternate_batch_size",
     ];
 
     let invalidFields = [];
-
     field_list.forEach((value) => {
       let value_to_check = frm.doc[value];
 
@@ -545,11 +543,11 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("profit_margin_", 0);
     frm.set_value("profit_margin_rs", 0);
     frm.set_value("apply_profit_margin", 0);
-    frm.set_value("total_cost_after_process_loss", frm.doc.total_material_cost);
-    frm.set_value("total_before_profit_margin", frm.doc.total_material_cost);
-    frm.set_value("net_total", frm.doc.total_material_cost);
-    frm.set_value("cost_per_unit", cost_per_unit);
-    frm.set_value("cost_per", cost_per_);
+    frm.set_value("total_cost_after_process_loss", 0);
+    frm.set_value("total_before_profit_margin", 0);
+    frm.set_value("net_total", 0);
+    frm.set_value("cost_per_unit", 0);
+    frm.set_value("cost_per", 0);
     frappe.msgprint("Cleared! 🤙");
   },
 });

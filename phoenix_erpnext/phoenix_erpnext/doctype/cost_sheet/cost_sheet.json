@@ -31,8 +31,9 @@
   "average_weight",
   "average_weight_uom",
   "column_break_xgvl",
-  "no_of_unit_per_pack",
+  "type_of_pack",
   "unit",
+  "pack_style",
   "cost_details_section",
   "process_loss_rm_",
   "process_loss_pm_",
@@ -125,12 +126,8 @@
    "fieldname": "type_of_formulation",
    "fieldtype": "Link",
    "label": "Type Of Formulation",
-   "options": "Type Of Formulation"
-  },
-  {
-   "fieldname": "no_of_unit_per_pack",
-   "fieldtype": "Data",
-   "label": "No of Unit Per Pack"
+   "options": "Type Of Formulation",
+   "reqd": 1
   },
   {
    "collapsible": 1,
@@ -285,7 +282,7 @@
   {
    "fieldname": "unit",
    "fieldtype": "Data",
-   "label": "Unit (10 / 30 / 100)",
+   "label": "Unit Per Pack",
    "reqd": 1
   },
   {
@@ -331,7 +328,7 @@
    "bold": 1,
    "default": "0",
    "fieldname": "profit_margin_",
-   "fieldtype": "Percent",
+   "fieldtype": "Float",
    "label": "Profit Margin (%)"
   },
   {
@@ -470,11 +467,25 @@
    "fieldname": "clear",
    "fieldtype": "Button",
    "label": "Clear"
+  },
+  {
+   "fieldname": "type_of_pack",
+   "fieldtype": "Link",
+   "label": "Type Of Pack",
+   "options": "Type Of Pack",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pack_style",
+   "fieldtype": "Link",
+   "label": "Pack Style",
+   "options": "Pack Style",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-22 02:01:15.382174",
+ "modified": "2024-12-22 14:56:41.397891",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

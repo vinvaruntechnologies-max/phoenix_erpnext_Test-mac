@@ -469,6 +469,7 @@ const fetch_bom_details = (frm, bom_name, is_packing) => {
         frm.set_value("packing_material_cost", packing_material_cost);
         frm.set_value("total_material_cost", total_material_cost);
         frm.set_value("average_weight", average_weight);
+        frm.refresh_field("average_weight");
       }
       if (!is_packing) {
         frm.set_value("label_claim_type", bom_data.label_claim_type);
@@ -566,7 +567,7 @@ function clear_bom_list_defaults(frm) {
   frm.set_value("alternate_batch_size_uom", "");//!fetch from field
   frm.set_value("costing_batch_size", 0);
   frm.set_value("costing_alternate_batch_size", 0);
-  frm.set_value("average_weight", 0);
+ //frm.set_value("average_weight", 0);
   frm.set_value("average_weight_uom", "");
   disable_save_button_with_tooltip(frm);
 }
@@ -580,7 +581,7 @@ function clear_bom_list_required_defaults(frm) {
   frm.set_value("raw_material_cost", 0);
   frm.set_value("packing_material_cost", 0);
   frm.set_value("total_material_cost", 0);
-  frm.set_value("average_weight", 0);
+  //frm.set_value("average_weight", 0);
   frm.set_value("average_weight_uom", "");
   disable_save_button_with_tooltip(frm);
 }

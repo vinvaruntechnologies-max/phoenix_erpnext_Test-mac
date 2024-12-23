@@ -5,6 +5,17 @@ app_description = "Customizations for Phoenix Erpnext"
 app_email = "navinrc98@gmail.com"
 app_license = "mit"
 
+fixtures = [
+    {"doctype": "Custom Field", "filters": [["dt", "in", ["BOM", "BOM Item"]]]},
+    {"doctype": "Client Script", "filters": [["dt", "in", ["BOM"]]]},
+    {"doctype": "Property Setter", "filters": [["doc_type", "in", ["BOM", "BOM Item", "Cost Sheet"]]]},
+    {"doctype": "Server Script", "filters": [["reference_doctype", "in", ["BOM"]]]},
+    {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
+    {"doctype": "Type Of Pack"},
+    {"doctype": "Type Of Formulation"},
+    {"doctype": "Pack Style"},
+]
+
 # Apps
 # ------------------
 
@@ -241,4 +252,3 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-

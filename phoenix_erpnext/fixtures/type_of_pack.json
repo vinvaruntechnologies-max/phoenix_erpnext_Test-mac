@@ -1,0 +1,65 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:50:14.501036",
+  "name": "PVC Alu Blister",
+  "pack_type": "PVC Alu Blister"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:50:21.437410",
+  "name": "Alu Alu Blister",
+  "pack_type": "Alu Alu Blister"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:50:29.104283",
+  "name": "Strip",
+  "pack_type": "Strip"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:50:33.430097",
+  "name": "Jar",
+  "pack_type": "Jar"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:50:40.572804",
+  "name": "Bottle",
+  "pack_type": "Bottle"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:50:46.143003",
+  "name": "Glass Bottle",
+  "pack_type": "Glass Bottle"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:51:02.596093",
+  "name": "HDPE Bottle",
+  "pack_type": "HDPE Bottle"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:51:09.968066",
+  "name": "Aluminium Tube",
+  "pack_type": "Aluminium Tube"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Type Of Pack",
+  "modified": "2024-12-22 14:51:21.228706",
+  "name": "Lami Tube",
+  "pack_type": "Lami Tube"
+ }
+]

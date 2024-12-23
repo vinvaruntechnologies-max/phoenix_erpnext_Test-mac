@@ -25,29 +25,6 @@ frappe.ui.form.on("Cost Sheet", {
       "label",
       `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
-    const filter_condition =
-      frm.doc.retrieve_bom_for === "Costing BOM"
-        ? {
-            custom_for_costing_only: "Yes",
-            item: frm.doc.item,
-            docstatus: ["!=", 2],
-          }
-        : {
-            custom_for_costing_only: "No",
-            item: frm.doc.item,
-            docstatus: ["!=", 2],
-          };
-
-    frm.set_query("select_raw_material_bom", () => {
-      return {
-        filters: { custom_is_packing_bom: "No", ...filter_condition },
-      };
-    });
-    frm.set_query("select_packing_bom", () => {
-      return {
-        filters: { custom_is_packing_bom: "Yes", ...filter_condition },
-      };
-    });
   },
   validate: function (frm) {
     if (frm.save_disabled) {
@@ -79,6 +56,20 @@ frappe.ui.form.on("Cost Sheet", {
       "label",
       `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
     );
+    disable_save_button_with_tooltip(frm);
+  },
+  costing_with_custom_batch_size(frm) {
+    frm.set_value("raw_materials", []);
+    frm.set_value("packing_materials", []);
+    frm.set_value("raw_material_qty", 0);
+    frm.set_value("packing_material_qty", 0);
+    frm.set_value("total_material_qty", 0);
+    frm.set_value("raw_material_cost", 0);
+    frm.set_value("packing_material_cost", 0);
+    frm.set_value("total_material_cost", 0);
+    frm.set_value("average_weight", 0);
+    frm.set_value("costing_batch_size", 0);
+    frm.set_value("costing_alternate_batch_size", 0);
     disable_save_button_with_tooltip(frm);
   },
   alternate_batch_size_uom(frm) {
@@ -162,12 +153,35 @@ frappe.ui.form.on("Cost Sheet", {
     }
     if (!frm.doc.retrieve_bom_for) {
       frappe.msgprint({
-        message: __("Choose a valid option"),
+        message: __("Choose 'Retrieve BOM For' first"),
         indicator: "red",
       });
       return;
     }
 
+    const filter_condition =
+      frm.doc.retrieve_bom_for?.trim() === "Costing BOM"
+        ? {
+            custom_for_costing_only: "Yes",
+            item: frm.doc.item,
+            docstatus: ["!=", 2],
+          }
+        : {
+            custom_for_costing_only: "No",
+            item: frm.doc.item,
+            docstatus: ["!=", 2],
+          };
+
+    frm.set_query("select_raw_material_bom", () => {
+      return {
+        filters: { custom_is_packing_bom: "No", ...filter_condition },
+      };
+    });
+    frm.set_query("select_packing_bom", () => {
+      return {
+        filters: { custom_is_packing_bom: "Yes", ...filter_condition },
+      };
+    });
     frm.set_value("select_raw_material_bom", 0);
     frm.set_value("select_packing_bom", 0);
     clear_bom_list_defaults(frm);
@@ -178,14 +192,6 @@ frappe.ui.form.on("Cost Sheet", {
     if (!frm.doc.item) {
       frappe.msgprint({
         message: __("Select an item first"),
-        indicator: "red",
-      });
-      return;
-    }
-
-    if (!frm.doc.retrieve_bom_for) {
-      frappe.msgprint({
-        message: __("Choose 'Retrieve BOM For' first"),
         indicator: "red",
       });
       return;
@@ -432,6 +438,7 @@ frappe.ui.form.on("Cost Sheet", {
           foil_printing_artwork_block_and_film_making:
             frm.doc.foil_printing_artwork_block_and_film_making,
           development_charges: frm.doc.development_charges,
+          dpco_conversion_cost: frm.doc.dpco_conversion_cost,
           apply_profit_margin: frm.doc.apply_profit_margin,
           profit_margin_: frm.doc.profit_margin_,
           batch_size: frm.doc.batch_size,
@@ -486,25 +493,9 @@ frappe.ui.form.on("Cost Sheet", {
     }
   },
   clear(frm) {
-    frm.set_value("process_loss_rm_", 0);
-    frm.set_value("process_loss_pm_", 0);
-    frm.set_value("process_loss_cost", 0);
-    frm.set_value("testing_charges_rm", 0);
-    frm.set_value("testing_charges_pm", 0);
-    frm.set_value("testing_charges_finished_goods", 0);
-    frm.set_value("rubber_stereos", 0);
-    frm.set_value("foil_printing_artwork_block_and_film_making", 0);
-    frm.set_value("development_charges", 0);
-    frm.set_value("dpco_conversion_cost", 0);
-    frm.set_value("profit_margin_", 0);
-    frm.set_value("profit_margin_rs", 0);
-    frm.set_value("apply_profit_margin", 0);
-    frm.set_value("total_cost_after_process_loss", 0);
-    frm.set_value("total_before_profit_margin", 0);
-    frm.set_value("net_total", 0);
-    frm.set_value("cost_per_unit", 0);
-    frm.set_value("cost_per", 0);
+    clear_button(frm);
     frappe.msgprint("Cleared! 🤙");
+    disable_save_button_with_tooltip(frm);
   },
 });
 
@@ -593,6 +584,27 @@ function clear_bom_list_required_defaults(frm) {
   //frm.set_value("average_weight", 0);
   frm.set_value("average_weight_uom", "");
   disable_save_button_with_tooltip(frm);
+}
+
+function clear_button(frm) {
+  frm.set_value("process_loss_rm_", 0);
+  frm.set_value("process_loss_pm_", 0);
+  frm.set_value("process_loss_cost", 0);
+  frm.set_value("testing_charges_rm", 0);
+  frm.set_value("testing_charges_pm", 0);
+  frm.set_value("testing_charges_finished_goods", 0);
+  frm.set_value("rubber_stereos", 0);
+  frm.set_value("foil_printing_artwork_block_and_film_making", 0);
+  frm.set_value("development_charges", 0);
+  frm.set_value("dpco_conversion_cost", 0);
+  frm.set_value("profit_margin_", 0);
+  frm.set_value("profit_margin_rs", 0);
+  frm.set_value("apply_profit_margin", 0);
+  frm.set_value("total_cost_after_process_loss", 0);
+  frm.set_value("total_before_profit_margin", 0);
+  frm.set_value("net_total", 0);
+  frm.set_value("cost_per_unit", 0);
+  frm.set_value("cost_per", 0);
 }
 
 //TODO: make dpco a data field - done

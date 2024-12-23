@@ -269,8 +269,8 @@ frappe.ui.form.on("Cost Sheet", {
                   : batch_size_rm_conversion_factor);
               entry.uom = item.uom;
               entry.rate = item.rate;
-              entry.freight = item.freight;
-              entry.amount = (item.rate + item.freight) * entry.qty;
+              entry.custom_freight = item.custom_freight;
+              entry.amount = (item.rate + item.custom_freight) * entry.qty;
               entry.conversion_factor = item.conversion_factor;
               entry.stock_qty = item.stock_qty;
               entry.stock_uom = item.stock_uom;
@@ -617,7 +617,12 @@ function clear_bom_list_required_defaults(frm) {
 //TODO: on clicking retrieve from BOM button, Batch size and uom from RM BOM selected and alt batch size and uom from packing BOM selected should be fetched and loaded - done
 //TODO: retrieve the selected BOMs with calculations set with default batch sizes and post change in batch sizes should be retrieved again and recalculated, (button logic on change to be handled) - done
 //TODO: FIX save button getting clickable on clicking retrieve from BOM - done
+//--------------------
+//TODO: BOM client scripts
+//TODO: test full flow thorough
 //TODO: Export as fixtures verify all fixtures and test locally on another bench site setup
+//TODO: deploy to test and verify all
+//TODO: load few BOMs and check
 //---------------------------------------------------
 
 //TODOs: for future enhancements v2

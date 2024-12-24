@@ -629,11 +629,12 @@ function clear_button(frm) {
 //TODO: retrieve the selected BOMs with calculations set with default batch sizes and post change in batch sizes should be retrieved again and recalculated, (button logic on change to be handled) - done
 //TODO: FIX save button getting clickable on clicking retrieve from BOM - done
 //--------------------
-//TODO: BOM client scripts
-//TODO: test full flow thorough
-//TODO: Export as fixtures verify all fixtures and test locally on another bench site setup
-//TODO: deploy to test and verify all
-//TODO: load few BOMs and check
+//TODO: BOM client scripts - done
+//TODO: test full flow thorough - done
+//TODO: Export as fixtures verify all fixtures and test locally on another bench site setup - done
+//TODO: deploy to test and verify all - done
+//TODO: load few BOMs and check - done
+//TODO: fix issues priliminary
 //---------------------------------------------------
 
 //TODOs: for future enhancements v2

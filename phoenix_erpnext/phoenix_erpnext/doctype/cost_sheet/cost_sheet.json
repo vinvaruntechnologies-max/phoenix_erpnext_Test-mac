@@ -35,6 +35,9 @@
   "retrieve_bom",
   "raw_materials",
   "packing_materials",
+  "label_claim_section",
+  "label_claim_type",
+  "label_claim",
   "product_details_section",
   "average_weight",
   "average_weight_uom",
@@ -55,6 +58,7 @@
   "foil_printing_artwork_block_and_film_making",
   "development_charges",
   "dpco_conversion_cost",
+  "dpco_formula",
   "freight",
   "total_before_profit_margin",
   "column_break_wynb",
@@ -64,22 +68,20 @@
   "net_total",
   "cost_per_unit",
   "cost_per",
+  "pack_description",
   "calculate_cost",
   "cash_inflow",
   "clear",
   "materials_summary_tab",
   "section_break_gnfa",
-  "raw_material_qty",
-  "packing_material_qty",
-  "total_material_qty",
   "column_break_dkvg",
   "raw_material_cost",
   "packing_material_cost",
   "total_material_cost",
-  "product_details_tab",
-  "section_break_vpaz",
-  "label_claim_type",
-  "label_claim"
+  "column_break_idzu",
+  "raw_material_qty",
+  "packing_material_qty",
+  "total_material_qty"
  ],
  "fields": [
   {
@@ -259,7 +261,8 @@
    "fieldname": "label_claim",
    "fieldtype": "Table",
    "label": "Label Claim",
-   "options": "Label Claim"
+   "options": "Label Claim",
+   "read_only": 1
   },
   {
    "bold": 1,
@@ -353,6 +356,7 @@
    "default": "0",
    "fieldname": "raw_material_qty",
    "fieldtype": "Float",
+   "hidden": 1,
    "label": "Raw Material Qty",
    "read_only": 1
   },
@@ -360,6 +364,7 @@
    "default": "0",
    "fieldname": "packing_material_qty",
    "fieldtype": "Float",
+   "hidden": 1,
    "label": "Packing Material Qty",
    "read_only": 1
   },
@@ -367,6 +372,7 @@
    "default": "0",
    "fieldname": "total_material_qty",
    "fieldtype": "Float",
+   "hidden": 1,
    "label": "Total Material Qty",
    "read_only": 1
   },
@@ -404,7 +410,7 @@
   {
    "fieldname": "cost_per",
    "fieldtype": "Float",
-   "label": "Cost Per",
+   "label": "Cost Per Pack",
    "read_only": 1
   },
   {
@@ -426,24 +432,16 @@
    "label": "Costing"
   },
   {
-   "fieldname": "product_details_tab",
-   "fieldtype": "Tab Break",
-   "label": "Product Information"
-  },
-  {
    "fieldname": "materials_summary_tab",
    "fieldtype": "Tab Break",
    "label": "Materials Summary"
   },
   {
-   "fieldname": "section_break_vpaz",
-   "fieldtype": "Section Break"
-  },
-  {
    "fieldname": "label_claim_type",
    "fieldtype": "Link",
    "label": "Label Claim Type",
-   "options": "Label Contains"
+   "options": "Label Contains",
+   "read_only": 1
   },
   {
    "default": "mg",
@@ -546,11 +544,32 @@
    "fieldname": "retrieve_bom",
    "fieldtype": "Button",
    "label": "Retrieve BOM"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "label_claim_section",
+   "fieldtype": "Section Break",
+   "label": "Label Claim"
+  },
+  {
+   "fieldname": "dpco_formula",
+   "fieldtype": "Data",
+   "label": "DPCO Formula"
+  },
+  {
+   "description": "Eg: 10 Tablets Per Blister",
+   "fieldname": "pack_description",
+   "fieldtype": "Data",
+   "label": "Pack Description"
+  },
+  {
+   "fieldname": "column_break_idzu",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-23 03:33:36.528147",
+ "modified": "2024-12-24 22:08:08.504408",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Cost Sheet",

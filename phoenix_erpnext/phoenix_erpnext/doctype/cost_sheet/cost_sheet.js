@@ -20,11 +20,6 @@ frappe.ui.form.on("Cost Sheet", {
         },
       };
     });
-    frm.set_df_property(
-      "cost_per",
-      "label",
-      `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
-    );
   },
   validate: function (frm) {
     if (frm.save_disabled) {
@@ -51,19 +46,14 @@ frappe.ui.form.on("Cost Sheet", {
     clear_bom_list_required_defaults(frm);
   },
   unit(frm) {
-    frm.set_df_property(
-      "cost_per",
-      "label",
-      `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
-    );
     disable_save_button_with_tooltip(frm);
   },
   costing_with_custom_batch_size(frm) {
     frm.set_value("raw_materials", []);
     frm.set_value("packing_materials", []);
-    frm.set_value("raw_material_qty", 0);
-    frm.set_value("packing_material_qty", 0);
-    frm.set_value("total_material_qty", 0);
+    // frm.set_value("raw_material_qty", 0);
+    // frm.set_value("packing_material_qty", 0);
+    // frm.set_value("total_material_qty", 0);
     frm.set_value("raw_material_cost", 0);
     frm.set_value("packing_material_cost", 0);
     frm.set_value("total_material_cost", 0);
@@ -71,13 +61,6 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("costing_batch_size", 0);
     frm.set_value("costing_alternate_batch_size", 0);
     disable_save_button_with_tooltip(frm);
-  },
-  alternate_batch_size_uom(frm) {
-    frm.set_df_property(
-      "cost_per",
-      "label",
-      `Cost Per ${frm.doc.unit || ""} ${frm.doc.alternate_batch_size_uom || ""}`
-    );
   },
   type_of_formulation(frm) {
     if (
@@ -90,6 +73,11 @@ frappe.ui.form.on("Cost Sheet", {
         "average_weight",
         "label",
         "Fill Volume / Fill Weight"
+      );
+      frm.set_df_property(
+        "average_weight_uom",
+        "label",
+        "Fill Volume / Fill Weight UOM"
       );
     }
     if (
@@ -236,9 +224,9 @@ frappe.ui.form.on("Cost Sheet", {
     let packing_material_cost = 0;
     let total_material_cost = 0;
 
-    let raw_material_qty = 0;
-    let packing_material_qty = 0;
-    let total_material_qty = 0;
+    // let raw_material_qty = 0;
+    // let packing_material_qty = 0;
+    // let total_material_qty = 0;
 
     // Fetch and populate child items from each BOM
     const fetch_bom_details = (frm, bom_name, is_packing) => {
@@ -288,10 +276,10 @@ frappe.ui.form.on("Cost Sheet", {
               // calculation for materials summary on retrieval
               if (is_packing) {
                 packing_material_cost += entry.amount;
-                packing_material_qty += entry.qty;
+                //packing_material_qty += entry.qty;
               } else {
                 raw_material_cost += entry.amount;
-                raw_material_qty += entry.qty;
+                //raw_material_qty += entry.qty;
                 // average weight / fill wt calculation
                 if (item.custom_include_in_avg_wt_ === 1)
                   average_weight += entry.qty;
@@ -299,13 +287,23 @@ frappe.ui.form.on("Cost Sheet", {
             });
 
             total_material_cost = raw_material_cost + packing_material_cost;
-            total_material_qty = raw_material_qty + packing_material_qty;
+            //total_material_qty = raw_material_qty + packing_material_qty;
+
+            //Average wt calculation
+            let actual_batch_size =
+              frm.doc.costing_with_custom_batch_size === 1
+                ? frm.doc.costing_batch_size
+                : bom_data.quantity;
+            let actual_average_weight =
+              frm.doc.costing_with_custom_batch_size === 1
+                ? frm.doc.costing_batch_size / frm.doc.costing_alternate_batch_size
+                : bom_data.quantity / frm.doc.alternate_batch_size;
             if (
               frm.doc.type_of_formulation === "Tablets" ||
               frm.doc.type_of_formulation === "Capsules"
             ) {
               //!Assuming input only KG converting to mg
-              average_weight = (average_weight / bom_data.quantity) * 1000000;
+              average_weight = (average_weight / actual_batch_size) * 1000000;
               //!Assuming input only KG converting to mg - hard coded
               frm.set_value("average_weight_uom", "mg");
             } else if (
@@ -313,28 +311,26 @@ frappe.ui.form.on("Cost Sheet", {
               frm.doc.type_of_formulation === "Creams" ||
               frm.doc.type_of_formulation === "Gel"
             ) {
-              average_weight =
-                (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+              average_weight = actual_average_weight * 1000;
               frm.set_value("average_weight_uom", "KG");
             } else {
-              average_weight =
-                (bom_data.quantity / frm.doc.alternate_batch_size) * 1000;
+              average_weight = actual_average_weight * 1000;
               frm.set_value("average_weight_uom", "Litre");
             }
             frm.refresh_field(
               is_packing ? "packing_materials" : "raw_materials"
             );
 
-            frm.set_value("raw_material_qty", raw_material_qty);
-            frm.set_value("packing_material_qty", packing_material_qty);
-            frm.set_value("total_material_qty", total_material_qty);
+            // frm.set_value("raw_material_qty", raw_material_qty);
+            // frm.set_value("packing_material_qty", packing_material_qty);
+            // frm.set_value("total_material_qty", total_material_qty);
             frm.set_value("raw_material_cost", raw_material_cost);
             frm.set_value("packing_material_cost", packing_material_cost);
             frm.set_value("total_material_cost", total_material_cost);
             frm.set_value("average_weight", average_weight);
-            frm.refresh_field("raw_material_qty");
-            frm.refresh_field("packing_material_qty");
-            frm.refresh_field("total_material_qty");
+            // frm.refresh_field("raw_material_qty");
+            // frm.refresh_field("packing_material_qty");
+            // frm.refresh_field("total_material_qty");
             frm.refresh_field("raw_material_cost");
             frm.refresh_field("packing_material_cost");
             frm.refresh_field("total_material_cost");
@@ -480,8 +476,11 @@ frappe.ui.form.on("Cost Sheet", {
     if (total_cash_inflow !== -1) {
       frappe.msgprint(
         __(`
-        Total Cash Margin for the batch size of <b>${frm.doc.batch_size}</b> is: <b>${total_cash_inflow} ₹</b> derived from
-        RM PM Cost, Testing Charges, DPCO, Profit Margin, and Miscellaneous Charges.💰
+        Total Cash Margin for the batch size of <b>${
+          frm.doc.batch_size
+        }</b> is: <b>${total_cash_inflow?.toFixed(
+          2
+        )} ₹</b> derived from Testing Charges, DPCO, Profit Margin, and Miscellaneous Charges.💰
         `)
       );
     } else {
@@ -555,9 +554,9 @@ function validate_fields(frm, field_list) {
 function clear_bom_list_defaults(frm) {
   frm.set_value("raw_materials", []);
   frm.set_value("packing_materials", []);
-  frm.set_value("raw_material_qty", 0);
-  frm.set_value("packing_material_qty", 0);
-  frm.set_value("total_material_qty", 0);
+  // frm.set_value("raw_material_qty", 0);
+  // frm.set_value("packing_material_qty", 0);
+  // frm.set_value("total_material_qty", 0);
   frm.set_value("raw_material_cost", 0);
   frm.set_value("packing_material_cost", 0);
   frm.set_value("total_material_cost", 0);
@@ -575,9 +574,9 @@ function clear_bom_list_defaults(frm) {
 function clear_bom_list_required_defaults(frm) {
   frm.set_value("raw_materials", []);
   frm.set_value("packing_materials", []);
-  frm.set_value("raw_material_qty", 0);
-  frm.set_value("packing_material_qty", 0);
-  frm.set_value("total_material_qty", 0);
+  // frm.set_value("raw_material_qty", 0);
+  // frm.set_value("packing_material_qty", 0);
+  // frm.set_value("total_material_qty", 0);
   frm.set_value("raw_material_cost", 0);
   frm.set_value("packing_material_cost", 0);
   frm.set_value("total_material_cost", 0);

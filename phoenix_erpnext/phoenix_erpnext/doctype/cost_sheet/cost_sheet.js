@@ -337,14 +337,14 @@ frappe.ui.form.on("Cost Sheet", {
             frm.refresh_field("average_weight");
           }
           if (!is_packing) {
-            frm.set_value("label_claim_type", bom_data.label_claim_type);
+            frm.set_value("label_claim_type", bom_data.custom_claim_type);
             frm.set_value("label_claim", []);
             if (
               bom_data &&
-              bom_data.label_claim_items &&
-              bom_data.label_claim_items.length > 0
+              bom_data.custom_claim_items &&
+              bom_data.custom_claim_items.length > 0
             ) {
-              bom_data.label_claim_items.forEach((item) => {
+              bom_data.custom_claim_items.forEach((item) => {
                 let label_claim_entry = frm.add_child("label_claim");
                 label_claim_entry.item = item.item;
                 label_claim_entry.description = item.description;

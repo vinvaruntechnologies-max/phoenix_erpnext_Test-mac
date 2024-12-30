@@ -57,7 +57,7 @@ frappe.ui.form.on("Cost Sheet", {
     frm.set_value("raw_material_cost", 0);
     frm.set_value("packing_material_cost", 0);
     frm.set_value("total_material_cost", 0);
-    frm.set_value("average_weight", 0);
+    frm.set_value("average_weight", -1);
     frm.set_value("costing_batch_size", 0);
     frm.set_value("costing_alternate_batch_size", 0);
     disable_save_button_with_tooltip(frm);
@@ -218,7 +218,7 @@ frappe.ui.form.on("Cost Sheet", {
       "costing_alternate_batch_size",
     ];
 
-    validate_fields(frm, field_list);
+    validate_fields(frm, field_list,  frm.doc.costing_with_custom_batch_size === 1);
 
     let raw_material_cost = 0;
     let packing_material_cost = 0;
@@ -296,7 +296,8 @@ frappe.ui.form.on("Cost Sheet", {
                 : bom_data.quantity;
             let actual_average_weight =
               frm.doc.costing_with_custom_batch_size === 1
-                ? frm.doc.costing_batch_size / frm.doc.costing_alternate_batch_size
+                ? frm.doc.costing_batch_size /
+                  frm.doc.costing_alternate_batch_size
                 : bom_data.quantity / frm.doc.alternate_batch_size;
             if (
               frm.doc.type_of_formulation === "Tablets" ||
@@ -318,7 +319,7 @@ frappe.ui.form.on("Cost Sheet", {
               frm.set_value("average_weight_uom", "Litre");
             }
             frm.set_value("average_weight", average_weight);
-            //frm.refresh_field("average_weight");
+            frm.refresh_field("average_weight");
             frm.refresh_field(
               is_packing ? "packing_materials" : "raw_materials"
             );
@@ -521,7 +522,7 @@ function enable_save_button(frm) {
   frm.save_disabled = false; // Clear the custom flag
 }
 
-function validate_fields(frm, field_list) {
+function validate_fields(frm, field_list, zero_check = false) {
   let invalidFields = [];
   field_list.forEach((value) => {
     let value_to_check = frm.doc[value];
@@ -530,7 +531,7 @@ function validate_fields(frm, field_list) {
     if (
       typeof value_to_check !== "number" ||
       !isFinite(value_to_check) ||
-      value_to_check < 0
+      (!zero_check ? value_to_check < 0 : value_to_check <= 0)
     ) {
       invalidFields.push(value);
     }
@@ -538,8 +539,7 @@ function validate_fields(frm, field_list) {
 
   if (invalidFields.length > 0) {
     // Prepare the error message with a list of invalid fields
-    let errorMessage =
-      "The following fields contain invalid values or are less than 0:<br>";
+    let errorMessage = "The following fields contain invalid values:<br>";
     invalidFields.forEach((field) => {
       errorMessage += `- ${field}<br>`;
     });

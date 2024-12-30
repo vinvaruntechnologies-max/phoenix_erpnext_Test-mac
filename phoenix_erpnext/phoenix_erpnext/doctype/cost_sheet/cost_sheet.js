@@ -317,24 +317,23 @@ frappe.ui.form.on("Cost Sheet", {
               average_weight = actual_average_weight * 1000;
               frm.set_value("average_weight_uom", "Litre");
             }
+            frm.set_value("average_weight", average_weight);
+            frm.refresh_field("average_weight");
             frm.refresh_field(
               is_packing ? "packing_materials" : "raw_materials"
             );
-
             // frm.set_value("raw_material_qty", raw_material_qty);
             // frm.set_value("packing_material_qty", packing_material_qty);
             // frm.set_value("total_material_qty", total_material_qty);
             frm.set_value("raw_material_cost", raw_material_cost);
             frm.set_value("packing_material_cost", packing_material_cost);
             frm.set_value("total_material_cost", total_material_cost);
-            frm.set_value("average_weight", average_weight);
             // frm.refresh_field("raw_material_qty");
             // frm.refresh_field("packing_material_qty");
             // frm.refresh_field("total_material_qty");
             frm.refresh_field("raw_material_cost");
             frm.refresh_field("packing_material_cost");
             frm.refresh_field("total_material_cost");
-            frm.refresh_field("average_weight");
           }
           if (!is_packing) {
             frm.set_value("label_claim_type", bom_data.custom_claim_type);

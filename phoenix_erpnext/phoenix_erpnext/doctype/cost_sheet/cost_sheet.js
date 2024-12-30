@@ -318,7 +318,7 @@ frappe.ui.form.on("Cost Sheet", {
               frm.set_value("average_weight_uom", "Litre");
             }
             frm.set_value("average_weight", average_weight);
-            frm.refresh_field("average_weight");
+            //frm.refresh_field("average_weight");
             frm.refresh_field(
               is_packing ? "packing_materials" : "raw_materials"
             );

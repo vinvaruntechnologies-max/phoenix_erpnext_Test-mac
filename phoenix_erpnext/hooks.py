@@ -14,7 +14,7 @@ fixtures = [
     {"doctype": "Type Of Pack"},
     {"doctype": "Type Of Formulation"},
     {"doctype": "Pack Style"},
-    {"doctype": "Item Group"}
+    #{"doctype": "Item Group"}
 ]
 
 # Apps

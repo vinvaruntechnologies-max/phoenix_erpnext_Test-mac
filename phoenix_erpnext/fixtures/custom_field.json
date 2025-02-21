@@ -437,7 +437,7 @@
   "name": "Item-custom_rm_item_code",
   "no_copy": 0,
   "non_negative": 0,
-  "options": "IHS\nUSP\nJP\nIP\nBP",
+  "options": "IHS\nUSP\nJP\nIP\nBP\nNot Applicable",
   "permlevel": 0,
   "placeholder": null,
   "precision": "",

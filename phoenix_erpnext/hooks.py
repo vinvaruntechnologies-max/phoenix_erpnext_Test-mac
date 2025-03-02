@@ -6,9 +6,9 @@ app_email = "navinrc98@gmail.com"
 app_license = "mit"
 
 fixtures = [
-    {"doctype": "Custom Field", "filters": [["dt", "in", ["BOM", "BOM Item", "Item", "Item Group","Manufacturer", "Item Manufacturer"]]]},
-    {"doctype": "Client Script", "filters": [["dt", "in", ["BOM", "Item", "Item Manufacturer"]]]},
-    {"doctype": "Property Setter", "filters": [["doc_type", "in", ["BOM", "BOM Item", "Cost Sheet", "Item", "Item Group Counter", "Item Group", "Manufacturer", "Item Manufacturer"]]]},
+    {"doctype": "Custom Field", "filters": [["dt", "in", ["BOM", "BOM Item", "Item", "Item Group","Manufacturer", "Item Manufacturer", "Purchase Order"]]]},
+    {"doctype": "Client Script", "filters": [["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order"]]]},
+    {"doctype": "Property Setter", "filters": [["doc_type", "in", ["BOM", "BOM Item", "Cost Sheet", "Item", "Item Group Counter", "Item Group", "Manufacturer", "Item Manufacturer", "Purchase Order"]]]},
     {"doctype": "Server Script", "filters": [["reference_doctype", "in", ["BOM"]]]},
     {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
     {"doctype": "Type Of Pack"},

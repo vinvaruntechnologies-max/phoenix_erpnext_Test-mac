@@ -6,15 +6,64 @@ app_email = "navinrc98@gmail.com"
 app_license = "mit"
 
 fixtures = [
-    {"doctype": "Custom Field", "filters": [["dt", "in", ["BOM", "BOM Item", "Item", "Item Group","Manufacturer", "Item Manufacturer", "Purchase Order", "Purchase Order Item"]]]},
-    {"doctype": "Client Script", "filters": [["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order"]]]},
-    {"doctype": "Property Setter", "filters": [["doc_type", "in", ["BOM", "BOM Item", "Cost Sheet", "Item", "Item Group Counter", "Item Group", "Manufacturer", "Item Manufacturer", "Purchase Order", "Purchase Order Item"]]]},
-    {"doctype": "Server Script", "filters": [["reference_doctype", "in", ["BOM", "Manufacturer"]]]},
+    {
+        "doctype": "Custom Field",
+        "filters": [
+            [
+                "dt",
+                "in",
+                [
+                    "BOM",
+                    "BOM Item",
+                    "Item",
+                    "Item Group",
+                    "Manufacturer",
+                    "Item Manufacturer",
+                    "Purchase Order",
+                    "Purchase Order Item",
+                ],
+            ]
+        ],
+    },
+    {
+        "doctype": "Client Script",
+        "filters": [
+            ["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order"]]
+        ],
+    },
+    {
+        "doctype": "Property Setter",
+        "filters": [
+            [
+                "doc_type",
+                "in",
+                [
+                    "BOM",
+                    "BOM Item",
+                    "Cost Sheet",
+                    "Item",
+                    "Item Group Counter",
+                    "Item Group",
+                    "Manufacturer",
+                    "Item Manufacturer",
+                    "Purchase Order",
+                    "Purchase Order Item",
+                    "Address",
+                    "Manufacturer",
+                    "Supplier"
+                ],
+            ]
+        ],
+    },
+    {
+        "doctype": "Server Script",
+        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer"]]],
+    },
     {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
     {"doctype": "Type Of Pack"},
     {"doctype": "Type Of Formulation"},
     {"doctype": "Pack Style"},
-    #{"doctype": "Item Group"}
+    # {"doctype": "Item Group"}
 ]
 
 # Apps
@@ -149,16 +198,16 @@ fixtures = [
 # ---------------
 # Hook on document methods and events
 
-#doc_events = {
-    # "Purchase Order": {
-    #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
-    # }
-	# "*": {
-	# 	"on_update": "method",
-	# 	"on_cancel": "method",
-	# 	"on_trash": "method"
-	# }
-#}
+# doc_events = {
+# "Purchase Order": {
+#     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
+# }
+# "*": {
+# 	"on_update": "method",
+# 	"on_cancel": "method",
+# 	"on_trash": "method"
+# }
+# }
 
 # Scheduled Tasks
 # ---------------

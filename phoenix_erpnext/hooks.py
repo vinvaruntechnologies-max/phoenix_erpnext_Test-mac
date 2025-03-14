@@ -53,7 +53,8 @@ fixtures = [
                     "Supplier",
                     "Item Quality Inspection Parameter",
                     "Quality Inspection Reading",
-                    "Quality Inspection Parameter"
+                    "Quality Inspection Parameter",
+                    "Quality Inspection Parameter Group"
                 ],
             ]
         ],

@@ -1310,5 +1310,21 @@
   "property_type": "Select",
   "row_name": null,
   "value": "Small Text"
+ },
+ {
+  "default_value": null,
+  "doc_type": "Quality Inspection Parameter Group",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "field_name": null,
+  "is_system_generated": 0,
+  "modified": "2025-03-14 14:17:05.203087",
+  "module": null,
+  "name": "Quality Inspection Parameter Group-main-allow_import",
+  "property": "allow_import",
+  "property_type": "Check",
+  "row_name": null,
+  "value": "1"
  }
 ]

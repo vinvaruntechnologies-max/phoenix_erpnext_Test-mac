@@ -54,7 +54,7 @@ fixtures = [
                     "Item Quality Inspection Parameter",
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",
-                    "Quality Inspection Parameter Group"
+                    "Quality Inspection Parameter Group",
                 ],
             ]
         ],
@@ -67,6 +67,26 @@ fixtures = [
     {"doctype": "Type Of Pack"},
     {"doctype": "Type Of Formulation"},
     {"doctype": "Pack Style"},
+    {
+        "doctype": "Notification",
+        "filters": [
+            [
+                "name",
+                "in",
+                ["PO Approval notification flow"],
+            ]
+        ],
+    },
+    {
+        "doctype": "Workflow",
+        "filters": [
+            [
+                "name",
+                "in",
+                ["PO Approval V1"],
+            ]
+        ],
+    },
     # {"doctype": "Item Group"}
 ]
 

@@ -1,0 +1,53 @@
+[
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.custom_notified==1",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Purchase Order",
+  "enabled": 1,
+  "event": "Save",
+  "is_standard": 0,
+  "message": "Hello ,\n\nPurchase Order {{ doc.name }} has to be approved by you.\n\nYou can view the Purchase Order from the link below to approve:\n\n<a href=\"{{ frappe.urllib.get_full_url('/app/purchase-order/' + doc.name) }}\">View Purchase Order</a>\n\nKindly do the needful.\n\nRegards,\nPhoenix ERP Notifications\n",
+  "message_type": "Markdown",
+  "method": "before_submit",
+  "modified": "2025-03-14 17:12:36.465567",
+  "module": null,
+  "name": "PO Approval notification flow",
+  "print_format": null,
+  "property_value": "0",
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": "doc.workflow_state==\"Pending\"",
+    "parent": "PO Approval notification flow",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": null,
+    "receiver_by_role": "Purchase Approver"
+   },
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": "doc.workflow_state==\"Final Approval\"",
+    "parent": "PO Approval notification flow",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": null,
+    "receiver_by_role": "Final Approver"
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Phoenix ERP Notifications",
+  "sender_email": "pbplerp@gmail.com",
+  "set_property_after_alert": "custom_notified",
+  "slack_webhook_url": null,
+  "subject": "Approval Required - {{ doc.doctype}} : {{ doc.name }} for approval status {{doc.workflow_state}}",
+  "value_changed": "custom_notified"
+ }
+]

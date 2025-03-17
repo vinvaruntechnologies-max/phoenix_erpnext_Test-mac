@@ -21,6 +21,10 @@ fixtures = [
                     "Item Manufacturer",
                     "Purchase Order",
                     "Purchase Order Item",
+                    "Item Quality Inspection Parameter",
+                    "Quality Inspection Reading",
+                    "Quality Inspection Parameter",
+                    "Quality Inspection Parameter Group",
                 ],
             ]
         ],

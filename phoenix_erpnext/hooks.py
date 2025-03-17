@@ -55,6 +55,8 @@ fixtures = [
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",
                     "Quality Inspection Parameter Group",
+                    "Purchase Invoice",
+                    "Purchase Receipt",
                 ],
             ]
         ],
@@ -73,7 +75,18 @@ fixtures = [
             [
                 "name",
                 "in",
-                ["PO Approval notification flow"],
+                [
+                    "PO Approval notification flow",  # disabled
+                    "PO System Notification",
+                    "Purchase invoice Notification Flow",  # disabled
+                    "Purchase Receipt Notification Flow",  # disabled
+                    "Purchase Invoice Approval Pondy PBPL",
+                    "Purchase Invoice Approval Assam PBPL",
+                    "Purchase Invoice Approval Assam PL",
+                    "Purchase Receipt Approval Assam PBPL",
+                    "Purchase Receipt Approval Assam PL",
+                    "Purchase Receipt Approval Pondy PBPL",
+                ],
             ]
         ],
     },
@@ -83,9 +96,19 @@ fixtures = [
             [
                 "name",
                 "in",
-                ["PO Approval V1"],
+                [
+                    "PO Approval V1",
+                    "Purchase invoice Approval V1",
+                    "Purchase Receipt Approval V1",
+                ],
             ]
         ],
+    },
+    {
+        "doctype": "Workflow State",
+    },
+    {
+        "doctype": "Role",
     },
     # {"doctype": "Item Group"}
 ]

@@ -21,6 +21,10 @@ fixtures = [
                     "Item Manufacturer",
                     "Purchase Order",
                     "Purchase Order Item",
+                    "Purchase Receipt",
+                    "Purchase Receipt Item",
+                    "Purchase Invoice",
+                    "Quality Inspection",
                     "Item Quality Inspection Parameter",
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",
@@ -32,7 +36,7 @@ fixtures = [
     {
         "doctype": "Client Script",
         "filters": [
-            ["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order"]]
+            ["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order", "Quality Inspection", "Purchase Receipt"]]
         ],
     },
     {
@@ -55,6 +59,7 @@ fixtures = [
                     "Address",
                     "Manufacturer",
                     "Supplier",
+                    "Quality Inspection",
                     "Item Quality Inspection Parameter",
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",

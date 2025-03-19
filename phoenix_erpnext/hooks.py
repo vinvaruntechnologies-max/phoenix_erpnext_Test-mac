@@ -66,6 +66,7 @@ fixtures = [
                     "Quality Inspection Parameter Group",
                     "Purchase Invoice",
                     "Purchase Receipt",
+                    "Purchase Receipt Item"
                 ],
             ]
         ],

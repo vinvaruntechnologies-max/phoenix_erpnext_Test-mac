@@ -143,7 +143,7 @@
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Purchase Receipt",
-  "is_active": 1,
+  "is_active": 0,
   "modified": "2025-03-16 18:36:28.959364",
   "name": "Purchase Receipt Approval V1",
   "override_status": 1,
@@ -476,6 +476,92 @@
   ],
   "workflow_data": "[{\"type\":\"state\",\"dimensions\":{\"width\":85,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":38.89996337890625,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":88.816650390625,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":38.89996337890625,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":358.4000000000001,\"y\":112,\"z\":0},\"id\":\"1\",\"position\":{\"x\":358.4000000000001,\"y\":112}},{\"type\":\"state\",\"dimensions\":{\"width\":162,\"height\":95},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":77.5001220703125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":166.0001220703125,\"y\":44,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":77.5001220703125,\"y\":98.99998474121094,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":44,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":829.9179876796711,\"y\":88.04100616016427,\"z\":0},\"id\":\"3\",\"position\":{\"x\":829.9179876796711,\"y\":88.04100616016427}},{\"type\":\"state\",\"dimensions\":{\"width\":147,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":70.050048828125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":151.10009765625,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":70.050048828125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1412.3999999999996,\"y\":108,\"z\":0},\"id\":\"4\",\"position\":{\"x\":1412.3999999999996,\"y\":108}},{\"type\":\"state\",\"dimensions\":{\"width\":117,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":54.883544921875,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":120.766845703125,\"y\":22.999984741210938,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":54.883544921875,\"y\":56.99998474121094,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":22.999984741210938,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1487.7129568788505,\"y\":-417.2804928131417,\"z\":0},\"id\":\"5\",\"position\":{\"x\":1487.7129568788505,\"y\":-417.2804928131417}},{\"type\":\"action\",\"dimensions\":{\"width\":136,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":65.0166015625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":132.0499267578125,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":65.0166015625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":608.4000000000001,\"y\":120,\"z\":0},\"id\":\"action-5\",\"position\":{\"x\":608.4000000000001,\"y\":120},\"data\":{\"from_id\":\"1\",\"to_id\":\"3\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.14990234375,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":1241.6719507186858,\"y\":118,\"z\":0},\"id\":\"action-3\",\"position\":{\"x\":1241.6719507186858,\"y\":118},\"data\":{\"from_id\":\"3\",\"to_id\":\"4\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.150146484375,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":1510.5144763860367,\"y\":-160.2963449691992,\"z\":0},\"id\":\"action-4\",\"position\":{\"x\":1510.5144763860367,\"y\":-160.2963449691992},\"data\":{\"from_id\":\"4\",\"to_id\":\"5\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"1\",\"target\":\"action-5\",\"updatable\":true,\"id\":\"edge-1-action-5\",\"animated\":true,\"sourceX\":454.2166503906251,\"sourceY\":138.5,\"targetX\":606.4000000000001,\"targetY\":136.5},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-5\",\"target\":\"3\",\"updatable\":true,\"id\":\"edge-action-5-3\",\"animated\":true,\"sourceX\":746.4499267578126,\"sourceY\":136.5,\"targetX\":818.9179876796711,\"targetY\":135.54100616016427,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"3\",\"target\":\"action-3\",\"updatable\":true,\"id\":\"edge-3-action-3\",\"animated\":true,\"sourceX\":1002.9181097499836,\"sourceY\":135.54100616016427,\"targetX\":1239.6719507186858,\"targetY\":134.5},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-3\",\"target\":\"4\",\"updatable\":true,\"id\":\"edge-action-3-4\",\"animated\":true,\"sourceX\":1321.8218530624358,\"sourceY\":134.5,\"targetX\":1401.3999999999996,\"targetY\":134.5,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"4\",\"target\":\"action-4\",\"updatable\":true,\"id\":\"edge-4-action-4\",\"animated\":true,\"sourceX\":1570.5000976562496,\"sourceY\":134.5,\"targetX\":1508.5144763860367,\"targetY\":-143.7963449691992},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-4\",\"target\":\"5\",\"updatable\":true,\"id\":\"edge-action-4-5\",\"animated\":true,\"sourceX\":1590.6646228704117,\"sourceY\":-143.7963449691992,\"targetX\":1476.7129568788505,\"targetY\":-390.78050807193074,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}}]",
   "workflow_name": "Purchase invoice Approval V2",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
+  "document_type": "Purchase Receipt",
+  "is_active": 1,
+  "modified": "2025-03-25 21:43:17.799845",
+  "name": "Purchase Receipt Approval V2",
+  "override_status": 1,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Purchase Receipt Approval V2",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "update_field": "custom_notified",
+    "update_value": "0",
+    "workflow_builder_id": "1"
+   },
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Purchase Receipt Approval V2",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending Quality Review",
+    "update_field": "custom_notified",
+    "update_value": "1",
+    "workflow_builder_id": "2"
+   },
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Purchase Receipt Approval V2",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Approved",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": "5"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Quality Review",
+    "allow_self_approval": 1,
+    "allowed": "Stock User",
+    "condition": null,
+    "next_state": "Pending Quality Review",
+    "parent": "Purchase Receipt Approval V2",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "workflow_builder_id": "action-6"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Quality Manager",
+    "condition": null,
+    "next_state": "Approved",
+    "parent": "Purchase Receipt Approval V2",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending Quality Review",
+    "workflow_builder_id": "action-7"
+   }
+  ],
+  "workflow_data": "[{\"type\":\"state\",\"dimensions\":{\"width\":85,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":38.9000244140625,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":88.81671142578125,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":38.9000244140625,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":121.33689024370938,\"y\":165.92256621915794,\"z\":0},\"id\":\"1\",\"position\":{\"x\":121.33689024370938,\"y\":165.92256621915794}},{\"type\":\"state\",\"dimensions\":{\"width\":162,\"height\":74},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":77.5,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":166,\"y\":33.5,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":77.5,\"y\":78,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":33.5,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":562.2099349126454,\"y\":154.71170965520486,\"z\":0},\"id\":\"2\",\"position\":{\"x\":562.2099349126454,\"y\":154.71170965520486}},{\"type\":\"state\",\"dimensions\":{\"width\":117,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":54.88330078125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":120.7667236328125,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":54.88330078125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1034.0353916462836,\"y\":164.71879584686675,\"z\":0},\"id\":\"5\",\"position\":{\"x\":1034.0353916462836,\"y\":164.71879584686675}},{\"type\":\"action\",\"dimensions\":{\"width\":121,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":57.54998779296875,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":117.11663818359375,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":57.54998779296875,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":373.4473585668536,\"y\":176.41398694991256,\"z\":0},\"id\":\"action-6\",\"position\":{\"x\":373.4473585668536,\"y\":176.41398694991256},\"data\":{\"from_id\":\"1\",\"to_id\":\"2\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.0667724609375,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.0667724609375,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":907.2602766298086,\"y\":173.87748648552702,\"z\":0},\"id\":\"action-7\",\"position\":{\"x\":907.2602766298086,\"y\":173.87748648552702},\"data\":{\"from_id\":\"2\",\"to_id\":\"5\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"1\",\"target\":\"action-6\",\"updatable\":true,\"id\":\"edge-1-action-6\",\"animated\":true,\"sourceX\":217.15360166949063,\"sourceY\":192.42256621915794,\"targetX\":371.4473585668536,\"targetY\":192.91398694991256},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-6\",\"target\":\"2\",\"updatable\":true,\"id\":\"edge-action-6-2\",\"animated\":true,\"sourceX\":496.56399675044736,\"sourceY\":192.91398694991256,\"targetX\":551.2099349126454,\"targetY\":191.71170965520486,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"2\",\"target\":\"action-7\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-2right-action-7left\",\"sourceX\":735.2099349126454,\"sourceY\":191.71170965520486,\"targetX\":905.2602766298086,\"targetY\":190.37748648552702},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-7\",\"target\":\"5\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-7right-5left\",\"sourceX\":987.4103010438711,\"sourceY\":190.37748648552702,\"targetX\":1023.0353916462836,\"targetY\":191.21879584686675,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}}]",
+  "workflow_name": "Purchase Receipt Approval V2",
   "workflow_state_field": "workflow_state"
  }
 ]

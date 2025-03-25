@@ -87,16 +87,19 @@ fixtures = [
                 "in",
                 [
                     "PO Approval notification flow",  # disabled
-                    "PO System Notification",
                     "Purchase invoice Notification Flow",  # disabled
                     "Purchase Receipt Notification Flow",  # disabled
                     "Purchase Invoice Approval Pondy PBPL", # disabled
-                    "Purchase Invoice Approval Assam PBPL",# disabled
-                    "Purchase Invoice Approval Assam PL",# disabled
-                    "Purchase Receipt Approval Assam PBPL",
-                    "Purchase Receipt Approval Assam PL",
-                    "Purchase Receipt Approval Pondy PBPL",
+                    "Purchase Invoice Approval Assam PBPL", # disabled
+                    "Purchase Invoice Approval Assam PL", # disabled
+                    "Purchase Receipt Approval Assam PBPL", # disabled
+                    "Purchase Receipt Approval Assam PL", # disabled
+                    "Purchase Receipt Approval Pondy PBPL", # disabled
+                    "PO System Notification",
                     "Purchase Invoice Notification Flow V2"
+                    "Purchase Receipt Approval Assam PBPL V2",
+                    "Purchase Receipt Approval Assam PL V2",
+                    "Purchase Receipt Approval Pondy PBPL V2"
                 ],
             ]
         ],
@@ -109,9 +112,10 @@ fixtures = [
                 "in",
                 [
                     "PO Approval V1",
-                    "Purchase invoice Approval V1",
-                    "Purchase Receipt Approval V1",
-                    "Purchase invoice Approval V2"
+                    "Purchase invoice Approval V1",#disabled
+                    "Purchase Receipt Approval V1",#disabled
+                    "Purchase invoice Approval V2",
+                    "Purchase Receipt Approval V2"
                 ],
             ]
         ],

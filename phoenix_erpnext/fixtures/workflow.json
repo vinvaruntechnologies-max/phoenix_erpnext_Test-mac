@@ -95,6 +95,7 @@
     "parent": "Purchase invoice Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Draft",
     "workflow_builder_id": "action-1"
    },
@@ -107,6 +108,7 @@
     "parent": "Purchase invoice Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Stores Review",
     "workflow_builder_id": "action-2"
    },
@@ -119,6 +121,7 @@
     "parent": "Purchase invoice Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Purchase Review",
     "workflow_builder_id": "action-3"
    },
@@ -131,6 +134,7 @@
     "parent": "Purchase invoice Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Final Approval",
     "workflow_builder_id": "action-4"
    }
@@ -220,6 +224,7 @@
     "parent": "Purchase Receipt Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Draft",
     "workflow_builder_id": "action-6"
    },
@@ -232,6 +237,7 @@
     "parent": "Purchase Receipt Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Quality Review",
     "workflow_builder_id": "action-7"
    },
@@ -244,6 +250,7 @@
     "parent": "Purchase Receipt Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Stores Review",
     "workflow_builder_id": "action-5"
    }
@@ -333,6 +340,7 @@
     "parent": "PO Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Final Approval",
     "workflow_builder_id": "action-3"
    },
@@ -345,6 +353,7 @@
     "parent": "PO Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Draft",
     "workflow_builder_id": "action-5"
    },
@@ -357,6 +366,7 @@
     "parent": "PO Approval V1",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Purchase Review",
     "workflow_builder_id": "action-6"
    }
@@ -446,6 +456,7 @@
     "parent": "Purchase invoice Approval V2",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Draft",
     "workflow_builder_id": "action-5"
    },
@@ -458,6 +469,7 @@
     "parent": "Purchase invoice Approval V2",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Purchase Review",
     "workflow_builder_id": "action-3"
    },
@@ -470,6 +482,7 @@
     "parent": "Purchase invoice Approval V2",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Final Approval",
     "workflow_builder_id": "action-4"
    }
@@ -544,6 +557,7 @@
     "parent": "Purchase Receipt Approval V2",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Draft",
     "workflow_builder_id": "action-6"
    },
@@ -556,6 +570,7 @@
     "parent": "Purchase Receipt Approval V2",
     "parentfield": "transitions",
     "parenttype": "Workflow",
+    "send_email_to_creator": 0,
     "state": "Pending Quality Review",
     "workflow_builder_id": "action-7"
    }

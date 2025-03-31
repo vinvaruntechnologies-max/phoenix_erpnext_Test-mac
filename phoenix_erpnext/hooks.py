@@ -37,7 +37,7 @@ fixtures = [
     {
         "doctype": "Client Script",
         "filters": [
-            ["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order", "Quality Inspection", "Purchase Receipt"]]
+            ["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order", "Quality Inspection", "Purchase Receipt", "Item Group"]]
         ],
     },
     {

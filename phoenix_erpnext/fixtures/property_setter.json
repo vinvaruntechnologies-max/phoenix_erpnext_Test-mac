@@ -2327,13 +2327,13 @@
   "doctype_or_field": "DocField",
   "field_name": "naming_series",
   "is_system_generated": 0,
-  "modified": "2025-04-01 13:42:34.250085",
+  "modified": "2025-04-01 15:09:53.989830",
   "module": null,
   "name": "Purchase Order-naming_series-options",
   "property": "options",
   "property_type": "Text",
   "row_name": null,
-  "value": "\nPUR-ORD-.YYYY.-\n.{custom_abbr}./.######./.FY."
+  "value": "\nPUR-ORD-.YYYY.-\n.{custom_abbr}.POD/.######./.FY."
  },
  {
   "default_value": null,
@@ -2343,7 +2343,7 @@
   "doctype_or_field": "DocField",
   "field_name": "naming_series",
   "is_system_generated": 0,
-  "modified": "2025-04-01 13:42:34.305366",
+  "modified": "2025-04-01 15:09:54.043793",
   "module": null,
   "name": "Purchase Order-naming_series-default",
   "property": "default",

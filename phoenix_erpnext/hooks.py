@@ -120,6 +120,19 @@ fixtures = [
             ]
         ],
     },
+     {
+        "doctype": "Print Format",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                   "PO Print Format V3",
+                   "RM/PM COA V2"
+                ],
+            ]
+        ],
+    },
     {
         "doctype": "Workflow State",
     },

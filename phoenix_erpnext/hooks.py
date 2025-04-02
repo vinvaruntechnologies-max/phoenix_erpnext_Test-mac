@@ -275,6 +275,9 @@ fixtures = [
 # Hook on document methods and events
 
 # doc_events = {
+#     "Quality Inspection": {
+#         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
+#     }
 # "Purchase Order": {
 #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
 # }

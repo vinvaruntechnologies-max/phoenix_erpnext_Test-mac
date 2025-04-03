@@ -19,6 +19,7 @@ fixtures = [
                     "Item Group",
                     "Manufacturer",
                     "Supplier",
+                    "Address",
                     "Item Manufacturer",
                     "Purchase Order",
                     "Purchase Order Item",
@@ -138,6 +139,9 @@ fixtures = [
     },
     {
         "doctype": "Role",
+    },
+    {
+        "doctype": "Address Template"
     },
     # {"doctype": "Item Group"}
 ]

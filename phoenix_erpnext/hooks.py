@@ -274,10 +274,10 @@ fixtures = [
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-#     "Quality Inspection": {
-#         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
-#     }
+doc_events = {
+    "Quality Inspection": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
+    }
 # "Purchase Order": {
 #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
 # }
@@ -286,7 +286,7 @@ fixtures = [
 # 	"on_cancel": "method",
 # 	"on_trash": "method"
 # }
-# }
+ }
 
 # Scheduled Tasks
 # ---------------

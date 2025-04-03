@@ -29,22 +29,18 @@ def purchase_order_set_taxes_and_totals(doc, events):
         error_message = f"PO {doc.name} failed: {str(e)}"
         frappe.log_error(error_message, "Purchase Order Processing Error")
 
-# def set_qi_naming_series(doc, method=None):
-#     print("inside========", doc.company, doc.custom_abbrev, doc.reference_name)
+def set_qi_naming_series(doc, method=None):
+    # Fetch company and custom_abbrev in a single DB call
+    if doc.reference_name and not doc.company:
+        reference_doc = frappe.db.get_value(doc.reference_type, doc.reference_name, ["company", "custom_abbrev"], as_dict=True)
+        if reference_doc:
+            doc.company = reference_doc.get("company")
+            doc.custom_abbrev = reference_doc.get("custom_abbrev")
 
-#     # Fetch company and custom_abbrev in a single DB call
-#     if doc.reference_name and not doc.company:
-#         reference_doc = frappe.db.get_value(doc.reference_type, doc.reference_name, ["company", "custom_abbrev"], as_dict=True)
-#         if reference_doc:
-#             doc.company = reference_doc.get("company")
-#             doc.custom_abbrev = reference_doc.get("custom_abbrev")
+    # Fetch abbreviation from company only if custom_abbrev is not already set
+    if doc.company and not doc.custom_abbrev:
+        doc.custom_abbrev = frappe.db.get_value("Company", doc.company, "abbr")
 
-#     # Fetch abbreviation from company only if custom_abbrev is not already set
-#     if doc.company and not doc.custom_abbrev:
-#         doc.custom_abbrev = frappe.db.get_value("Company", doc.company, "abbr")
-
-#     # Ensure naming series is set correctly before generating the name
-#     if doc.custom_abbrev:
-#         print("true===========", doc.naming_series)
-#         doc.naming_series = f".{doc.custom_abbrev}.ARN.MM.YY."
-#         print("hhh============", doc.naming_series)
+    # Ensure naming series is set correctly before generating the name
+    if doc.custom_abbrev:
+        doc.naming_series = f".{doc.custom_abbrev}.ARN.MM.YY."

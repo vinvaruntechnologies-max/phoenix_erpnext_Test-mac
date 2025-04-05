@@ -270,9 +270,9 @@ fixtures = [
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	 "Purchase Receipt": "phoenix_erpnext.phoenix_erpnext.overrides.purchase_receipt.CustomPurchaseReceipt"
+}
 
 # Document Events
 # ---------------

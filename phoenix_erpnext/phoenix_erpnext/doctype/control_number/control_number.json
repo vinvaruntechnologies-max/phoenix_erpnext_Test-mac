@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2025-04-04 07:10:00.867100",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "abbr",
+  "reference_doctype",
+  "reference_name",
+  "reference_document_status",
+  "supplier",
+  "column_break_vmpc",
+  "item_code",
+  "item_name",
+  "item_quantity",
+  "item_uom",
+  "container_quantity",
+  "manufacturer",
+  "section_break_qqid",
+  "column_break_ebyy",
+  "arn_number",
+  "arn_date",
+  "arn_status",
+  "column_break_pnms",
+  "batch",
+  "mfg_date",
+  "expiry_date",
+  "sampled_quantity"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "company.abbr",
+   "fieldname": "abbr",
+   "fieldtype": "Data",
+   "label": "abbr",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Link",
+   "label": "Item Name",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_quantity",
+   "fieldtype": "Data",
+   "label": "Item Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "container_quantity",
+   "fieldtype": "Data",
+   "label": "Container Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ebyy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mfg_date",
+   "fieldtype": "Date",
+   "label": "Mfg. Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arn_number",
+   "fieldtype": "Link",
+   "label": "ARN Number",
+   "options": "Quality Inspection",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arn_status",
+   "fieldtype": "Data",
+   "label": "ARN Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference Doctype",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference Name",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vmpc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_uom",
+   "fieldtype": "Data",
+   "label": "Item UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_qqid",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "arn_date",
+   "fieldtype": "Date",
+   "label": "ARN Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pnms",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sampled_quantity",
+   "fieldtype": "Data",
+   "label": "Sampled Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manufacturer",
+   "fieldtype": "Link",
+   "label": "Manufacturer",
+   "options": "Manufacturer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_document_status",
+   "fieldtype": "Data",
+   "label": "Reference Document Status",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-04-05 11:12:27.947498",
+ "modified_by": "Administrator",
+ "module": "Phoenix Erpnext",
+ "name": "Control Number",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

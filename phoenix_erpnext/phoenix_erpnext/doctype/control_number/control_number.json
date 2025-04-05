@@ -11,13 +11,15 @@
   "reference_doctype",
   "reference_name",
   "reference_document_status",
-  "supplier",
+  "reference_document_date",
   "column_break_vmpc",
   "item_code",
   "item_name",
   "item_quantity",
+  "returned_quantity",
   "item_uom",
   "container_quantity",
+  "supplier",
   "manufacturer",
   "section_break_qqid",
   "column_break_ebyy",
@@ -62,16 +64,18 @@
    "read_only": 1
   },
   {
+   "fetch_from": "item_code.item_name",
    "fieldname": "item_name",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "Item Name",
-   "options": "Item",
    "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "item_quantity",
-   "fieldtype": "Data",
+   "fieldtype": "Int",
    "label": "Item Quantity",
+   "non_negative": 1,
    "read_only": 1
   },
   {
@@ -118,16 +122,14 @@
   },
   {
    "fieldname": "reference_doctype",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "Reference Doctype",
-   "options": "DocType",
    "read_only": 1
   },
   {
    "fieldname": "reference_name",
-   "fieldtype": "Dynamic Link",
+   "fieldtype": "Data",
    "label": "Reference Name",
-   "options": "reference_doctype",
    "read_only": 1
   },
   {
@@ -179,12 +181,25 @@
    "fieldtype": "Data",
    "label": "Reference Document Status",
    "read_only": 1
+  },
+  {
+   "fieldname": "reference_document_date",
+   "fieldtype": "Data",
+   "label": "Reference Document Date",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "returned_quantity",
+   "fieldtype": "Int",
+   "label": "Returned Quantity",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-04-05 11:12:27.947498",
+ "modified": "2025-04-06 00:32:11.643136",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

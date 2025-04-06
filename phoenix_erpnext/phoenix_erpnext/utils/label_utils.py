@@ -6,9 +6,15 @@ def get_label_context(
     control_number_name: str,
     label_type: str,
     no_of_containers: int,
+    date: str,
+    arn_no: str,
+    sample_size: str = "",
+    arn_status: str = "",
+    analysed_by: str = "",
 ):
     control = frappe.get_doc("Control Number", control_number_name)
-
+    logo_url = frappe.db.get_value("Company", control.company, "company_logo")
+    logo_url = frappe.utils.get_url() + logo_url if logo_url else ""
     context = {
         "label_type": label_type,
         "control_number": control.name,
@@ -21,16 +27,28 @@ def get_label_context(
         "no_of_containers": no_of_containers,
         "company": control.company,
         "doc_no": control.reference_name,
-        "date": control.reference_document_date,
+        "date": date,
         "supplier": control.supplier,
         "manufacturer": control.manufacturer,
+        "arn_no": arn_no,
+        "sample_size": sample_size,
+        "arn_status": arn_status,
+        "analysed_by": analysed_by,
+        "logo_url": logo_url 
     }
     return context
 
 
 @frappe.whitelist()
 def print_label(
-    control_number_name: str, no_of_containers: int, label_type: str = "quarantine"
+    control_number_name: str,
+    no_of_containers: int,
+    label_type: str,
+    date: str,
+    arn_no: str = "",
+    sample_size: str = "",
+    arn_status: str = "",
+    analysed_by: str = "",
 ):  # based on label_type change dimensions and context
     html = frappe.render_template(
         f"templates/includes/{label_type}.html",
@@ -38,6 +56,11 @@ def print_label(
             control_number_name,
             label_type,
             no_of_containers,
+            date,
+            arn_no,
+            sample_size,
+            arn_status,
+            analysed_by,
         ),
     )
     frappe.local.response.filename = f"{label_type}_label_{control_number_name}.pdf"
@@ -49,7 +72,7 @@ def print_label(
             "margin-left": "0mm",
             "margin-right": "0mm",
             "page-width": "100mm",  # true 10 cm
-            "page-height": "50mm",  # true 5 cm
+            "page-height": "60mm",  # true 5 cm - changing to 7.5
             "encoding": "UTF-8",
         },
     )

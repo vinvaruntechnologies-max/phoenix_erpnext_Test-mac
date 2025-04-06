@@ -32,10 +32,19 @@
 {% for i in range(no_of_containers) %}
 <div class="print-format">
     <table class="label-table">
-        <!-- add company logo -->
-        <tr>
-            <td colspan="2" style="text-align: center; font-size: 14px;"> {{ company or "" }} </td>
-        </tr>
+         <!-- add company logo -->
+         <tr>
+            <td colspan="2" style="text-align: left;">
+                <span style="display: inline-block; vertical-align: middle; width: 25mm;">
+                    {% if logo_url %}
+                    <img src="{{ logo_url }}" alt="Logo" style="height: 35px; width: 35px;" />
+                    {% endif %}
+                </span>
+                <span style="display: inline-block; vertical-align: middle; font-size: 14px; font-weight: bold; margin-left: 5mm;">
+                    {{ company or "" }}
+                </span>
+            </td>
+        </tr>      
         <tr>
             <td style="width: 50%; text-align: left;">
                 Receipt No.: {{doc_no or ""}}
@@ -70,7 +79,7 @@
             <td><span>Date:</span></td>
         </tr>
         <tr>
-            <td colspan="2" style="font-size: 9px; font-weight: bold; text-align: center;">
+            <td colspan="2" style="font-size: 8px; font-weight: bold; text-align: center;">
                 QUARANTINE
             </td>
         </tr>

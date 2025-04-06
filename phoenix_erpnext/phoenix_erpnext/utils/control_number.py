@@ -73,6 +73,7 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "item_uom": item.uom,
         # "container_quantity": item.get("container_quantity"), #custom field in purchase receipt item
         "manufacturer": item.get("manufacturer"),
+        "custom__no_of_containers": item.get("custom__no_of_containers"),
         "arn_number": arn_no,
         "arn_date": arn_date,
         "arn_status": arn_status,

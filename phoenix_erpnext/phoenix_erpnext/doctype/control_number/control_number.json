@@ -12,6 +12,7 @@
   "reference_name",
   "reference_document_status",
   "reference_document_date",
+  "no_of_containers",
   "column_break_vmpc",
   "item_code",
   "item_name",
@@ -194,12 +195,19 @@
    "fieldtype": "Int",
    "label": "Returned Quantity",
    "read_only": 1
+  },
+  {
+   "fieldname": "no_of_containers",
+   "fieldtype": "Int",
+   "label": " No Of Containers",
+   "non_negative": 1,
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-04-06 00:32:11.643136",
+ "modified": "2025-04-07 14:45:32.212069",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

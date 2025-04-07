@@ -43,22 +43,18 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
     # Validation for Quality Inspection (ARN)
     arn_no = item.get("quality_inspection")
     arn_date, arn_status, arn_sample_size = None, None, None  # Default values
-    print("ARN========", arn_no)
     if arn_no:
         arn_date = frappe.db.get_value("Quality Inspection", arn_no, "report_date")
         arn_status = frappe.db.get_value("Quality Inspection", arn_no, "status")
         arn_sample_size = frappe.db.get_value(
             "Quality Inspection", arn_no, "sample_size"
         )
-    print("line53")
     # Validation for Batch
     batch_no = item.get("batch_no")
     batch_mfg, batch_exp = None, None  # Default values
-    print("line57")
     if batch_no and frappe.db.exists("Batch", batch_no):
         batch_mfg = frappe.db.get_value("Batch", batch_no, "manufacturing_date")
         batch_exp = frappe.db.get_value("Batch", batch_no, "expiry_date")
-    print("line61")
     docstatus_map = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
     control_number_data = {
         "company": parent_doc.company,
@@ -71,7 +67,6 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "item_code": item.item_code,
         "item_quantity": item.qty,
         "item_uom": item.uom,
-        # "container_quantity": item.get("container_quantity"), #custom field in purchase receipt item
         "manufacturer": item.get("manufacturer"),
         "custom__no_of_containers": item.get("custom__no_of_containers"),
         "arn_number": arn_no,
@@ -82,7 +77,6 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "mfg_date": batch_mfg,
         "expiry_date": batch_exp,
     }
-    print("control number dictionary========", control_number_data)
 
     # 🆕 If this is an amended doc, clear the control number and create a new one
     #! confirm if amended doc needs new control number or same
@@ -94,7 +88,6 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
 
     if not control_number_name:
         # Create a new Control Number
-        print("inserting new ctrl")
         control_number_doc = frappe.get_doc(
             {"doctype": "Control Number", **control_number_data}
         )
@@ -102,7 +95,6 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         return control_number_doc.name
     else:
         # Update the existing Control Number
-        print("updating values========", control_number_name)
         control_doc = frappe.get_doc("Control Number", control_number_name)
 
         if getattr(parent_doc, "is_return", False):

@@ -76,5 +76,7 @@ def print_label(
             "encoding": "UTF-8",
         },
     )
-
+    #!fix dimensions - actual print is having lot of whitespaces
+    # 100.2 X 50.2 - label page size
+    # 97 X 47 - table inside page
     frappe.local.response.type = "pdf"

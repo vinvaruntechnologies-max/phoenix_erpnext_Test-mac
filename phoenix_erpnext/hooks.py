@@ -38,7 +38,19 @@ fixtures = [
     {
         "doctype": "Client Script",
         "filters": [
-            ["dt", "in", ["BOM", "Item", "Item Manufacturer", "Purchase Order", "Quality Inspection", "Purchase Receipt", "Item Group"]]
+            [
+                "dt",
+                "in",
+                [
+                    "BOM",
+                    "Item",
+                    "Item Manufacturer",
+                    "Purchase Order",
+                    "Quality Inspection",
+                    "Purchase Receipt",
+                    "Item Group",
+                ],
+            ]
         ],
     },
     {
@@ -67,14 +79,14 @@ fixtures = [
                     "Quality Inspection Parameter Group",
                     "Purchase Invoice",
                     "Purchase Receipt",
-                    "Purchase Receipt Item"
+                    "Purchase Receipt Item",
                 ],
             ]
         ],
     },
     {
         "doctype": "Server Script",
-        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer"]]],
+        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer", "Quality Inspection"]]],
     },
     {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
     {"doctype": "Type Of Pack"},
@@ -90,17 +102,17 @@ fixtures = [
                     "PO Approval notification flow",  # disabled
                     "Purchase invoice Notification Flow",  # disabled
                     "Purchase Receipt Notification Flow",  # disabled
-                    "Purchase Invoice Approval Pondy PBPL", # disabled
-                    "Purchase Invoice Approval Assam PBPL", # disabled
-                    "Purchase Invoice Approval Assam PL", # disabled
-                    "Purchase Receipt Approval Assam PBPL", # disabled
-                    "Purchase Receipt Approval Assam PL", # disabled
-                    "Purchase Receipt Approval Pondy PBPL", # disabled
+                    "Purchase Invoice Approval Pondy PBPL",  # disabled
+                    "Purchase Invoice Approval Assam PBPL",  # disabled
+                    "Purchase Invoice Approval Assam PL",  # disabled
+                    "Purchase Receipt Approval Assam PBPL",  # disabled
+                    "Purchase Receipt Approval Assam PL",  # disabled
+                    "Purchase Receipt Approval Pondy PBPL",  # disabled
                     "PO System Notification",
                     "Purchase Invoice Notification Flow V2"
                     "Purchase Receipt Approval Assam PBPL V2",
                     "Purchase Receipt Approval Assam PL V2",
-                    "Purchase Receipt Approval Pondy PBPL V2"
+                    "Purchase Receipt Approval Pondy PBPL V2",
                 ],
             ]
         ],
@@ -113,24 +125,21 @@ fixtures = [
                 "in",
                 [
                     "PO Approval V1",
-                    "Purchase invoice Approval V1",#disabled
-                    "Purchase Receipt Approval V1",#disabled
+                    "Purchase invoice Approval V1",  # disabled
+                    "Purchase Receipt Approval V1",  # disabled
                     "Purchase invoice Approval V2",
-                    "Purchase Receipt Approval V2"
+                    "Purchase Receipt Approval V2",
                 ],
             ]
         ],
     },
-     {
+    {
         "doctype": "Print Format",
         "filters": [
             [
                 "name",
                 "in",
-                [
-                   "PO Print Format V3",
-                   "RM/PM COA V2"
-                ],
+                ["PO Print Format V3", "RM/PM COA V2"],
             ]
         ],
     },
@@ -140,9 +149,7 @@ fixtures = [
     {
         "doctype": "Role",
     },
-    {
-        "doctype": "Address Template"
-    },
+    {"doctype": "Address Template"},
     # {"doctype": "Item Group"}
 ]
 
@@ -185,6 +192,10 @@ fixtures = [
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+    "Purchase Receipt": "public/js/purchase_receipt_item.js",
+    "Quality Inspection": "public/js/quality_inspection.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -270,9 +281,9 @@ fixtures = [
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+    "Purchase Receipt": "phoenix_erpnext.phoenix_erpnext.overrides.purchase_receipt.CustomPurchaseReceipt"
+}
 
 # Document Events
 # ---------------
@@ -282,15 +293,15 @@ doc_events = {
     "Quality Inspection": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
     }
-# "Purchase Order": {
-#     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
-# }
-# "*": {
-# 	"on_update": "method",
-# 	"on_cancel": "method",
-# 	"on_trash": "method"
-# }
- }
+    # "Purchase Order": {
+    #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
+    # }
+    # "*": {
+    # 	"on_update": "method",
+    # 	"on_cancel": "method",
+    # 	"on_trash": "method"
+    # }
+}
 
 # Scheduled Tasks
 # ---------------

@@ -1,0 +1,256 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2025-04-04 07:10:00.867100",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "abbr",
+  "reference_doctype",
+  "reference_name",
+  "reference_document_status",
+  "reference_document_date",
+  "no_of_containers",
+  "column_break_vmpc",
+  "item_code",
+  "item_name",
+  "item_quantity",
+  "returned_quantity",
+  "item_uom",
+  "container_quantity",
+  "supplier",
+  "manufacturer",
+  "section_break_qqid",
+  "column_break_ebyy",
+  "arn_number",
+  "arn_date",
+  "arn_status",
+  "assay",
+  "lod",
+  "column_break_pnms",
+  "batch",
+  "mfg_date",
+  "expiry_date",
+  "sampled_quantity",
+  "retest_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "company.abbr",
+   "fieldname": "abbr",
+   "fieldtype": "Data",
+   "label": "abbr",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "item_quantity",
+   "fieldtype": "Int",
+   "label": "Item Quantity",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "container_quantity",
+   "fieldtype": "Data",
+   "label": "Container Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ebyy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mfg_date",
+   "fieldtype": "Date",
+   "label": "Mfg. Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arn_number",
+   "fieldtype": "Link",
+   "label": "ARN Number",
+   "options": "Quality Inspection",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arn_status",
+   "fieldtype": "Data",
+   "label": "ARN Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Data",
+   "label": "Reference Doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Reference Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vmpc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_uom",
+   "fieldtype": "Data",
+   "label": "Item UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_qqid",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "arn_date",
+   "fieldtype": "Date",
+   "label": "ARN Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pnms",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sampled_quantity",
+   "fieldtype": "Data",
+   "label": "Sampled Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manufacturer",
+   "fieldtype": "Link",
+   "label": "Manufacturer",
+   "options": "Manufacturer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_document_status",
+   "fieldtype": "Data",
+   "label": "Reference Document Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_document_date",
+   "fieldtype": "Data",
+   "label": "Reference Document Date",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "returned_quantity",
+   "fieldtype": "Int",
+   "label": "Returned Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "no_of_containers",
+   "fieldtype": "Int",
+   "label": " No Of Containers",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "assay",
+   "fieldtype": "Percent",
+   "label": "Assay",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lod",
+   "fieldtype": "Percent",
+   "label": "LOD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retest_date",
+   "fieldtype": "Date",
+   "label": "Retest Date",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-04-08 09:50:40.965379",
+ "modified_by": "Administrator",
+ "module": "Phoenix Erpnext",
+ "name": "Control Number",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

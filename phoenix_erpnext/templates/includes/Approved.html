@@ -59,33 +59,28 @@
             </td>
         </tr>
         <tr>
-            <td><span>ARN:</span> {{ arn_no }}</td>
-            <td><span>Container:</span> {{ i + 1 }} of {{ no_of_containers or "" }}</td>
-        </tr>
-        <tr>
             <td colspan="2"><span>Material Name:</span> {{ item_name or "" }}</td>
-        </tr>
-        <tr>
-            <td colspan="2"><span>Manufacturer: {{ manufacturer or "" }}</span></td>
-        </tr>
-        <tr>
-            <td colspan="2"><span>Supplier: {{ supplier or "" }}</span></td>
         </tr>
         <tr>
             <td><span>Batch No:</span> {{ batch or "" }}</td>
             <td><span>Control No.:</span> {{ control_number or "" }}</td>
         </tr>
         <tr>
-            <td><span>Mfg. Date:</span> {{ mfg_date or "" }}</td>
-            <td><span>Exp. Date:</span> {{ expiry_date or "" }}</td>
+            <td><span>Assay:</span> {{ assay or "" }} %</td>
+            <td><span>LOD/water:</span> {{ lod or "" }} %</td>
         </tr>
         <tr>
-            <td><span>Qty. Received:</span> {{ quantity or "" }} {{ uom or "" }}</td>
-            <td><span>Qty. Sampled:</span> {{ sample_size or "" }} {{ uom or "" }}</td>
+            <td><span>A.R. No.: </span> {{ arn_no or "" }}</td>
+            <td><span>A.R. Date: </span>{{ date or "" }}</td>
         </tr>
         <tr>
-            <td><span>Sampled By:</span> {{ analysed_by or "" }}</td>
-            <td><span>Date:</span></td>
+            <td colspan="2"><span>Container No.:</span> {{ i + 1 }} of {{ no_of_containers or "" }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><span>Re-Analysis Date:</span> {{ retest_date or "" }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><span>Signature of the chemist:</span></td>
         </tr>
         <tr>
             <td colspan="2" style="font-size: 10px; font-weight: bold; text-align: center;">

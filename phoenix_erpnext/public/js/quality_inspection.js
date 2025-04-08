@@ -15,9 +15,24 @@ frappe.ui.form.on("Quality Inspection", {
     const arn_date = frm.doc.report_date || "";
     const arn_no = frm.doc.name || "";
     const analysed_by = frm.doc.custom_analysed_by || "";
+
     if (!no_of_containers || no_of_containers <= 0) {
       frappe.msgprint(
         "Unable to print: No. of containers must be greater than 0."
+      );
+      return;
+    }
+
+    if (label_type === "Approved" && frm.doc.docstatus !== 1) {
+      frappe.msgprint(
+        "The Quality Inspection must be submitted before printing 'Approved' label"
+      );
+      return;
+    }
+
+    if (label_type === "Approved" && arn_status !== "Accepted") {
+      frappe.msgprint(
+        "The Quality Inspection status must be 'Accepted' before printing 'Approved' label"
       );
       return;
     }

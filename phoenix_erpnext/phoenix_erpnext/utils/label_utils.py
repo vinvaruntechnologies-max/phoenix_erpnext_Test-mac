@@ -34,7 +34,10 @@ def get_label_context(
         "sample_size": sample_size,
         "arn_status": arn_status,
         "analysed_by": analysed_by,
-        "logo_url": logo_url 
+        "assay": control.assay,
+        "lod": control.lod,
+        "retest_date": control.retest_date,
+        "logo_url": logo_url
     }
     return context
 
@@ -72,7 +75,7 @@ def print_label(
             "margin-left": "0mm",
             "margin-right": "0mm",
             "page-width": "100mm",  # true 10 cm
-            "page-height": "60mm",  # true 5 cm - changing to 7.5
+            "page-height": "65mm",  # true 5 cm - changing to 6.5
             "encoding": "UTF-8",
         },
     )

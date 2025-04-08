@@ -27,11 +27,14 @@
   "arn_number",
   "arn_date",
   "arn_status",
+  "assay",
+  "lod",
   "column_break_pnms",
   "batch",
   "mfg_date",
   "expiry_date",
-  "sampled_quantity"
+  "sampled_quantity",
+  "retest_date"
  ],
  "fields": [
   {
@@ -202,12 +205,30 @@
    "label": " No Of Containers",
    "non_negative": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "assay",
+   "fieldtype": "Percent",
+   "label": "Assay",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lod",
+   "fieldtype": "Percent",
+   "label": "LOD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retest_date",
+   "fieldtype": "Date",
+   "label": "Retest Date",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-04-07 14:45:32.212069",
+ "modified": "2025-04-08 09:50:40.965379",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

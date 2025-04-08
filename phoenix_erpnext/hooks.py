@@ -31,6 +31,7 @@ fixtures = [
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",
                     "Quality Inspection Parameter Group",
+                    "Control Number"
                 ],
             ]
         ],
@@ -80,6 +81,7 @@ fixtures = [
                     "Purchase Invoice",
                     "Purchase Receipt",
                     "Purchase Receipt Item",
+                    "Control Number"
                 ],
             ]
         ],

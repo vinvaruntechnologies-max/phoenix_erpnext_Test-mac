@@ -86,7 +86,7 @@ fixtures = [
     },
     {
         "doctype": "Server Script",
-        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer"]]],
+        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer", "Quality Inspection"]]],
     },
     {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
     {"doctype": "Type Of Pack"},

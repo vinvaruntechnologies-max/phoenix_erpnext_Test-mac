@@ -85,13 +85,13 @@
   "doctype_event": "Before Submit",
   "enable_rate_limit": 0,
   "event_frequency": "All",
-  "modified": "2025-04-08 10:38:12.919919",
+  "modified": "2025-04-09 00:08:21.000030",
   "module": null,
   "name": "Update Assay, LOD, retest date in CN",
   "rate_limit_count": 5,
   "rate_limit_seconds": 86400,
   "reference_doctype": "Quality Inspection",
-  "script": "# Validate that required fields are filled\n#packing materials need not have assay and lod necessarily\n# required_fields = {\n#     \"custom_assay\": \"Assay\",\n#     \"custom_lod\": \"LOD\",\n#     \"custom_reanalysis_date\": \"Reanalysis Date\"\n# }\n\n# missing = [label for field, label in required_fields.items() if not doc.get(field)]\n\n# if missing:\n#     frappe.throw(f\"Please fill the following fields before submitting: {', '.join(missing)}\")\n\n# Update linked Control Number if it exists\nif doc.get(\"custom_control_number\"):\n    control_doc = frappe.get_doc(\"Control Number\", doc.custom_control_number)\n    control_doc.assay = doc.custom_assay\n    control_doc.lod = doc.custom_lod\n    control_doc.retest_date = doc.custom_reanalysis_date\n    control_doc.save()\n",
+  "script": "# Validate that required fields are filled\n#packing materials need not have assay and lod necessarily\n# required_fields = {\n#     \"custom_assay\": \"Assay\",\n#     \"custom_lod\": \"LOD\",\n#     \"custom_reanalysis_date\": \"Reanalysis Date\"\n# }\n\n# missing = [label for field, label in required_fields.items() if not doc.get(field)]\n\n# if missing:\n#     frappe.throw(f\"Please fill the following fields before submitting: {', '.join(missing)}\")\n\n# Update linked Control Number if it exists\nif doc.get(\"custom_control_number\"):\n    control_doc = frappe.get_doc(\"Control Number\", doc.custom_control_number)\n    control_doc.assay = doc.custom_assay_value\n    control_doc.lod = doc.custom_lod_value\n    control_doc.retest_date = doc.custom_reanalysis_date\n    control_doc.save()\n",
   "script_type": "DocType Event"
  }
 ]

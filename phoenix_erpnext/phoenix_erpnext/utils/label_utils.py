@@ -75,7 +75,7 @@ def print_label(
             "margin-left": "0mm",
             "margin-right": "0mm",
             "page-width": "100mm",  # true 10 cm
-            "page-height": "65mm",  # true 5 cm - changing to 6.5
+            "page-height": "70mm",  # true 5 cm - changing to 70mm
             "encoding": "UTF-8",
         },
     )

@@ -85,13 +85,13 @@
   "doctype_event": "Before Submit",
   "enable_rate_limit": 0,
   "event_frequency": "All",
-  "modified": "2025-04-09 13:31:41.697294",
+  "modified": "2025-04-10 15:09:07.060800",
   "module": null,
   "name": "Update Assay, LOD, retest date in CN",
   "rate_limit_count": 5,
   "rate_limit_seconds": 86400,
   "reference_doctype": "Quality Inspection",
-  "script": "# Validate that required fields are filled\n#packing materials need not have assay and lod necessarily\n# required_fields = {\n#     \"custom_assay\": \"Assay\",\n#     \"custom_lod\": \"LOD\",\n#     \"custom_reanalysis_date\": \"Reanalysis Date\"\n# }\n\n# missing = [label for field, label in required_fields.items() if not doc.get(field)]\n\n# if missing:\n#     frappe.throw(f\"Please fill the following fields before submitting: {', '.join(missing)}\")\n\n# Update linked Control Number if it exists\nif doc.get(\"custom_control_number\"):\n    control_doc = frappe.get_doc(\"Control Number\", doc.custom_control_number)\n    control_doc.assay = doc.custom_assay_value\n    control_doc.lod = doc.custom_lod_value\n    control_doc.retest_date = doc.custom_reanalysis_date\n    control_doc.save(ignore_permissions=True)\n",
+  "script": "if doc.get(\"custom_control_number\"):\n    # Check if Control Number exists in DB\n    if frappe.db.exists(\"Control Number\", doc.custom_control_number):\n        control_doc = frappe.get_doc(\"Control Number\", doc.custom_control_number)\n        control_doc.assay = doc.custom_assay_value\n        control_doc.lod = doc.custom_lod_value\n        control_doc.retest_date = doc.custom_reanalysis_date\n        control_doc.save(ignore_permissions=True)",
   "script_type": "DocType Event"
  }
 ]

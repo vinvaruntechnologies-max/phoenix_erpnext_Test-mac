@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.utils import formatdate
 
 
 def get_label_context(
@@ -15,19 +16,32 @@ def get_label_context(
     control = frappe.get_doc("Control Number", control_number_name)
     logo_url = frappe.db.get_value("Company", control.company, "company_logo")
     logo_url = frappe.utils.get_url() + logo_url if logo_url else ""
+    mfg_date = None
+    expiry_date = None
+    formatted_date = None
+    retest_date = None
+    if control.mfg_date:
+        mfg_date = formatdate(control.mfg_date, "dd-MM-yyyy")
+    if control.expiry_date:
+        expiry_date = formatdate(control.expiry_date, "dd-MM-yyyy")
+    if date:
+        formatted_date = formatdate(date, "dd-MM-yyyy")
+    if control.retest_date:
+        retest_date = formatdate(control.retest_date, "dd-MM-yyyy")
+
     context = {
         "label_type": label_type,
         "control_number": control.name,
         "item_name": control.item_name,
         "batch": control.batch,
-        "mfg_date": control.mfg_date,
-        "expiry_date": control.expiry_date,
+        "mfg_date": mfg_date,
+        "expiry_date": expiry_date,
         "quantity": control.item_quantity,
         "uom": control.item_uom,
         "no_of_containers": no_of_containers,
         "company": control.company,
         "doc_no": control.reference_name,
-        "date": date,
+        "date": formatted_date,
         "supplier": control.supplier,
         "manufacturer": control.manufacturer,
         "arn_no": arn_no,
@@ -36,8 +50,8 @@ def get_label_context(
         "analysed_by": analysed_by,
         "assay": control.assay,
         "lod": control.lod,
-        "retest_date": control.retest_date,
-        "logo_url": logo_url
+        "retest_date": retest_date,
+        "logo_url": logo_url,
     }
     return context
 

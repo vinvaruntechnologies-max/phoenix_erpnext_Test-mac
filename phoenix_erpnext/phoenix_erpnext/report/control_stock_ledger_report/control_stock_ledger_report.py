@@ -1,50 +1,202 @@
 import frappe
 from frappe import _
 
+
 def execute(filters=None):
+    filters = filters or {}
     columns = get_columns()
     data = get_data(filters)
-
     return columns, data
+
 
 def get_columns():
     return [
-        {"label": _("Date"), "fieldname": "posting_date", "fieldtype": "Date", "width": 120},
-        {"label": _("Item Code"), "fieldname": "item_code", "fieldtype": "Link", "options": "Item", "width": 150},
-        {"label": _("Warehouse"), "fieldname": "warehouse", "fieldtype": "Link", "options": "Warehouse", "width": 150},
-        {"label": _("Control Number"), "fieldname": "custom_control_number", "fieldtype": "Link", "options": "Control Number", "width": 150},
-        {"label": _("Voucher Type"), "fieldname": "voucher_type", "fieldtype": "Data", "width": 120},
-        {"label": _("Voucher No"), "fieldname": "voucher_no", "fieldtype": "Dynamic Link", "options": "voucher_type", "width": 150},
-        {"label": _("Quantity"), "fieldname": "actual_qty", "fieldtype": "Float", "width": 100},
-        #{"label": _("Balance Qty"), "fieldname": "bal_qty", "fieldtype": "Float", "width": 100},
-        {"label": _("Incoming Rate"), "fieldname": "incoming_rate", "fieldtype": "Currency", "width": 120},
-        {"label": _("Stock Value"), "fieldname": "stock_value", "fieldtype": "Currency", "width": 120},
+        {
+            "label": _("Company"),
+            "fieldname": "company",
+            "fieldtype": "Link",
+            "options": "Company",
+            "width": 120,
+        },
+        {
+            "label": _("Control Number"),
+            "fieldname": "name",
+            "fieldtype": "Data",
+            "width": 140,
+        },
+        {
+            "label": _("Item Code"),
+            "fieldname": "item_code",
+            "fieldtype": "Data",
+            "width": 130,
+        },
+        {
+            "label": _("Item Name"),
+            "fieldname": "item_name",
+            "fieldtype": "Data",
+            "width": 160,
+        },
+        {
+            "label": _("Batch"),
+            "fieldname": "batch",
+            "fieldtype": "Link",
+            "options": "Batch",
+            "width": 110,
+        },
+        {
+            "label": _("Qty"),
+            "fieldname": "item_quantity",
+            "fieldtype": "Float",
+            "width": 80,
+        },
+        {
+            "label": _("Returned Qty"),
+            "fieldname": "returned_quantity",
+            "fieldtype": "Float",
+            "width": 90,
+        },
+        {"label": _("UOM"), "fieldname": "item_uom", "fieldtype": "Data", "width": 70},
+        {
+            "label": _("Containers"),
+            "fieldname": "no_of_containers",
+            "fieldtype": "Int",
+            "width": 80,
+        },
+        {
+            "label": _("Supplier"),
+            "fieldname": "supplier",
+            "fieldtype": "Link",
+            "options": "Supplier",
+            "width": 120,
+        },
+        {
+            "label": _("Manufacturer"),
+            "fieldname": "manufacturer",
+            "fieldtype": "Link",
+            "options": "Manufacturer",
+            "width": 120,
+        },
+        {
+            "label": _("MFG Date"),
+            "fieldname": "mfg_date",
+            "fieldtype": "Date",
+            "width": 90,
+        },
+        {
+            "label": _("EXP Date"),
+            "fieldname": "expiry_date",
+            "fieldtype": "Date",
+            "width": 90,
+        },
+        {
+            "label": _("Retest Date"),
+            "fieldname": "retest_date",
+            "fieldtype": "Date",
+            "width": 90,
+        },
+        {
+            "label": _("ARN No"),
+            "fieldname": "arn_number",
+            "fieldtype": "data",
+            "width": 110,
+        },
+        {
+            "label": _("ARN Date"),
+            "fieldname": "arn_date",
+            "fieldtype": "Date",
+            "width": 100,
+        },
+        {
+            "label": _("ARN Status"),
+            "fieldname": "arn_status",
+            "fieldtype": "Data",
+            "width": 100,
+        },
+        {"label": _("Assay"), "fieldname": "assay", "fieldtype": "Data", "width": 80},
+        {"label": _("LOD"), "fieldname": "lod", "fieldtype": "Data", "width": 80},
+        {
+            "label": _("Warehouse"),
+            "fieldname": "warehouse",
+            "fieldtype": "Link",
+            "options": "Warehouse",
+            "width": 120,
+        },
+        {
+            "label": _("Reference Document"),
+            "fieldname": "reference_doctype",
+            "fieldtype": "Data",
+            "width": 130,
+        },
+        {
+            "label": _("Reference Id"),
+            "fieldname": "reference_name",
+            "fieldtype": "Dynamic Link",
+            "options": "reference_doctype",
+            "width": 150,
+        },
+        {
+            "label": _("Ref Date"),
+            "fieldname": "reference_document_date",
+            "fieldtype": "Data",
+            "width": 100,
+        },
+        {
+            "label": _("Ref Status"),
+            "fieldname": "reference_document_status",
+            "fieldtype": "Data",
+            "width": 100,
+        },
     ]
 
+
 def get_data(filters):
-    conditions = "1=1"
+    conditions = []
     values = {}
 
-    if filters.get("item_code"):
-        conditions += " AND sle.item_code = %(item_code)s"
-        values["item_code"] = filters["item_code"]
+    for field in [
+        "company",
+        "item_code",
+        "name",
+        "reference_name",
+        "batch"
+    ]:
+        if filters.get(field):
+            conditions.append(f"cn.{field} = %({field})s")
+            values[field] = filters[field]
 
-    if filters.get("warehouse"):
-        conditions += " AND sle.warehouse = %(warehouse)s"
-        values["warehouse"] = filters["warehouse"]
+    condition_str = " AND ".join(conditions) if conditions else "1=1"
 
-    if filters.get("custom_control_number"):
-        conditions += " AND sle.custom_control_number = %(custom_control_number)s"
-        values["custom_control_number"] = filters["custom_control_number"]
+    data = frappe.db.sql(
+        f"""
+        SELECT
+            cn.name, cn.company, cn.item_code, cn.item_name, cn.batch,
+            cn.item_quantity, cn.returned_quantity, cn.item_uom,
+            cn.no_of_containers,
+            cn.supplier, cn.manufacturer, cn.mfg_date, cn.expiry_date,
+            cn.retest_date, cn.arn_number, cn.arn_date, cn.arn_status,
+            cn.assay, cn.lod, cn.reference_doctype, cn.reference_name,
+            cn.reference_document_date, cn.reference_document_status
+        FROM `tabControl Number` cn
+        WHERE {condition_str}
+        ORDER BY cn.modified DESC
+    """,
+        values,
+        as_dict=True,
+    )
 
-    data = frappe.db.sql(f"""
-        SELECT 
-            sle.posting_date, sle.item_code, sle.warehouse, sle.custom_control_number, 
-            sle.voucher_type, sle.voucher_no, sle.actual_qty,
-            sle.incoming_rate, sle.stock_value
-        FROM `tabStock Ledger Entry` sle
-        WHERE {conditions}
-        ORDER BY sle.posting_date DESC
-    """, values, as_dict=True)
+    # Pull warehouse from reference doc if available
+    for row in data:
+        row["warehouse"] = ""
+        if row.get("reference_doctype") and row.get("reference_name"):
+            try:
+                ref_doc = frappe.get_doc(
+                    row["reference_doctype"], row["reference_name"]
+                )
+                if hasattr(ref_doc, "set_warehouse"):
+                    row["warehouse"] = ref_doc.set_warehouse
+                elif hasattr(ref_doc, "items") and ref_doc.items:
+                    row["warehouse"] = ref_doc.items[0].warehouse
+            except:
+                pass
 
     return data

@@ -1,0 +1,37 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-10-29 12:12:49.979839",
+  "name": "Reject",
+  "workflow_action_name": "Reject"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-10-29 12:12:49.980804",
+  "name": "Review",
+  "workflow_action_name": "Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-04-11 11:56:34.842929",
+  "name": "Quality Review",
+  "workflow_action_name": "Quality Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-04-11 13:10:55.242859",
+  "name": "Purchase Review",
+  "workflow_action_name": "Purchase Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-10-29 12:12:49.978519",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
+ }
+]

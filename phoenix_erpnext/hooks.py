@@ -119,10 +119,14 @@ fixtures = [
                     "Purchase invoice Approval V1",  # disabled
                     "Purchase Receipt Approval V1",  # disabled
                     "Purchase invoice Approval V2",
-                    "Purchase Receipt Approval V2",
+                    "Purchase Receipt Approval V2", # disabled
+                    "Purchase Receipt Approval V3",
                 ],
             ]
         ],
+    },
+    {
+        "doctype": "Workflow Action Master",
     },
     {
         "doctype": "Print Format",

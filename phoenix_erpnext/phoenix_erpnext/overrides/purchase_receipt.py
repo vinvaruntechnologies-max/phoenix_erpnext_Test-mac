@@ -5,6 +5,15 @@ import frappe
 
 class CustomPurchaseReceipt(PurchaseReceipt):
     def before_save(self):
+        # Set QC flag based on return status and item requirements
+        if self.is_return:
+            self.custom_requires_quality_inspection = 0
+        else:
+            self.custom_requires_quality_inspection = any(
+                frappe.db.get_value("Item", item.item_code, "inspection_required_before_purchase") 
+                for item in self.items
+            )
+        
         for item in self.items:
             try:
                 item.custom_control_number = upsert_control_number(
@@ -12,8 +21,9 @@ class CustomPurchaseReceipt(PurchaseReceipt):
                 )
             except Exception as e:
                 frappe.log_error(f"Control Number Error for {item.item_code}", str(e))
-    
-    #to save ARN to the control number doing on_submit
+
+    # to save ARN to the control number doing on_submit
+    #* Note: From QI server script "Update Assay, LOD, retest date in CN" to update assay and lod to control number
     def on_submit(self):
         super().on_submit()
         for item in self.items:

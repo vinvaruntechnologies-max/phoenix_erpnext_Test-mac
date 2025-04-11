@@ -264,7 +264,7 @@
   "doctype": "Workflow",
   "document_type": "Purchase Order",
   "is_active": 1,
-  "modified": "2025-03-17 15:47:28.643677",
+  "modified": "2025-04-11 13:12:15.603030",
   "name": "PO Approval V1",
   "override_status": 1,
   "send_email_alert": 0,
@@ -345,7 +345,7 @@
     "workflow_builder_id": "action-3"
    },
    {
-    "action": "Review",
+    "action": "Purchase Review",
     "allow_self_approval": 1,
     "allowed": "Purchase User",
     "condition": null,
@@ -371,7 +371,7 @@
     "workflow_builder_id": "action-6"
    }
   ],
-  "workflow_data": "[{\"type\":\"state\",\"dimensions\":{\"width\":85,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":38.899993896484375,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":88.81666564941406,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":38.899993896484375,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":-483.52414483033965,\"y\":282.47585516966024,\"z\":0},\"id\":\"5\",\"position\":{\"x\":-483.52414483033965,\"y\":282.47585516966024}},{\"type\":\"state\",\"dimensions\":{\"width\":162,\"height\":95},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":77.5,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":166,\"y\":44,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":77.5,\"y\":99,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":44,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":56,\"y\":254,\"z\":0},\"id\":\"6\",\"position\":{\"x\":56,\"y\":254}},{\"type\":\"state\",\"dimensions\":{\"width\":147,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":70.0499267578125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":151.0999755859375,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":70.0499267578125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":716.8621714104152,\"y\":271.62239735175757,\"z\":0},\"id\":\"3\",\"position\":{\"x\":716.8621714104152,\"y\":271.62239735175757}},{\"type\":\"state\",\"dimensions\":{\"width\":117,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":54.88330078125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":120.7666015625,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":54.88330078125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1008.7367916857972,\"y\":32.689200007112504,\"z\":0},\"id\":\"4\",\"position\":{\"x\":1008.7367916857972,\"y\":32.689200007112504}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":857.1818675092372,\"y\":42.88646922924667,\"z\":0},\"id\":\"action-3\",\"position\":{\"x\":857.1818675092372,\"y\":42.88646922924667},\"data\":{\"from_id\":\"3\",\"to_id\":\"4\"}},{\"type\":\"action\",\"dimensions\":{\"width\":70,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":31.8499755859375,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":65.70001220703125,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":31.8499755859375,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":-151.52414483033954,\"y\":286,\"z\":0},\"id\":\"action-5\",\"position\":{\"x\":-151.52414483033954,\"y\":286},\"data\":{\"from_id\":\"5\",\"to_id\":\"6\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.166748046875,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":504.1810857052076,\"y\":283,\"z\":0},\"id\":\"action-6\",\"position\":{\"x\":504.1810857052076,\"y\":283},\"data\":{\"from_id\":\"6\",\"to_id\":\"3\"}},{\"sourceHandle\":\"top\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"3\",\"target\":\"action-3\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-3top-action-3left\",\"sourceX\":790.4120981682277,\"sourceY\":260.62239735175757,\"targetX\":855.1818675092372,\"targetY\":59.38646922924667},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-3\",\"target\":\"4\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-3right-4left\",\"sourceX\":937.3318919232997,\"sourceY\":59.38646922924667,\"targetX\":997.7367916857972,\"targetY\":59.189200007112504,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"5\",\"target\":\"action-5\",\"updatable\":true,\"id\":\"edge-5-action-5\",\"animated\":true,\"sourceX\":-387.7074791809256,\"sourceY\":308.97585516966024,\"targetX\":-153.52414483033954,\"targetY\":302.5},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-5\",\"target\":\"6\",\"updatable\":true,\"id\":\"edge-action-5-6\",\"animated\":true,\"sourceX\":-79.82413262330829,\"sourceY\":302.5,\"targetX\":45,\"targetY\":301.5,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"6\",\"target\":\"action-6\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-6right-action-6left\",\"sourceX\":229,\"sourceY\":301.5,\"targetX\":502.1810857052076,\"targetY\":299.5},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-6\",\"target\":\"3\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-6right-3left\",\"sourceX\":584.3478337520826,\"sourceY\":299.5,\"targetX\":705.8621714104152,\"targetY\":298.12239735175757,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}}]",
+  "workflow_data": "[{\"type\":\"state\",\"dimensions\":{\"width\":85,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":38.899993896484375,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":88.81666564941406,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":38.899993896484375,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":-483.52414483033965,\"y\":282.47585516966024,\"z\":0},\"id\":\"5\",\"position\":{\"x\":-483.52414483033965,\"y\":282.47585516966024}},{\"type\":\"state\",\"dimensions\":{\"width\":162,\"height\":95},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":77.5,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":166,\"y\":44,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":77.5,\"y\":99,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":44,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":56,\"y\":254,\"z\":0},\"id\":\"6\",\"position\":{\"x\":56,\"y\":254}},{\"type\":\"state\",\"dimensions\":{\"width\":147,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":70.0499267578125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":151.0999755859375,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":70.0499267578125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":716.8621714104152,\"y\":271.62239735175757,\"z\":0},\"id\":\"3\",\"position\":{\"x\":716.8621714104152,\"y\":271.62239735175757}},{\"type\":\"state\",\"dimensions\":{\"width\":117,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":54.88330078125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":120.7666015625,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":54.88330078125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1008.7367916857972,\"y\":32.689200007112504,\"z\":0},\"id\":\"4\",\"position\":{\"x\":1008.7367916857972,\"y\":32.689200007112504}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":857.1818675092372,\"y\":42.88646922924667,\"z\":0},\"id\":\"action-3\",\"position\":{\"x\":857.1818675092372,\"y\":42.88646922924667},\"data\":{\"from_id\":\"3\",\"to_id\":\"4\"}},{\"type\":\"action\",\"dimensions\":{\"width\":136,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":65,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":132.0333251953125,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":65,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":-151.52414483033954,\"y\":286,\"z\":0},\"id\":\"action-5\",\"position\":{\"x\":-151.52414483033954,\"y\":286},\"data\":{\"from_id\":\"5\",\"to_id\":\"6\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":504.1810857052076,\"y\":283,\"z\":0},\"id\":\"action-6\",\"position\":{\"x\":504.1810857052076,\"y\":283},\"data\":{\"from_id\":\"6\",\"to_id\":\"3\"}},{\"sourceHandle\":\"top\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"3\",\"target\":\"action-3\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-3top-action-3left\",\"sourceX\":790.4120981682277,\"sourceY\":260.62239735175757,\"targetX\":855.1818675092372,\"targetY\":59.38646922924667},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-3\",\"target\":\"4\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-3right-4left\",\"sourceX\":937.3318919232997,\"sourceY\":59.38646922924667,\"targetX\":997.7367916857972,\"targetY\":59.189200007112504,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"5\",\"target\":\"action-5\",\"updatable\":true,\"id\":\"edge-5-action-5\",\"animated\":true,\"sourceX\":-387.7074791809256,\"sourceY\":308.97585516966024,\"targetX\":-153.52414483033954,\"targetY\":302.5},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-5\",\"target\":\"6\",\"updatable\":true,\"id\":\"edge-action-5-6\",\"animated\":true,\"sourceX\":-13.490819635027037,\"sourceY\":302.5,\"targetX\":45,\"targetY\":301.5,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"6\",\"target\":\"action-6\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-6right-action-6left\",\"sourceX\":229,\"sourceY\":301.5,\"targetX\":502.1810857052076,\"targetY\":299.5},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-6\",\"target\":\"3\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-6right-3left\",\"sourceX\":584.3311101192701,\"sourceY\":299.5,\"targetX\":705.8621714104152,\"targetY\":298.12239735175757,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}}]",
   "workflow_name": "PO Approval V1",
   "workflow_state_field": "workflow_state"
  },
@@ -380,7 +380,7 @@
   "doctype": "Workflow",
   "document_type": "Purchase Invoice",
   "is_active": 1,
-  "modified": "2025-03-25 13:40:04.992353",
+  "modified": "2025-04-11 13:11:52.671671",
   "name": "Purchase invoice Approval V2",
   "override_status": 1,
   "send_email_alert": 0,
@@ -495,7 +495,7 @@
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Purchase Receipt",
-  "is_active": 1,
+  "is_active": 0,
   "modified": "2025-03-25 21:43:17.799845",
   "name": "Purchase Receipt Approval V2",
   "override_status": 1,
@@ -577,6 +577,107 @@
   ],
   "workflow_data": "[{\"type\":\"state\",\"dimensions\":{\"width\":85,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":38.9000244140625,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":88.81671142578125,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":38.9000244140625,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":121.33689024370938,\"y\":165.92256621915794,\"z\":0},\"id\":\"1\",\"position\":{\"x\":121.33689024370938,\"y\":165.92256621915794}},{\"type\":\"state\",\"dimensions\":{\"width\":162,\"height\":74},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":77.5,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":166,\"y\":33.5,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":77.5,\"y\":78,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":33.5,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":562.2099349126454,\"y\":154.71170965520486,\"z\":0},\"id\":\"2\",\"position\":{\"x\":562.2099349126454,\"y\":154.71170965520486}},{\"type\":\"state\",\"dimensions\":{\"width\":117,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":54.88330078125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":120.7667236328125,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":54.88330078125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1034.0353916462836,\"y\":164.71879584686675,\"z\":0},\"id\":\"5\",\"position\":{\"x\":1034.0353916462836,\"y\":164.71879584686675}},{\"type\":\"action\",\"dimensions\":{\"width\":121,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":57.54998779296875,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":117.11663818359375,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":57.54998779296875,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":373.4473585668536,\"y\":176.41398694991256,\"z\":0},\"id\":\"action-6\",\"position\":{\"x\":373.4473585668536,\"y\":176.41398694991256},\"data\":{\"from_id\":\"1\",\"to_id\":\"2\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.0667724609375,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.0667724609375,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":907.2602766298086,\"y\":173.87748648552702,\"z\":0},\"id\":\"action-7\",\"position\":{\"x\":907.2602766298086,\"y\":173.87748648552702},\"data\":{\"from_id\":\"2\",\"to_id\":\"5\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"1\",\"target\":\"action-6\",\"updatable\":true,\"id\":\"edge-1-action-6\",\"animated\":true,\"sourceX\":217.15360166949063,\"sourceY\":192.42256621915794,\"targetX\":371.4473585668536,\"targetY\":192.91398694991256},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-6\",\"target\":\"2\",\"updatable\":true,\"id\":\"edge-action-6-2\",\"animated\":true,\"sourceX\":496.56399675044736,\"sourceY\":192.91398694991256,\"targetX\":551.2099349126454,\"targetY\":191.71170965520486,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"2\",\"target\":\"action-7\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-2right-action-7left\",\"sourceX\":735.2099349126454,\"sourceY\":191.71170965520486,\"targetX\":905.2602766298086,\"targetY\":190.37748648552702},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-7\",\"target\":\"5\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-7right-5left\",\"sourceX\":987.4103010438711,\"sourceY\":190.37748648552702,\"targetX\":1023.0353916462836,\"targetY\":191.21879584686675,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}}]",
   "workflow_name": "Purchase Receipt Approval V2",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
+  "document_type": "Purchase Receipt",
+  "is_active": 1,
+  "modified": "2025-04-11 13:13:26.711591",
+  "name": "Purchase Receipt Approval V3",
+  "override_status": 1,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Purchase Receipt Approval V3",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "update_field": "custom_notified",
+    "update_value": "0",
+    "workflow_builder_id": "1"
+   },
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Purchase Receipt Approval V3",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending Quality Review",
+    "update_field": "custom_notified",
+    "update_value": "1",
+    "workflow_builder_id": "2"
+   },
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Purchase Receipt Approval V3",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Approved",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": "5"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Quality Review",
+    "allow_self_approval": 1,
+    "allowed": "Stock User",
+    "condition": "doc.custom_requires_quality_inspection == 1",
+    "next_state": "Pending Quality Review",
+    "parent": "Purchase Receipt Approval V3",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "send_email_to_creator": 0,
+    "state": "Draft",
+    "workflow_builder_id": "action-10"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Quality Manager",
+    "condition": null,
+    "next_state": "Approved",
+    "parent": "Purchase Receipt Approval V3",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "send_email_to_creator": 0,
+    "state": "Pending Quality Review",
+    "workflow_builder_id": "action-7"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Stock User",
+    "condition": "doc.custom_requires_quality_inspection == 0",
+    "next_state": "Approved",
+    "parent": "Purchase Receipt Approval V3",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "send_email_to_creator": 0,
+    "state": "Draft",
+    "workflow_builder_id": "action-9"
+   }
+  ],
+  "workflow_data": "[{\"type\":\"state\",\"dimensions\":{\"width\":85,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":38.9000244140625,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":88.816650390625,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":38.9000244140625,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":69.71249771506473,\"y\":276.2919571424675,\"z\":0},\"id\":\"1\",\"position\":{\"x\":69.71249771506473,\"y\":276.2919571424675}},{\"type\":\"state\",\"dimensions\":{\"width\":162,\"height\":74},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":77.5,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":166,\"y\":33.5,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":77.5,\"y\":78,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":33.5,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":562.2099349126454,\"y\":154.71170965520486,\"z\":0},\"id\":\"2\",\"position\":{\"x\":562.2099349126454,\"y\":154.71170965520486}},{\"type\":\"state\",\"dimensions\":{\"width\":117,\"height\":53},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":54.88330078125,\"y\":-11,\"width\":7,\"height\":7},{\"id\":\"right\",\"position\":\"right\",\"x\":120.7667236328125,\"y\":23,\"width\":7,\"height\":7},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":54.88330078125,\"y\":57,\"width\":7,\"height\":7},{\"id\":\"left\",\"position\":\"left\",\"x\":-11,\"y\":23,\"width\":7,\"height\":7}]},\"computedPosition\":{\"x\":1181.7879633661978,\"y\":260.8469750381364,\"z\":0},\"id\":\"5\",\"position\":{\"x\":1181.7879633661978,\"y\":260.8469750381364}},{\"type\":\"action\",\"dimensions\":{\"width\":121,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":57.54998779296875,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":117.11669921875,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":57.54998779296875,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":328.0402554238701,\"y\":174.96320087811625,\"z\":0},\"id\":\"action-10\",\"position\":{\"x\":328.0402554238701,\"y\":174.96320087811625},\"data\":{\"from_id\":\"1\",\"to_id\":\"2\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":910.8205795628187,\"y\":173.87748648552702,\"z\":0},\"id\":\"action-7\",\"position\":{\"x\":910.8205795628187,\"y\":173.87748648552702},\"data\":{\"from_id\":\"2\",\"to_id\":\"5\"}},{\"type\":\"action\",\"dimensions\":{\"width\":78,\"height\":33},\"handleBounds\":{\"source\":[{\"id\":\"top\",\"position\":\"top\",\"x\":36.066650390625,\"y\":-2,\"width\":6,\"height\":6},{\"id\":\"right\",\"position\":\"right\",\"x\":74.1500244140625,\"y\":13.5,\"width\":6,\"height\":6},{\"id\":\"bottom\",\"position\":\"bottom\",\"x\":36.066650390625,\"y\":29,\"width\":6,\"height\":6},{\"id\":\"left\",\"position\":\"left\",\"x\":-2,\"y\":13.5,\"width\":6,\"height\":6}]},\"computedPosition\":{\"x\":592.0756720903287,\"y\":532.9951402291584,\"z\":0},\"id\":\"action-9\",\"position\":{\"x\":592.0756720903287,\"y\":532.9951402291584},\"data\":{\"from_id\":\"1\",\"to_id\":\"5\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"1\",\"target\":\"action-10\",\"updatable\":true,\"id\":\"edge-1-action-10\",\"animated\":true,\"sourceX\":165.52914810568973,\"sourceY\":302.7919571424675,\"targetX\":326.0402554238701,\"targetY\":191.46320087811625},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-10\",\"target\":\"2\",\"updatable\":true,\"id\":\"edge-action-10-2\",\"animated\":true,\"sourceX\":451.1569546426201,\"sourceY\":191.46320087811625,\"targetX\":551.2099349126454,\"targetY\":191.71170965520486,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"2\",\"target\":\"action-7\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-2right-action-7left\",\"sourceX\":735.2099349126454,\"sourceY\":191.71170965520486,\"targetX\":908.8205795628187,\"targetY\":190.37748648552702},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-7\",\"target\":\"5\",\"updatable\":true,\"animated\":true,\"id\":\"vueflow__edge-action-7right-5left\",\"sourceX\":990.9706039768812,\"sourceY\":190.37748648552702,\"targetX\":1170.7879633661978,\"targetY\":287.3469750381364,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"1\",\"target\":\"action-9\",\"updatable\":true,\"id\":\"edge-1-action-9\",\"animated\":true,\"sourceX\":165.52914810568973,\"sourceY\":302.7919571424675,\"targetX\":590.0756720903287,\"targetY\":549.4951402291584},{\"sourceHandle\":\"right\",\"targetHandle\":\"left\",\"type\":\"transition\",\"source\":\"action-9\",\"target\":\"5\",\"updatable\":true,\"id\":\"edge-action-9-5\",\"animated\":true,\"sourceX\":672.2256965043912,\"sourceY\":549.4951402291584,\"targetX\":1170.7879633661978,\"targetY\":287.3469750381364,\"markerEnd\":{\"type\":\"arrow\",\"width\":15,\"height\":15,\"strokeWidth\":1.5,\"color\":\"#687178\"}}]",
+  "workflow_name": "Purchase Receipt Approval V3",
   "workflow_state_field": "workflow_state"
  }
 ]

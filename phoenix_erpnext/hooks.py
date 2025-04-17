@@ -190,7 +190,7 @@ fixtures = [
 doctype_js = {
     "Purchase Receipt": "public/js/purchase_receipt_item.js",
     "Quality Inspection": "public/js/quality_inspection.js",
-    "Sales Order": "phoenix_erpnext/client_scripts/gst_tax_template_sales_order.js",
+    "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

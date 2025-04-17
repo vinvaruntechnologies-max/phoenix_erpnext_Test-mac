@@ -16,11 +16,19 @@ frappe.ui.form.on("Sales Order", {
     clear_taxes(frm);
   },
   customer: async function (frm) {
+    if (frm.doc.gst_category === "Overseas")
+      frm.set_value("custom_domestic_or_export", "Export");
+    else frm.set_value("custom_domestic_or_export", "Domestic");
     frm.set_value("cost_center", "");
     clear_taxes(frm);
   },
   customer_address: async function (frm) {
     await load_taxes(frm);
+  },
+  gst_category: function (frm) {
+    if (frm.doc.gst_category === "Overseas")
+      frm.set_value("custom_domestic_or_export", "Export");
+    else frm.set_value("custom_domestic_or_export", "Domestic");
   },
   is_export_with_gst: async function (frm) {
     if (frm.doc.is_export_with_gst && frm.doc.cost_center)

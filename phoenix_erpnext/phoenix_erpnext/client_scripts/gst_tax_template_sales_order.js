@@ -1,0 +1,172 @@
+// Global map for cost center to billing address
+const cost_center_map = {
+  "Assam - PBPL": "PBPL - Assam-Billing",
+  "Puducherry - PBPL": "PBPL - Pondy-Billing",
+  "Assam - PL": "PHOENIX LABORATORIES - Assam-Billing",
+};
+
+frappe.ui.form.on("Sales Order", {
+  //* can put the common logic similar to india compliance app and reuse in diff sales transactions for tax recalc if needed
+  //* create utils for all sales transactions for item table to have only FG in refresh event type script
+  cost_center: async function (frm) {
+    await load_taxes(frm);
+  },
+  company: async function (frm) {
+    frm.set_value("cost_center", "");
+    clear_taxes(frm);
+  },
+  customer: async function (frm) {
+    frm.set_value("cost_center", "");
+    clear_taxes(frm);
+  },
+  customer_address: async function (frm) {
+    await load_taxes(frm);
+  },
+  is_export_with_gst: async function (frm) {
+    if (frm.doc.is_export_with_gst && frm.doc.cost_center)
+      await load_taxes(frm);
+    else clear_taxes(frm);
+  },
+  //items_add - validation if cost center is selected to fetch the tax rates
+  //if company or address is changed make user to re choose cost center for triggereing fn
+});
+
+async function load_taxes(frm) {
+  const { customer, cost_center, customer_address, gst_category } = frm.doc;
+  if (!customer || !cost_center) return;
+
+  clear_taxes(frm);
+  frm.set_value("tax_category", "");
+  frm.set_value("dispatch_address_name", "");
+  frm.set_value("company_address", "");
+
+  const billing_address_name = cost_center_map[cost_center];
+  if (!billing_address_name) return;
+
+  try {
+    const company_address = await get_address(billing_address_name);
+    frm.set_value("company_address", company_address.name);
+    if (!frm.doc.dispatch_address_name) {
+      frm.set_value("dispatch_address_name", company_address.name);
+    }
+
+    if (!customer_address) {
+      frappe.throw({
+        title: "Missing Address",
+        message: __(
+          "Customer address not found. Please add one and reselect Cost Center."
+        ),
+      });
+    }
+
+    if (!frm.doc.shipping_address_name) {
+      frm.set_value("shipping_address_name", customer_address);
+    }
+
+    const customer_addr = await get_address(customer_address);
+    const gst_state_customer = customer_addr.gst_state_number;
+    const gst_state_company = company_address.gst_state_number;
+
+    if (gst_category === "Registered Regular") {
+      //* Always reverse charge is not applicable in Sales cycle
+      select_tax_template(
+        frm,
+        gst_state_customer,
+        gst_state_company,
+        cost_center,
+        false // isReverseCharge
+      );
+    } else if (gst_category === "Unregistered") {
+      frappe.throw({
+        title: "Invalid GST Category",
+        message: __(
+          "Unregistered customer GST category. Update in address and reselect Cost Center."
+        ),
+        indicator: "red",
+      });
+    } else if (gst_category === "Overseas") {
+      select_tax_template(
+        frm,
+        "96-Other Countries",
+        gst_state_company,
+        cost_center,
+        false // isReverseCharge
+      );
+    } else {
+      frappe.msgprint({
+        title: "GST Category Not Handled",
+        message: __(
+          "GST category in customer address is not supported. Contact support."
+        ),
+        indicator: "blue",
+      });
+    }
+  } catch (err) {
+    console.error("GST Template Selection Error:", err);
+    frappe.msgprint(
+      "Failed to select GST tax template. Please try again / contact support"
+    );
+  }
+}
+
+function select_tax_template(
+  frm,
+  customer_gst_state,
+  company_gst_state,
+  cost_center,
+  isReverseCharge
+) {
+  if (!customer_gst_state || !company_gst_state) return;
+
+  let tax_template = "";
+  let tax_category = "";
+
+  const isInState = customer_gst_state === company_gst_state;
+  const prefix = isInState ? "In-state" : "Out-state";
+  const rcm_prefix = isReverseCharge ? "RCM " : "";
+
+  if (cost_center === "Assam - PL") {
+    tax_template = `Output GST ${rcm_prefix}${prefix} - PL`;
+    tax_category = `${isReverseCharge ? "Reverse Charge " : ""}${prefix} - PL`;
+  } else if (cost_center === "Puducherry - PBPL") {
+    tax_template = `Output GST ${rcm_prefix}${prefix} Pondy - PBPL`;
+    tax_category = `${
+      isReverseCharge ? "Reverse Charge " : ""
+    }${prefix} Pondy - PBPL`;
+  } else {
+    tax_template = `Output GST ${rcm_prefix}${prefix} Assam - PBPL`;
+    tax_category = `${
+      isReverseCharge ? "Reverse Charge " : ""
+    }${prefix} Assam - PBPL`;
+  }
+
+  frm.set_value("tax_category", tax_category);
+  frm.set_value("taxes_and_charges", tax_template);
+}
+
+function clear_taxes(frm) {
+  if (!frm.doc.customer) return;
+
+  frm.set_value("tax_category", "");
+  frm.set_value("taxes_and_charges", "");
+  frm.set_value("taxes", []);
+  frm.set_value("total_taxes_and_charges", "");
+}
+
+// Utility to fetch GST state number from address name
+async function get_address(address_name) {
+  const res = await frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Address",
+      filters: { name: address_name },
+      fields: ["name", "state", "gst_state_number"],
+    },
+  });
+
+  if (res && res.message && res.message.length > 0) {
+    return res.message[0];
+  } else {
+    throw `Address ${address_name} not found or missing GST details.`;
+  }
+}

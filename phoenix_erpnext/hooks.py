@@ -31,7 +31,7 @@ fixtures = [
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",
                     "Quality Inspection Parameter Group",
-                    "Control Number"
+                    "Control Number",
                 ],
             ]
         ],
@@ -81,14 +81,16 @@ fixtures = [
                     "Purchase Invoice",
                     "Purchase Receipt",
                     "Purchase Receipt Item",
-                    "Control Number"
+                    "Control Number",
                 ],
             ]
         ],
     },
     {
         "doctype": "Server Script",
-        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer", "Quality Inspection"]]],
+        "filters": [
+            ["reference_doctype", "in", ["BOM", "Manufacturer", "Quality Inspection"]]
+        ],
     },
     {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
     {"doctype": "Type Of Pack"},
@@ -100,11 +102,7 @@ fixtures = [
             [
                 "document_type",
                 "in",
-                [
-                 "Purchase Receipt",
-                 "Purchase Invoice",
-                 "Purchase Order"
-                ],
+                ["Purchase Receipt", "Purchase Invoice", "Purchase Order"],
             ]
         ],
     },
@@ -119,7 +117,7 @@ fixtures = [
                     "Purchase invoice Approval V1",  # disabled
                     "Purchase Receipt Approval V1",  # disabled
                     "Purchase invoice Approval V2",
-                    "Purchase Receipt Approval V2", # disabled
+                    "Purchase Receipt Approval V2",  # disabled
                     "Purchase Receipt Approval V3",
                 ],
             ]
@@ -190,6 +188,7 @@ fixtures = [
 doctype_js = {
     "Purchase Receipt": "public/js/purchase_receipt_item.js",
     "Quality Inspection": "public/js/quality_inspection.js",
+    "Sales Order": "phoenix_erpnext/client_scripts/gst_tax_template_sales_order.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

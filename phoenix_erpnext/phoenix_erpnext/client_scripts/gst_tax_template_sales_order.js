@@ -54,7 +54,7 @@ async function load_taxes(frm) {
       frappe.throw({
         title: "Missing Address",
         message: __(
-          "Customer address not found. Please add one and reselect Cost Center."
+          "Customer address not found. Please add address and try again."
         ),
       });
     }

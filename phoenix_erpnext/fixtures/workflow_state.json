@@ -70,5 +70,14 @@
   "name": "Draft",
   "style": "Danger",
   "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-04-20 12:23:19.127990",
+  "name": "Pending Accounts Review",
+  "style": "",
+  "workflow_state_name": "Pending Accounts Review"
  }
 ]

@@ -37,3 +37,22 @@ frappe.ui.form.on("Purchase Receipt Item", {
       });
   },
 });
+
+frappe.ui.form.on("Purchase Receipt", {
+  is_return: function (frm) {
+    if (frm.is_new()) update_naming_series(frm);
+  },
+  before_save: function (frm) {
+    if (frm.is_new()) update_naming_series(frm);
+  },
+});
+
+function update_naming_series(frm) {
+  if (!frm.doc.custom_abbrev) return;
+  let abbr = frm.doc.custom_abbrev;
+  let series = frm.doc.is_return
+    ? `.${abbr}.PRT.MM..YY..###`
+    : `.${abbr}.PR.MM..YY..####`;
+
+  frm.set_value("naming_series", series);
+}

@@ -118,9 +118,10 @@ fixtures = [
                     "PO Approval V1",
                     "Purchase invoice Approval V1",  # disabled
                     "Purchase Receipt Approval V1",  # disabled
-                    "Purchase invoice Approval V2",
-                    "Purchase Receipt Approval V2",  # disabled
+                    "Purchase invoice Approval V2", #disabled
+                    "Purchase Receipt Approval V2", # disabled
                     "Purchase Receipt Approval V3",
+                    "Purchase invoice Approval V3"
                 ],
             ]
         ],
@@ -134,7 +135,7 @@ fixtures = [
             [
                 "name",
                 "in",
-                ["PO Print Format V3", "RM/PM COA V2"],
+                ["PO Print Format V3", "RM/PM COA V2", "Debit Note V2"],
             ]
         ],
     },
@@ -190,6 +191,7 @@ fixtures = [
 doctype_js = {
     "Purchase Receipt": "public/js/purchase_receipt_item.js",
     "Quality Inspection": "public/js/quality_inspection.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js",
     "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}

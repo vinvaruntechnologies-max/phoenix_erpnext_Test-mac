@@ -29,6 +29,10 @@ def purchase_order_set_taxes_and_totals(doc, events):
         error_message = f"PO {doc.name} failed: {str(e)}"
         frappe.log_error(error_message, "Purchase Order Processing Error")
 
+#TODO:
+# Select the inspection type whether Incoming (Purchase), Outgoing (Sales), or In Process (Manufacturing).
+# Select the Reference Document Type whether Purchase Receipt, Purchase Invoice, Delivery Note, Sales Invoice, Stock Entry, or Job Card.
+# handle above cases for custom abbrev
 def set_qi_naming_series(doc, method=None):
     # Fetch company and custom_abbrev in a single DB call
     if doc.reference_name and not doc.company:

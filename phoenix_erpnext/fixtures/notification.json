@@ -188,7 +188,7 @@
   "message": "",
   "message_type": "Markdown",
   "method": "before_submit",
-  "modified": "2025-04-21 14:23:35.795972",
+  "modified": "2025-04-24 12:35:52.031723",
   "module": null,
   "name": "Purchase Invoice Notification Flow V3",
   "print_format": null,
@@ -212,7 +212,7 @@
     "parentfield": "recipients",
     "parenttype": "Notification",
     "receiver_by_document_field": null,
-    "receiver_by_role": "Accounts Manager"
+    "receiver_by_role": "Accounts Approver"
    },
    {
     "bcc": null,

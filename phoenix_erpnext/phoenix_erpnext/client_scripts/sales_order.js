@@ -35,8 +35,10 @@ frappe.ui.form.on("Sales Order", {
       await load_taxes(frm);
     else clear_taxes(frm);
   },
-  //items_add - validation if cost center is selected to fetch the tax rates
-  //if company or address is changed make user to re choose cost center for triggereing fn
+
+  custom_update_mrp: function (frm) {
+    refresh_all_mrp(frm);
+  },
 });
 
 async function load_taxes(frm) {
@@ -177,4 +179,129 @@ async function get_address(address_name) {
   } else {
     throw `Address ${address_name} not found or missing GST details.`;
   }
+}
+
+//* mrp update
+// frappe.ui.form.on("Sales Order Item", {
+//   item_code: async function (frm, cdt, cdn) {
+//     let row = frappe.get_doc(cdt, cdn);
+//     if (!row.item_code) return;
+
+//     await wait_for_uom_and_fetch(frm, row);
+//   },
+// });
+
+// // This function waits for UOM to be fetched and then calls fetch_mrp
+// async function wait_for_uom_and_fetch(frm, row) {
+//   let attempts = 0;
+
+//   while (!row.uom && attempts < 10) {
+//     // Try maximum 10 times
+//     await frappe.utils.sleep(100); // Wait 100ms
+//     attempts++;
+//   }
+
+//   fetch_mrp_for_row(frm, row);
+// }
+
+// function fetch_mrp_for_row(frm, row) {
+//   if (!row.item_code) return;
+
+//   console.log("row snapshot", JSON.parse(JSON.stringify(row)));
+//   console.log("uom", row.uom, row.item_code, row.stock_uom);
+
+//   const args = {
+//     price_list: frm.doc.selling_price_list,
+//     customer: frm.doc.customer,
+//     batch_no: row.batch_no,
+//     uom: row.uom,
+//     transaction_date: frm.doc.transaction_date,
+//   };
+
+//   console.log("args", args);
+
+//   frappe.call({
+//     method: "phoenix_erpnext.phoenix_erpnext.utils.mrp_utils.fetch_mrp",
+//     args: { args, item_code: row.item_code },
+//     freeze: true,
+//     callback: function (r) {
+//       if (r.message) {
+//         frappe.model.set_value(
+//           row.doctype,
+//           row.name,
+//           "custom_mrp",
+//           r.message.custom_mrp
+//         );
+//       }
+//     },
+//   });
+// }
+
+// function refresh_all_mrp(frm) {
+//   frm.doc.items.forEach((row) => {
+//     fetch_mrp_for_row(frm, row);
+//   });
+// }
+
+//* mrp update
+frappe.ui.form.on("Sales Order Item", {
+  item_code: function (frm, cdt, cdn) {
+    //let row = locals[cdt][cdn];
+    let row = frappe.get_doc(cdt, cdn);
+    if (!row.item_code) return;
+
+    // setTimeout(() => {
+    //   fetch_mrp_for_row(frm, row);
+    // }, 300); // 300ms wait for ERPNext to finish fetching UOM
+    setTimeout(() => {
+      if (!row.uom) {
+        // Retry once after another 200ms if uom still not loaded
+        setTimeout(() => {
+          fetch_mrp_for_row(frm, row);
+        }, 200);
+      } else {
+        fetch_mrp_for_row(frm, row);
+      }
+    }, 300); // Initial 300ms wait
+  },
+  // !observe how rate changes and enable below
+  // customer: function(frm) {
+  //     refresh_all_mrp(frm);
+  // },
+  // price_list: function(frm) {
+  //     refresh_all_mrp(frm);
+  // }
+});
+
+function fetch_mrp_for_row(frm, row) {
+  if (!row.item_code) return;
+  const args = {
+    price_list: frm.doc.selling_price_list,
+    customer: frm.doc.customer,
+    batch_no: row.batch_no,
+    uom: row.uom,
+    transaction_date: frm.doc.transaction_date,
+  };
+
+  frappe.call({
+    method: "phoenix_erpnext.phoenix_erpnext.utils.mrp_utils.fetch_mrp",
+    args: { args, item_code: row.item_code },
+    freeze: true,
+    callback: function (r) {
+      if (r.message) {
+        frappe.model.set_value(
+          row.doctype,
+          row.name,
+          "custom_mrp",
+          r.message.custom_mrp
+        );
+      }
+    },
+  });
+}
+
+function refresh_all_mrp(frm) {
+  frm.doc.items.forEach((row) => {
+    fetch_mrp_for_row(frm, row);
+  });
 }

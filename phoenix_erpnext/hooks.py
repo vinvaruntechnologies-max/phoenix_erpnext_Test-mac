@@ -33,6 +33,7 @@ fixtures = [
                     "Quality Inspection Parameter Group",
                     "Control Number",
                     "Sales Order",
+                    "Sales Order Item",
                 ],
             ]
         ],
@@ -84,6 +85,7 @@ fixtures = [
                     "Purchase Receipt Item",
                     "Control Number",
                     "Sales Order",
+                    "Sales Order Item",
                 ],
             ]
         ],

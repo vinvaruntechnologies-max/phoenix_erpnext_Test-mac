@@ -6,6 +6,15 @@ const cost_center_map = {
 };
 
 frappe.ui.form.on("Sales Order", {
+  refresh: function (frm) {
+    frm.set_query("set_warehouse", () => ({
+      filters: [
+        ["company", "=", frm.doc.company],
+        ["is_group", "=", 0],
+        ["warehouse_name", "like", "finished%"],
+      ],
+    }));
+  },
   //* can put the common logic similar to india compliance app and reuse in diff sales transactions for tax recalc if needed
   //* create utils for all sales transactions for item table to have only FG in refresh event type script
   cost_center: async function (frm) {
@@ -35,7 +44,10 @@ frappe.ui.form.on("Sales Order", {
       await load_taxes(frm);
     else clear_taxes(frm);
   },
-
+  //TODO:
+  //* update MRP in linked work orders and sales invoices
+  //* Mail all the approvers / receipeints about this MRP change (only after sales order document is submitted)
+  //* https://docs.frappe.io/framework/user/en/api/utils#frappesendmail
   custom_update_mrp: function (frm) {
     refresh_all_mrp(frm);
   },
@@ -180,68 +192,6 @@ async function get_address(address_name) {
     throw `Address ${address_name} not found or missing GST details.`;
   }
 }
-
-//* mrp update
-// frappe.ui.form.on("Sales Order Item", {
-//   item_code: async function (frm, cdt, cdn) {
-//     let row = frappe.get_doc(cdt, cdn);
-//     if (!row.item_code) return;
-
-//     await wait_for_uom_and_fetch(frm, row);
-//   },
-// });
-
-// // This function waits for UOM to be fetched and then calls fetch_mrp
-// async function wait_for_uom_and_fetch(frm, row) {
-//   let attempts = 0;
-
-//   while (!row.uom && attempts < 10) {
-//     // Try maximum 10 times
-//     await frappe.utils.sleep(100); // Wait 100ms
-//     attempts++;
-//   }
-
-//   fetch_mrp_for_row(frm, row);
-// }
-
-// function fetch_mrp_for_row(frm, row) {
-//   if (!row.item_code) return;
-
-//   console.log("row snapshot", JSON.parse(JSON.stringify(row)));
-//   console.log("uom", row.uom, row.item_code, row.stock_uom);
-
-//   const args = {
-//     price_list: frm.doc.selling_price_list,
-//     customer: frm.doc.customer,
-//     batch_no: row.batch_no,
-//     uom: row.uom,
-//     transaction_date: frm.doc.transaction_date,
-//   };
-
-//   console.log("args", args);
-
-//   frappe.call({
-//     method: "phoenix_erpnext.phoenix_erpnext.utils.mrp_utils.fetch_mrp",
-//     args: { args, item_code: row.item_code },
-//     freeze: true,
-//     callback: function (r) {
-//       if (r.message) {
-//         frappe.model.set_value(
-//           row.doctype,
-//           row.name,
-//           "custom_mrp",
-//           r.message.custom_mrp
-//         );
-//       }
-//     },
-//   });
-// }
-
-// function refresh_all_mrp(frm) {
-//   frm.doc.items.forEach((row) => {
-//     fetch_mrp_for_row(frm, row);
-//   });
-// }
 
 //* mrp update
 frappe.ui.form.on("Sales Order Item", {

@@ -34,6 +34,11 @@ fixtures = [
                     "Control Number",
                     "Sales Order",
                     "Sales Order Item",
+                    "Sales Invoice",
+                    "Sales Invoice Item",
+                    "Work Order",
+                    "Work Order Item",
+                    "Stock Entry",
                 ],
             ]
         ],
@@ -86,6 +91,11 @@ fixtures = [
                     "Control Number",
                     "Sales Order",
                     "Sales Order Item",
+                    "Sales Invoice",
+                    "Sales Invoice Item",
+                    "Work Order",
+                    "Work Order Item",
+                    "Stock Entry",
                 ],
             ]
         ],
@@ -120,10 +130,10 @@ fixtures = [
                     "PO Approval V1",
                     "Purchase invoice Approval V1",  # disabled
                     "Purchase Receipt Approval V1",  # disabled
-                    "Purchase invoice Approval V2", #disabled
-                    "Purchase Receipt Approval V2", # disabled
+                    "Purchase invoice Approval V2",  # disabled
+                    "Purchase Receipt Approval V2",  # disabled
                     "Purchase Receipt Approval V3",
-                    "Purchase invoice Approval V3"
+                    "Purchase invoice Approval V3",
                 ],
             ]
         ],
@@ -195,6 +205,8 @@ doctype_js = {
     "Quality Inspection": "public/js/quality_inspection.js",
     "Purchase Invoice": "public/js/purchase_invoice.js",
     "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
+    "Work Order": "phoenix_erpnext/client_scripts/work_order.js",
+    "Stock Entry": "phoenix_erpnext/client_scripts/stock_entry.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -292,7 +304,10 @@ override_doctype_class = {
 doc_events = {
     "Quality Inspection": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
-    }
+    },
+    "Work Order": {
+        "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item"
+    },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
     # }

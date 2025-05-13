@@ -39,6 +39,8 @@ fixtures = [
                     "Work Order",
                     "Work Order Item",
                     "Stock Entry",
+                    "Delivery Note ",
+                    "Pick List",
                     "Delivery Note Item"
                 ],
             ]
@@ -97,6 +99,8 @@ fixtures = [
                     "Work Order",
                     "Work Order Item",
                     "Stock Entry",
+                    "Delivery Note ",
+                    "Pick List",
                     "Delivery Note Item"
                 ],
             ]

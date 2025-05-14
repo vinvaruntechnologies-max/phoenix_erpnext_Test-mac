@@ -41,7 +41,9 @@ fixtures = [
                     "Stock Entry",
                     "Delivery Note ",
                     "Pick List",
-                    "Delivery Note Item"
+                    "Delivery Note Item",
+                    "Packing Slip Item",
+                    "Packing Slip"
                 ],
             ]
         ],
@@ -101,7 +103,9 @@ fixtures = [
                     "Stock Entry",
                     "Delivery Note ",
                     "Pick List",
-                    "Delivery Note Item"
+                    "Delivery Note Item",
+                    "Packing Slip Item",
+                    "Packing Slip"
                 ],
             ]
         ],

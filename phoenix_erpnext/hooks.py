@@ -39,6 +39,7 @@ fixtures = [
                     "Work Order",
                     "Work Order Item",
                     "Stock Entry",
+                    "Stock Entry Detail",
                     "Delivery Note ",
                     "Pick List",
                     "Delivery Note Item",
@@ -101,6 +102,7 @@ fixtures = [
                     "Work Order",
                     "Work Order Item",
                     "Stock Entry",
+                    "Stock Entry Detail",
                     "Delivery Note ",
                     "Pick List",
                     "Delivery Note Item",
@@ -218,6 +220,8 @@ doctype_js = {
     "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
     "Work Order": "phoenix_erpnext/client_scripts/work_order.js",
     "Stock Entry": "phoenix_erpnext/client_scripts/stock_entry.js",
+    "Delivery Note": "phoenix_erpnext/client_scripts/delivery_note.js",
+    "Sales Invoice": "phoenix_erpnext/client_scripts/sales_invoice.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

@@ -1,0 +1,33 @@
+frappe.ui.form.on("Sales Invoice", {
+    custom_port_country: function(frm) {
+        frm.set_value('custom_port_of_discharge', null); // Reset selection
+        set_port_filter(frm);
+    },
+
+    custom_port_type: function(frm) {
+        frm.set_value('custom_port_of_discharge', null); // Reset selection
+        set_port_filter(frm);
+    },
+
+    onload_post_render: function(frm) {
+        set_port_filter(frm); // Apply initial filter if values exist
+    }
+});
+
+function set_port_filter(frm) {
+    frm.set_query('custom_port_of_discharge', () => {
+        let filters = {};
+
+        if (frm.doc.custom_port_country) {
+            filters['country'] = frm.doc.custom_port_country;
+        }
+
+        if (frm.doc.custom_port_type === 'Seaport') {
+            filters['seaport'] = 1;
+        } else if (frm.doc.custom_port_type === 'Airport') {
+            filters['airport'] = 1;
+        }
+
+        return { filters };
+    });
+}

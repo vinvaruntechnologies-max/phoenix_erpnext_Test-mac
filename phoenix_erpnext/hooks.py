@@ -323,6 +323,10 @@ doc_events = {
     "Work Order": {
         "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item"
     },
+    "Packing Slip": {
+        "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",
+        "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_cancel"
+    }
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
     # }

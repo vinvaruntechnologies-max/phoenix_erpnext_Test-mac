@@ -71,9 +71,11 @@ frappe.ui.form.on("Quality Inspection", {
 
 frappe.ui.form.on("Assay Reading", {
   claim_obtained: function (frm, cdt, cdn) {
+    update_result_percentage(cdt, cdn);
     frm.refresh_field("custom_label_claim_items");
   },
   label_claim: function (frm, cdt, cdn) {
+    update_result_percentage(cdt, cdn);
     frm.refresh_field("custom_label_claim_items");
   },
 });
@@ -107,9 +109,10 @@ function get_claim_items(frm) {
 
           claim_items.forEach((row) => {
             let child = frm.add_child("custom_label_claim_items");
-            child.contains = row.custom_item_name;
+            child.contains = row.contains_heading;
             child.label_claim = row.strength;
             child.label_claim_uom = row.uom;
+            child.claim_obtained_uom = row.uom
           });
 
           frm.refresh_field("custom_label_claim_items");

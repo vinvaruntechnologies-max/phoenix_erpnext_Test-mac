@@ -20,14 +20,16 @@
    "fieldname": "contains",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Contains"
+   "label": "Contains Heading",
+   "read_only": 1
   },
   {
    "columns": 1,
    "fieldname": "label_claim",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Label Claim"
+   "label": "Label Claim",
+   "read_only": 1
   },
   {
    "columns": 1,
@@ -35,21 +37,24 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Claim UOM",
-   "options": "UOM"
+   "options": "UOM",
+   "read_only": 1
   },
   {
    "columns": 1,
    "fieldname": "limit",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Limit"
+   "label": "Limit",
+   "reqd": 1
   },
   {
    "columns": 1,
    "fieldname": "claim_obtained",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Claim Obtained"
+   "label": "Claim Obtained",
+   "reqd": 1
   },
   {
    "columns": 1,
@@ -57,7 +62,8 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Obtained UOM",
-   "options": "UOM"
+   "options": "UOM",
+   "read_only": 1
   },
   {
    "columns": 1,
@@ -73,7 +79,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-05-22 13:17:37.303056",
+ "modified": "2025-05-22 15:42:33.920120",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Assay Reading",

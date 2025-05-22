@@ -61,11 +61,18 @@ frappe.ui.form.on("Quality Inspection", {
         frappe.msgprint("Error checking Control Number in the system.");
       });
   },
-  onload: function (frm) {
+  setup: function (frm) {
     get_claim_items(frm);
   },
   item_code: function (frm) {
     get_claim_items(frm);
+  },
+  custom_reset: function (frm) {
+    if (frm.doc.docstatus === 0) {
+      get_claim_items(frm, true);
+    } else {
+      frappe.msgprint("You cannot reset claim items on a submitted document.");
+    }
   },
 });
 
@@ -89,35 +96,42 @@ function update_result_percentage(cdt, cdn) {
   }
 }
 
-function get_claim_items(frm) {
+function get_claim_items(frm, force = false) {
   if (
     frm.doc.item_code &&
     (frm.doc.custom_item_group || "").includes("Finished Product")
   ) {
-    frappe.call({
-      method: "frappe.client.get",
-      args: {
-        doctype: "Item",
-        name: frm.doc.item_code,
-      },
-      callback: function (r) {
-        const item_doc = r.message;
-        const claim_items = item_doc.custom_claim_items || [];
+    // Only fetch/populate if table is empty or if reset
+    if (
+      force ||
+      !frm.doc.custom_label_claim_items ||
+      frm.doc.custom_label_claim_items.length === 0
+    ) {
+      frappe.call({
+        method: "frappe.client.get",
+        args: {
+          doctype: "Item",
+          name: frm.doc.item_code,
+        },
+        callback: function (r) {
+          const item_doc = r.message;
+          const claim_items = item_doc.custom_claim_items || [];
 
-        if (claim_items.length) {
-          frm.clear_table("custom_label_claim_items");
+          if (claim_items.length) {
+            frm.clear_table("custom_label_claim_items");
 
-          claim_items.forEach((row) => {
-            let child = frm.add_child("custom_label_claim_items");
-            child.contains = row.contains_heading;
-            child.label_claim = row.strength;
-            child.label_claim_uom = row.uom;
-            child.claim_obtained_uom = row.uom
-          });
+            claim_items.forEach((row) => {
+              let child = frm.add_child("custom_label_claim_items");
+              child.contains = row.contains_heading;
+              child.label_claim = row.strength;
+              child.label_claim_uom = row.uom;
+              child.claim_obtained_uom = row.uom;
+            });
 
-          frm.refresh_field("custom_label_claim_items");
-        }
-      },
-    });
+            frm.refresh_field("custom_label_claim_items");
+          }
+        },
+      });
+    }
   }
 }

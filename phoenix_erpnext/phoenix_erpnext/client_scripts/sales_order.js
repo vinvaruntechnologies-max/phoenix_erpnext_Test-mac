@@ -162,7 +162,12 @@ function select_tax_template(
     }${prefix} Assam - PBPL`;
   }
 
-  frm.set_value("tax_category", tax_category);
+  // frm.set_value("tax_category", tax_category);
+  //! forcing the user to select the filtered tax category to trigger scripts so that
+  //! item tax template loads properly
+  frm.set_query("tax_category", () => ({
+    filters: [["name", "=", tax_category]],
+  }));
   frm.set_value("taxes_and_charges", tax_template);
 }
 
@@ -196,6 +201,11 @@ async function get_address(address_name) {
 //* mrp update
 frappe.ui.form.on("Sales Order Item", {
   item_code: function (frm, cdt, cdn) {
+    if (!frm.doc.tax_category) {
+      frappe.msgprint("Please select a Tax Category before adding items.");
+      frappe.model.set_value(cdt, cdn, "item_code", ""); // clear item_code
+      return;
+    }
     //let row = locals[cdt][cdn];
     let row = frappe.get_doc(cdt, cdn);
     if (!row.item_code) return;

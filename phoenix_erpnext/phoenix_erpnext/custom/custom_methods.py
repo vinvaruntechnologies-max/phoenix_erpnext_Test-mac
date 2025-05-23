@@ -57,7 +57,6 @@ def set_qi_naming_series(doc, method=None):
         if stock_entry.stock_entry_type == "Manufacture":
             for se_item in stock_entry.items:
                 if se_item.is_finished_item:
-                    print(se_item)
                     item_group = (
                         frappe.db.get_value("Item", se_item.item_code, "item_group")
                         or ""

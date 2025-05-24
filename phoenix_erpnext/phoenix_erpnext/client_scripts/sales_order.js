@@ -44,6 +44,18 @@ frappe.ui.form.on("Sales Order", {
       await load_taxes(frm);
     else clear_taxes(frm);
   },
+  tax_category: function (frm) {
+    if (!frm.doc.customer) {
+      frappe.msgprint(__("Please select a Customer first."));
+      frm.set_value("tax_category", ""); // optional: clear selection
+      return;
+    }
+    if (!frm.doc.cost_center) {
+      frappe.msgprint(__("Please select a Cost Center first."));
+      frm.set_value("tax_category", ""); // optional: clear selection
+      return;
+    }
+  },
   //TODO:
   //* update MRP in linked work orders and sales invoices
   //* Mail all the approvers / receipeints about this MRP change (only after sales order document is submitted)

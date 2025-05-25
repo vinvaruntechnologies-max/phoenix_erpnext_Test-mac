@@ -2,6 +2,13 @@
  {
   "docstatus": 0,
   "doctype": "Pack Style",
+  "modified": "2025-05-24 16:19:33.167775",
+  "name": "3 X 10",
+  "pack_style": "3 X 10"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Pack Style",
   "modified": "2024-12-22 14:55:34.890526",
   "name": "10 X 10",
   "pack_style": "10 X 10"

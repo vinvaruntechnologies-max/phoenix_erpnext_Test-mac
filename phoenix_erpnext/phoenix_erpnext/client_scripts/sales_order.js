@@ -185,7 +185,9 @@ function select_tax_template(
 
 function clear_taxes(frm) {
   if (!frm.doc.customer) return;
-
+  // Clear items table
+  frm.clear_table("items");
+  frm.refresh_field("items");
   frm.set_value("tax_category", "");
   frm.set_value("taxes_and_charges", "");
   frm.set_value("taxes", []);
@@ -213,7 +215,13 @@ async function get_address(address_name) {
 //* mrp update
 frappe.ui.form.on("Sales Order Item", {
   item_code: function (frm, cdt, cdn) {
-    if (!frm.doc.tax_category) {
+    const domesticOrExport = frm.doc.custom_domestic_or_export;
+    const isExportWithGST = frm.doc.is_export_with_gst;
+    if (
+      !frm.doc.tax_category &&
+      (domesticOrExport === "Domestic" ||
+        (domesticOrExport === "Export" && isExportWithGST))
+    ) {
       frappe.msgprint("Please select a Tax Category before adding items.");
       frappe.model.set_value(cdt, cdn, "item_code", ""); // clear item_code
       return;

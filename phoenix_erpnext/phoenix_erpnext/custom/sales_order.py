@@ -1,0 +1,77 @@
+import frappe
+
+def get_users_by_role(role):
+    return frappe.get_all(
+        "Has Role", filters={"role": role}, fields=["parent as user"], distinct=True
+    )
+
+
+def get_active_users_by_role(role):
+    users = get_users_by_role(role)
+    return [
+        user["user"]
+        for user in users
+        if frappe.db.get_value("User", user["user"], "enabled") == 1
+    ]
+
+
+def send_notification(doc, role, subject, message):
+    users = get_active_users_by_role(role)
+    print("ids", users)
+    for user_id in users:
+        #* for email enable the below lines
+        # email = frappe.db.get_value("User", user_id, "email")
+        # Email
+        # if email:
+        #     frappe.sendmail(
+        #         recipients=[email], subject=subject, message=message, delayed=False
+        #     )
+
+        frappe.get_doc(
+            {
+                "doctype": "Notification Log",
+                "subject": subject,
+                "email_content": message,
+                "type": "Alert",
+                "document_type": doc.doctype,
+                "document_name": doc.name,
+                "for_user": user_id,
+            }
+        ).insert(ignore_permissions=True)
+
+
+def on_update(doc, method=None):
+    role_map = {
+        "Pending Purchase Review": "Purchase Approver",
+        "Pending Dir. Review": "Final Approver",
+        "Pending Production Review": {
+            "Puducherry - PBPL": "Production Approver Puducherry - PBPL",
+            "Assam - PBPL": "Production Approver Assam - PBPL",
+            "Assam - PL": "Production Approver Assam - PL",
+        },
+        "Pending QA Review": {
+            "Puducherry - PBPL": "QA Approver Puducherry - PBPL",
+            "Assam - PBPL": "QA Approver Assam - PBPL",
+            "Assam - PL": "QA Approver Assam - PL",
+        },
+        "Pending Stores Review": {
+            "Puducherry - PBPL": "Stores Approver Puducherry - PBPL",
+            "Assam - PBPL": "Stores Approver Assam - PBPL",
+            "Assam - PL": "Stores Approver Assam - PL",
+        },
+    }
+
+    state = doc.workflow_state
+    center = doc.cost_center
+    role = None
+
+    if state in ["Pending Purchase Review", "Pending Dir. Review"]:
+        role = role_map.get(state)
+    elif state in role_map:
+        center_role_map = role_map[state]
+        role = center_role_map.get(center)
+
+    if role:
+        subject = f"Approval Sales Order: {doc.name} with status ({state})"
+        message = f"Hello, Action Needed,<br><b>Sales Order:</b> {doc.name}<br><b>Status:</b> {state}"
+        send_notification(doc, role, subject, message)

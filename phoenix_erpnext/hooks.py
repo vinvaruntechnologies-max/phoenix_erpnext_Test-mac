@@ -15,6 +15,7 @@ fixtures = [
                 [
                     "BOM",
                     "BOM Item",
+                    "BOM Operation",
                     "Item",
                     "Item Group",
                     "Manufacturer",
@@ -77,6 +78,7 @@ fixtures = [
                 [
                     "BOM",
                     "BOM Item",
+                    "BOM Operation",
                     "Cost Sheet",
                     "Item",
                     "Item Group Counter",
@@ -131,7 +133,7 @@ fixtures = [
             [
                 "document_type",
                 "in",
-                ["Purchase Receipt", "Purchase Invoice", "Purchase Order"],
+                ["Purchase Receipt", "Purchase Invoice", "Purchase Order", "Sales order"],
             ]
         ],
     },
@@ -330,6 +332,9 @@ doc_events = {
     "Packing Slip": {
         "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",
         "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_cancel"
+    },
+      "Sales Order": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update"
     }
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"

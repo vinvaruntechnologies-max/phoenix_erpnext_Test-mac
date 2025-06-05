@@ -17,7 +17,6 @@ def get_active_users_by_role(role):
 
 def send_notification(doc, role, subject, message):
     users = get_active_users_by_role(role)
-    print("ids", users)
     for user_id in users:
         #* for email enable the below lines
         # email = frappe.db.get_value("User", user_id, "email")

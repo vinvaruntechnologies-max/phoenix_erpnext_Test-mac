@@ -46,7 +46,8 @@ fixtures = [
                     "Delivery Note Item",
                     "Packing Slip Item",
                     "Packing Slip",
-                    "Company"
+                    "Company",
+                    "Job Card"
                 ],
             ]
         ],
@@ -111,7 +112,8 @@ fixtures = [
                     "Delivery Note Item",
                     "Packing Slip Item",
                     "Packing Slip",
-                    "Company"
+                    "Company",
+                    "Job Card"
                 ],
             ]
         ],

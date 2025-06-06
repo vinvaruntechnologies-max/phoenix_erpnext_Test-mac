@@ -11,7 +11,7 @@ frappe.ui.form.on("Sales Order", {
       filters: [
         ["company", "=", frm.doc.company],
         ["is_group", "=", 0],
-        ["warehouse_name", "like", "finished%"],
+        ["warehouse_type", "=", "Billing"],
       ],
     }));
   },

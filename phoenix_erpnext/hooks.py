@@ -49,6 +49,8 @@ fixtures = [
                     "Company",
                     "Job Card",
                     "Warehouse",
+                    "Material Request",
+                    
                 ],
             ]
         ],
@@ -116,6 +118,7 @@ fixtures = [
                     "Company",
                     "Job Card",
                     "Warehouse",
+                    "Material Request"
                 ],
             ]
         ],

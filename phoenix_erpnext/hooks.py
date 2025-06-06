@@ -50,7 +50,7 @@ fixtures = [
                     "Job Card",
                     "Warehouse",
                     "Material Request",
-                    
+                    "Workstation"
                 ],
             ]
         ],
@@ -119,6 +119,7 @@ fixtures = [
                     "Job Card",
                     "Warehouse",
                     "Material Request"
+                    "Workstation"
                 ],
             ]
         ],
@@ -347,6 +348,12 @@ doc_events = {
     },
     "Sales Order": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update"
+    },
+     "Stock Entry": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series"
+    },
+     "Material Request": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series"
     },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"

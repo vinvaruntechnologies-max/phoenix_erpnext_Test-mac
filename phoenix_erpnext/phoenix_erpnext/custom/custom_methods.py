@@ -76,3 +76,58 @@ def set_qi_naming_series(doc, method=None):
     # Final naming series assignment
     if doc.custom_abbrev:
         doc.naming_series = f".{doc.custom_abbrev}.{suffix}.MM.YY."
+
+
+# stock entry naming series
+def set_se_naming_series(doc, method=None):
+    if doc.company and doc.custom_abbr:
+        abbr = doc.custom_abbr
+    else:
+        abbr = ""
+
+    series_map = {
+        "Material Issue": f".{abbr}.SEMIS.MM.YY.",
+        "Material Receipt": f".{abbr}.SEMRT.MM.YY.",
+        "Material Transfer": f".{abbr}.SEMTF.MM.YY.",
+        "Manufacture": f".{abbr}.SEMFG.MM.YY.",
+        "Repack": f".{abbr}.SERPK.MM.YY.",
+        "Disassemble": f".{abbr}.SEDAS.MM.YY.",
+        "Send to Subcontractor": f".{abbr}.SESSC.MM.YY.",
+        "Material Transfer for Manufacture": f".{abbr}.SEMTM.MM.YY.",
+        "Material Consumption for Manufacture": f".{abbr}.SEMCM.MM.YY.",
+        "Destruction": f".{abbr}.SEDST.MM.YY.",
+    }
+
+    if doc.stock_entry_type in series_map:
+        doc.naming_series = series_map[doc.stock_entry_type]
+    else:
+        frappe.log_error(
+            f"Stock Entry Type '{doc.stock_entry_type}' not mapped",
+            "Naming Series Error",
+        )
+        frappe.throw("Unhandled Stock Entry Type. Please contact support.")
+
+
+# material request naming series
+def set_mr_naming_series(doc, method=None):
+    if doc.company and doc.custom_abbr:
+        abbr = doc.custom_abbr
+    else:
+        abbr = ""
+
+    series_map = {
+        "Purchase": f".{abbr}.MRPRC.MM.YY.",
+        "Material Transfer": f".{abbr}.MRMTR.MM.YY.",
+        "Material Issue": f".{abbr}.MRMIS.MM.YY.",
+        "Manufacture": f".{abbr}.MRMFG.MM.YY.",
+        "Customer Provided": f".{abbr}.MRCPR.MM.YY.",
+    }
+
+    if doc.material_request_type in series_map:
+        doc.naming_series = series_map[doc.material_request_type]
+    else:
+        frappe.log_error(
+            f"Material Request Type '{doc.material_request_type}' not mapped",
+            "Naming Series Error",
+        )
+        frappe.throw("Unhandled Material Request Type. Please contact support.")

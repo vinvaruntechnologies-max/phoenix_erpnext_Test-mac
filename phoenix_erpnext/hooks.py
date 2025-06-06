@@ -47,7 +47,8 @@ fixtures = [
                     "Packing Slip Item",
                     "Packing Slip",
                     "Company",
-                    "Job Card"
+                    "Job Card",
+                    "Warehouse",
                 ],
             ]
         ],
@@ -113,7 +114,8 @@ fixtures = [
                     "Packing Slip Item",
                     "Packing Slip",
                     "Company",
-                    "Job Card"
+                    "Job Card",
+                    "Warehouse",
                 ],
             ]
         ],
@@ -135,7 +137,12 @@ fixtures = [
             [
                 "document_type",
                 "in",
-                ["Purchase Receipt", "Purchase Invoice", "Purchase Order", "Sales order"],
+                [
+                    "Purchase Receipt",
+                    "Purchase Invoice",
+                    "Purchase Order",
+                    "Sales order",
+                ],
             ]
         ],
     },
@@ -153,7 +160,7 @@ fixtures = [
                     "Purchase Receipt Approval V2",  # disabled
                     "Purchase Receipt Approval V3",
                     "Purchase invoice Approval V3",
-                    "SO Approval V1"
+                    "SO Approval V1",
                 ],
             ]
         ],
@@ -229,7 +236,7 @@ doctype_js = {
     "Stock Entry": "phoenix_erpnext/client_scripts/stock_entry.js",
     "Delivery Note": "phoenix_erpnext/client_scripts/delivery_note.js",
     "Sales Invoice": "phoenix_erpnext/client_scripts/sales_invoice.js",
-    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js"
+    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -333,11 +340,11 @@ doc_events = {
     },
     "Packing Slip": {
         "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",
-        "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_cancel"
+        "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_cancel",
     },
-      "Sales Order": {
+    "Sales Order": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update"
-    }
+    },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
     # }

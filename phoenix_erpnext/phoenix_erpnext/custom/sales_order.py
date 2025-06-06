@@ -18,7 +18,7 @@ def get_active_users_by_role(role):
 def send_notification(doc, role, subject, message):
     users = get_active_users_by_role(role)
     for user_id in users:
-        #* for email enable the below lines
+        # * for email enable the below lines
         # email = frappe.db.get_value("User", user_id, "email")
         # Email
         # if email:
@@ -26,17 +26,22 @@ def send_notification(doc, role, subject, message):
         #         recipients=[email], subject=subject, message=message, delayed=False
         #     )
 
-        frappe.get_doc(
-            {
-                "doctype": "Notification Log",
-                "subject": subject,
-                "email_content": message,
-                "type": "Alert",
-                "document_type": doc.doctype,
-                "document_name": doc.name,
-                "for_user": user_id,
-            }
-        ).insert(ignore_permissions=True)
+        # Avoid duplicate system notifications
+        if not frappe.db.exists(
+            "Notification Log",
+            {"subject": subject, "document_name": doc.name, "for_user": user_id},
+        ):
+            frappe.get_doc(
+                {
+                    "doctype": "Notification Log",
+                    "subject": subject,
+                    "email_content": message,
+                    "type": "Alert",
+                    "document_type": doc.doctype,
+                    "document_name": doc.name,
+                    "for_user": user_id,
+                }
+            ).insert(ignore_permissions=True)
 
 
 def on_update(doc, method=None):
@@ -71,6 +76,6 @@ def on_update(doc, method=None):
         role = center_role_map.get(center)
 
     if role:
-        subject = f"Approval Sales Order: {doc.name} with status ({state})"
+        subject = f"Approval: Sales Order {doc.name} - {state}"
         message = f"Hello, Action Needed,<br><b>Sales Order:</b> {doc.name}<br><b>Status:</b> {state}"
         send_notification(doc, role, subject, message)

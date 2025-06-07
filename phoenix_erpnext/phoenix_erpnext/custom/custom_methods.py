@@ -161,3 +161,63 @@ def set_bom_naming_series(doc, method=None):
         if abbr and doc.item:
             naming_series = f".{abbr}.-BOM-.{doc.item}.-.###"
             doc.name = make_autoname(naming_series)
+
+# work order naming
+def set_wo_naming_series(doc, method=None):
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
+        abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
+        if abbr:
+            doc.naming_series = f".{abbr}.-WO-.MM.YY.-.#####"
+
+# job card naming
+def set_jc_naming_series(doc, method=None):
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
+        abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
+        if abbr:
+            doc.naming_series = f".{abbr}.-JOB-.#####"
+
+# pick list naming
+def set_pl_naming_series(doc, method=None):
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
+        abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
+        if abbr:
+            doc.naming_series = f".{abbr}.-PICK-.MM.YY.-.#####"
+
+# production plan naming
+def set_pp_naming_series(doc, method=None):
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
+        abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
+        if abbr:
+            doc.naming_series = f".{abbr}.-PP-.MM.YY.-.#####"

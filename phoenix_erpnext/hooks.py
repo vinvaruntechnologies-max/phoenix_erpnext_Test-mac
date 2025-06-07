@@ -50,7 +50,7 @@ fixtures = [
                     "Job Card",
                     "Warehouse",
                     "Material Request",
-                    "Workstation"
+                    "Workstation",
                 ],
             ]
         ],
@@ -118,8 +118,7 @@ fixtures = [
                     "Company",
                     "Job Card",
                     "Warehouse",
-                    "Material Request"
-                    "Workstation"
+                    "Material RequestWorkstation",
                 ],
             ]
         ],
@@ -342,7 +341,8 @@ doc_events = {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
     },
     "Work Order": {
-        "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item"
+        "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item",
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_wo_naming_series",
     },
     "Packing Slip": {
         "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",
@@ -351,14 +351,23 @@ doc_events = {
     "Sales Order": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update"
     },
-     "Stock Entry": {
+    "Stock Entry": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series"
     },
-     "Material Request": {
+    "Material Request": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series"
     },
-     "BOM": {
+    "BOM": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
+    },
+    "Job Card": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_jc_naming_series"
+    },
+    "Pick List": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pl_naming_series"
+    },
+    "Production Plan": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series"
     },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"

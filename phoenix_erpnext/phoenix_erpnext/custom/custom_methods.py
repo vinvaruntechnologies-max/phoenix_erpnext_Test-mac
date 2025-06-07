@@ -81,10 +81,16 @@ def set_qi_naming_series(doc, method=None):
 
 # stock entry naming series
 def set_se_naming_series(doc, method=None):
-    if doc.company and doc.custom_abbr:
-        abbr = doc.custom_abbr
-    else:
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
         abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
 
     series_map = {
         "Material Issue": f".{abbr}.SEMIS.MM.YY.",
@@ -111,10 +117,16 @@ def set_se_naming_series(doc, method=None):
 
 # material request naming series
 def set_mr_naming_series(doc, method=None):
-    if doc.company and doc.custom_abbr:
-        abbr = doc.custom_abbr
-    else:
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
         abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
 
     series_map = {
         "Purchase": f".{abbr}.MRPRC.MM.YY.",
@@ -147,5 +159,5 @@ def set_bom_naming_series(doc, method=None):
         if reference_doc:
             abbr = reference_doc.get("abbr")
         if abbr and doc.item:
-            naming_series = f".{abbr}.-BOM-.{doc.item}.-.###" 
+            naming_series = f".{abbr}.-BOM-.{doc.item}.-.###"
             doc.name = make_autoname(naming_series)

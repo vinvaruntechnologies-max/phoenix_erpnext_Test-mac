@@ -357,6 +357,9 @@ doc_events = {
      "Material Request": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series"
     },
+     "BOM": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
+    },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
     # }

@@ -1,6 +1,7 @@
 from erpnext.controllers.taxes_and_totals import calculate_taxes_and_totals
 import frappe
 from erpnext.controllers.accounts_controller import get_taxes_and_charges
+from frappe.model.naming import make_autoname
 
 
 def purchase_order_set_taxes_and_totals(doc, events):
@@ -131,3 +132,20 @@ def set_mr_naming_series(doc, method=None):
             "Naming Series Error",
         )
         frappe.throw("Unhandled Material Request Type. Please contact support.")
+
+
+# bom naming
+def set_bom_naming_series(doc, method=None):
+    if doc.company:
+        reference_doc = frappe.db.get_value(
+            "Company",
+            doc.company,
+            ["abbr"],
+            as_dict=True,
+        )
+        abbr = ""
+        if reference_doc:
+            abbr = reference_doc.get("abbr")
+        if abbr and doc.item:
+            naming_series = f".{abbr}.-BOM-.{doc.item}.-.###" 
+            doc.name = make_autoname(naming_series)

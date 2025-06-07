@@ -8,10 +8,10 @@ frappe.ui.form.on("Delivery Note", {
       ],
     }));
   },
-  custom_port_country: function (frm) {
-    frm.set_value("custom_port_of_discharge", null); // Reset selection
-    set_port_filter(frm);
-  },
+  // custom_port_country: function (frm) {
+  //   frm.set_value("custom_port_of_discharge", null); // Reset selection
+  //   set_port_filter(frm);
+  // },
 
   custom_port_type: function (frm) {
     frm.set_value("custom_port_of_discharge", null); // Reset selection
@@ -27,9 +27,9 @@ function set_port_filter(frm) {
   frm.set_query("custom_port_of_discharge", () => {
     let filters = {};
 
-    if (frm.doc.custom_port_country) {
-      filters["country"] = frm.doc.custom_port_country;
-    }
+    // if (frm.doc.custom_port_country) {
+    //   filters["country"] = frm.doc.custom_port_country;
+    // }
 
     if (frm.doc.custom_port_type === "Seaport") {
       filters["seaport"] = 1;

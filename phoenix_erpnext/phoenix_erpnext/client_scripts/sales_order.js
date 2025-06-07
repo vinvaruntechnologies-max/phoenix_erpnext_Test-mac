@@ -19,6 +19,7 @@ frappe.ui.form.on("Sales Order", {
   //* create utils for all sales transactions for item table to have only FG in refresh event type script
   cost_center: async function (frm) {
     await load_taxes(frm);
+    apply_cost_center_to_items(frm);
   },
   company: async function (frm) {
     frm.set_value("cost_center", "");
@@ -243,6 +244,7 @@ frappe.ui.form.on("Sales Order Item", {
         fetch_mrp_for_row(frm, row);
       }
     }, 300); // Initial 300ms wait
+    apply_cost_center_to_items(frm);
   },
   // !observe how rate changes and enable below
   // customer: function(frm) {
@@ -284,4 +286,13 @@ function refresh_all_mrp(frm) {
   frm.doc.items.forEach((row) => {
     fetch_mrp_for_row(frm, row);
   });
+}
+
+function apply_cost_center_to_items(frm) {
+  if (!frm.doc.cost_center) return;
+
+  (frm.doc.items || []).forEach((item) => {
+    item.cost_center = frm.doc.cost_center;
+  });
+  frm.refresh_field("items");
 }

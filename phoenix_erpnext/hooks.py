@@ -241,6 +241,8 @@ doctype_js = {
     "Delivery Note": "phoenix_erpnext/client_scripts/delivery_note.js",
     "Sales Invoice": "phoenix_erpnext/client_scripts/sales_invoice.js",
     "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
+    "BOM": "phoenix_erpnext/client_scripts/bom.js",
+    "Job Card": "phoenix_erpnext/client_scripts/job_card.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

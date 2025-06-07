@@ -22,7 +22,7 @@ frappe.ui.form.on("Work Order", {
     }));
 
     frm.set_query("custom_cost_center", () => ({
-      filters: common_filter
+      filters: common_filter,
     }));
 
     frm.set_query("custom_batch_no", () => ({
@@ -30,5 +30,15 @@ frappe.ui.form.on("Work Order", {
         item: frm.doc.production_item,
       },
     }));
-  },  
+
+    frm.fields_dict["operations"].grid.get_field("workstation").get_query =
+      function (doc, cdt, cdn) {
+        let row = locals[cdt][cdn];
+        return {
+          filters: {
+            custom_company: doc.company,
+          },
+        };
+      };
+  },
 });

@@ -1,4 +1,5 @@
 import frappe
+import json
 
 
 def get_users_by_role(role):
@@ -26,7 +27,9 @@ def send_notification(doc, role, subject, message):
         # Email
         if email:
             frappe.sendmail(
-                recipients=[email], subject=subject, message=message,
+                recipients=[email],
+                subject=subject,
+                message=message,
             )
         # Avoid duplicate system notifications
         if not frappe.db.exists(
@@ -46,9 +49,26 @@ def send_notification(doc, role, subject, message):
             ).insert(ignore_permissions=True)
 
 
+def before_insert(doc, method=None):
+    if doc.amended_from:
+        doc.custom_notified_statuses = json.dumps(["Pending", "Received"])
+
+
 def on_change(doc, method=None):
     if doc.material_request_type != "Purchase":
         return  # Only trigger for Purchase type
+
+    # Load notified statuses from custom field
+    notified_statuses = []
+    if doc.custom_notified_statuses:
+        try:
+            notified_statuses = json.loads(doc.custom_notified_statuses)
+        except Exception:
+            pass  # Ignore malformed JSON
+
+    current_status = doc.status
+    if current_status not in notified_statuses:
+        return  # Status already notified
 
     material_request_link = frappe.utils.get_url_to_form("Material Request", doc.name)
     if doc.docstatus == 1 and doc.status == "Pending":
@@ -112,3 +132,12 @@ def on_change(doc, method=None):
                         )
                         send_notification(doc, prod_role, prod_subject, prod_message)
                 break  # Notify only once for first valid sales order
+
+    # After sending notifications
+    if current_status in notified_statuses:
+        notified_statuses.remove(current_status)
+        doc.db_set(
+            "custom_notified_statuses",
+            json.dumps(notified_statuses),
+            update_modified=False,
+        )

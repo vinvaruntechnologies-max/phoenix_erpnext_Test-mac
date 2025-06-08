@@ -353,7 +353,8 @@ doc_events = {
         "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_cancel",
     },
     "Sales Order": {
-        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update"
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.before_insert"
     },
     "Stock Entry": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series",
@@ -362,7 +363,8 @@ doc_events = {
     },
     "Material Request": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series",
-        "on_change": "phoenix_erpnext.phoenix_erpnext.custom.material_request.on_change"
+        "on_change": "phoenix_erpnext.phoenix_erpnext.custom.material_request.on_change",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.material_request.before_insert"
     },
     "BOM": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"

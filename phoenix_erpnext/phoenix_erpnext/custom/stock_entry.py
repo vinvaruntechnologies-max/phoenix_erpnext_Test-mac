@@ -48,11 +48,13 @@ def send_notification(doc, role, subject, message):
                 }
             ).insert(ignore_permissions=True)
 
+
 def before_insert(doc, method=None):
     if doc.amended_from:
         doc.custom_notified_statuses = json.dumps(
             ["Pending Quality Review", "Pending QA Review", "Approved"]
         )
+
 
 def on_update(doc, method=None):
     if doc.stock_entry_type != "Manufacture":

@@ -1,4 +1,6 @@
 import frappe
+import json
+
 
 def get_users_by_role(role):
     return frappe.get_all(
@@ -25,7 +27,9 @@ def send_notification(doc, role, subject, message):
         # Email
         if email:
             frappe.sendmail(
-                recipients=[email], subject=subject, message=message,
+                recipients=[email],
+                subject=subject,
+                message=message,
             )
 
         # Avoid duplicate system notifications
@@ -46,7 +50,32 @@ def send_notification(doc, role, subject, message):
             ).insert(ignore_permissions=True)
 
 
+def before_insert(doc, method=None):
+    if doc.amended_from:
+        doc.custom_notified_statuses = json.dumps(
+            [
+                "Pending Purchase Review",
+                "Pending Dir. Review",
+                "Pending Production Review",
+                "Pending QA Review",
+                "Pending Stores Review",
+            ]
+        )
+
+
 def on_update(doc, method=None):
+    # Load notified statuses from custom field
+    notified_statuses = []
+    if doc.custom_notified_statuses:
+        try:
+            notified_statuses = json.loads(doc.custom_notified_statuses)
+        except Exception:
+            pass  # Ignore malformed JSON
+
+    current_status = doc.workflow_state
+    if current_status not in notified_statuses:
+        return  # Status already notified
+
     role_map = {
         "Pending Purchase Review": "Purchase Approver",
         "Pending Dir. Review": "Final Approver",
@@ -81,8 +110,17 @@ def on_update(doc, method=None):
         subject = f"Approval [Action]: Sales Order {doc.name} - {state}"
         message = (
             f"Hello,<br>"
-            f"Approval Action Needed<br>"
-            f"<b>Linked Sales Order:</b> <a href='{sales_order_link}' target='_blank'>{doc.name}</a>"
+            f"Approval Action Needed for the Sales Order<br>"
+            f"<b>Linked Sales Order:</b> <a href='{sales_order_link}' target='_blank'>{doc.name}</a><br>"
             f"<b>Status:</b> {state}<br>"
         )
         send_notification(doc, role, subject, message)
+
+    # After sending notifications
+    if current_status in notified_statuses:
+        notified_statuses.remove(current_status)
+        doc.db_set(
+            "custom_notified_statuses",
+            json.dumps(notified_statuses),
+            update_modified=False,
+        )

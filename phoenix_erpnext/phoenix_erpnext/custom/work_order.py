@@ -75,8 +75,13 @@ def on_change(doc, method=None):
         except Exception:
             pass  # Ignore malformed JSON
 
+    if doc.amended_from and doc.docstatus == 0:
+        doc.custom_notified_statuses = json.dumps(
+            ["Not Started", "In Process"]
+        )
+
     current_status = doc.status
-    if current_status in notified_statuses:
+    if current_status not in notified_statuses:
         return  # Status already notified
 
     # Notify QA, prod, stores users based on cost center of Work Order
@@ -159,7 +164,7 @@ def on_change(doc, method=None):
                 prod_subject = f"Production [Action]: Required Materials are received for production for the Work Order {doc.name}"
                 prod_message = (
                     f"Hello Production Team,<br>"
-                    f"Required materials have been received for production, Kindly proceeed with batch production by executing the generated Job cards<br>"
+                    f"Required materials have been received for production, Kindly proceeed with batch production by executing the generated Job cards linked to the Work Order<br>"
                     f"<b>Work Order:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
                     f"<b>Status:</b> {doc.status}<br>"
                     f"<b>Item To Mfg.:</b> {doc.production_item}: {doc.item_name}<br>"
@@ -169,28 +174,11 @@ def on_change(doc, method=None):
                 )
                 send_notification(doc, prod_role, prod_subject, prod_message)
 
-    if doc.docstatus == 1 and doc.status == "Completed":
-        if cost_center:
-            # Notify QA
-            qa_role = qa_role_map.get(cost_center)
-            if qa_role:
-                stores_subject = f"QA [Info]: Batch execution completed by the production team for the Work Order {doc.name}"
-                stores_message = (
-                    f"Hello QA Team,<br>"
-                    f"All the Job cards for the batch & Work Order is completed by production and sent for QC COA, Kindly verify if everything looks good.<br>"
-                    f"<b>Work Order:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
-                    f"<b>Status:</b> {doc.status}<br>"
-                    f"<b>Item To Mfg.:</b> {doc.production_item}: {doc.item_name}<br>"
-                    f"<b>Batch:</b> {doc.custom_batch_no}<br>"
-                    f"<b>Linked Sales Order:</b> <a href='{sales_order_link}' target='_blank'>{doc.sales_order}</a><br>"
-                    f"<b>Type:</b> {doc.custom_domestic__export_order}<br>"
-                )
-                send_notification(doc, qa_role, stores_subject, stores_message)
-
     # After sending notifications
-    notified_statuses.append(current_status)
-    doc.db_set(
-        "custom_notified_statuses",
-        json.dumps(notified_statuses),
-        update_modified=False,
-    )
+    if current_status in notified_statuses:
+        notified_statuses.remove(current_status)
+        doc.db_set(
+            "custom_notified_statuses",
+            json.dumps(notified_statuses),
+            update_modified=False,
+        )

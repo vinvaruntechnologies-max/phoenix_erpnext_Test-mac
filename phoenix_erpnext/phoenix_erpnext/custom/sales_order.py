@@ -25,7 +25,7 @@ def send_notification(doc, role, subject, message):
         # Email
         if email:
             frappe.sendmail(
-                recipients=[email], subject=subject, message=message, delayed=False
+                recipients=[email], subject=subject, message=message,
             )
 
         # Avoid duplicate system notifications

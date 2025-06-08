@@ -124,6 +124,7 @@ def on_change(doc, method=None):
             if prod_role:
                 prod_subject = f"Production [Info]: Work Order {doc.name} Submitted for the SO {doc.sales_order}"
                 prod_message = (
+                    f"Hello Production Team,<br>"
                     f"Work Order has been submitted by the QA team, Kindly verify the same and prepare the production activities<br>"
                     f"<b>Work Order:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
                     f"<b>Status:</b> {doc.status}<br>"
@@ -141,6 +142,7 @@ def on_change(doc, method=None):
             if qa_role:
                 stores_subject = f"QA [Info]: Required Materials are received for production for the Work Order {doc.name}"
                 stores_message = (
+                    f"Hello QA Team,<br>"
                     f"Required materials have been received for production, Kindly verify if everything looks good.<br>"
                     f"<b>Work Order:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
                     f"<b>Status:</b> {doc.status}<br>"
@@ -156,6 +158,7 @@ def on_change(doc, method=None):
             if prod_role:
                 prod_subject = f"Production [Action]: Required Materials are received for production for the Work Order {doc.name}"
                 prod_message = (
+                    f"Hello Production Team,<br>"
                     f"Required materials have been received for production, Kindly proceeed with batch production by executing the generated Job cards<br>"
                     f"<b>Work Order:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
                     f"<b>Status:</b> {doc.status}<br>"
@@ -173,6 +176,7 @@ def on_change(doc, method=None):
             if qa_role:
                 stores_subject = f"QA [Info]: Batch execution completed by the production team for the Work Order {doc.name}"
                 stores_message = (
+                    f"Hello QA Team,<br>"
                     f"All the Job cards for the batch & Work Order is completed by production and sent for QC COA, Kindly verify if everything looks good.<br>"
                     f"<b>Work Order:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
                     f"<b>Status:</b> {doc.status}<br>"

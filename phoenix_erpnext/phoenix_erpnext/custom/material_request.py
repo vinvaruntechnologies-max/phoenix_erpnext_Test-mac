@@ -53,7 +53,7 @@ def on_change(doc, method=None):
     material_request_link = frappe.utils.get_url_to_form("Material Request", doc.name)
     if doc.docstatus == 1 and doc.status == "Pending":
         # Notify Purchase Users on submission
-        subject = f"Purchase Action: Material Request {doc.name} Submitted"
+        subject = f"Purchase [Action]: Material Request {doc.name} Submitted"
         message = (
             f"Hello Purchase Team,<br>"
             f"please process the Material Request and kindly procure the items requested.<br>"
@@ -64,7 +64,7 @@ def on_change(doc, method=None):
         send_notification(doc, "Purchase Approver", subject, message)
 
     elif doc.docstatus == 1 and doc.status == "Received":
-        # Notify QA users based on cost center of Sales Order
+        # Notify QA users based on cost center of Material Request
         qa_role_map = {
             "Puducherry - PBPL": "QA Approver Puducherry - PBPL",
             "Assam - PBPL": "QA Approver Assam - PBPL",
@@ -88,7 +88,7 @@ def on_change(doc, method=None):
                     )
                     qa_role = qa_role_map.get(cost_center)
                     if qa_role:
-                        subject = f"QA Action: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        subject = f"QA [Action]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         message = (
                             f"Hello QA Team,<br>"
                             f"Materials have been procured. Proceed to create Work order/s from the SO,<br>"
@@ -101,7 +101,7 @@ def on_change(doc, method=None):
                     # Notify Production Approver
                     prod_role = production_role_map.get(cost_center)
                     if prod_role:
-                        prod_subject = f"Production Info: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        prod_subject = f"Production [Info]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         prod_message = (
                             f"Hello Production Team,<br>"
                             f"Materials have been procured. You may get ready with Production activities & planning.<br>"

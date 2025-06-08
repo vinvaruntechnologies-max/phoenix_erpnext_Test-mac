@@ -344,6 +344,7 @@ doc_events = {
     "Work Order": {
         "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item",
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_wo_naming_series",
+        "on_change": "phoenix_erpnext.phoenix_erpnext.custom.work_order.on_change"
     },
     "Packing Slip": {
         "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",

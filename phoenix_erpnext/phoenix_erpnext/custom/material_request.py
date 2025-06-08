@@ -1,5 +1,6 @@
 import frappe
 
+
 def get_users_by_role(role):
     return frappe.get_all(
         "Has Role", filters={"role": role}, fields=["parent as user"], distinct=True
@@ -54,7 +55,7 @@ def on_change(doc, method=None):
         # Notify Purchase Users on submission
         subject = f"Purchase Action: Material Request {doc.name} Submitted"
         message = (
-            f"Hello,<br>"
+            f"Hello Purchase Team,<br>"
             f"please process the Material Request and kindly procure the items requested.<br>"
             f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
             f"<b>Title:</b> {doc.title}<br>"
@@ -64,10 +65,16 @@ def on_change(doc, method=None):
 
     elif doc.docstatus == 1 and doc.status == "Received":
         # Notify QA users based on cost center of Sales Order
-        role_map = {
+        qa_role_map = {
             "Puducherry - PBPL": "QA Approver Puducherry - PBPL",
             "Assam - PBPL": "QA Approver Assam - PBPL",
             "Assam - PL": "QA Approver Assam - PL",
+        }
+
+        production_role_map = {
+            "Puducherry - PBPL": "Production Approver Puducherry - PBPL",
+            "Assam - PBPL": "Production Approver Assam - PBPL",
+            "Assam - PL": "Production Approver Assam - PL",
         }
 
         for item in doc.items:
@@ -76,19 +83,32 @@ def on_change(doc, method=None):
                     "Sales Order", item.sales_order, "cost_center"
                 )
                 if cost_center:
-                    role = role_map.get(cost_center)
-                    if role:
-                        sales_order_link = frappe.utils.get_url_to_form(
-                            "Sales Order", item.sales_order
-                        )
-                        subject = f"QA Action: Material Request {doc.name} Received"
+                    sales_order_link = frappe.utils.get_url_to_form(
+                        "Sales Order", item.sales_order
+                    )
+                    qa_role = qa_role_map.get(cost_center)
+                    if qa_role:
+                        subject = f"QA Action: Material Request {doc.name} Received for the SO {item.sales_order}"
                         message = (
-                            f"Hello,<br>"
-                            f"Materials have been procured. Ready to create Work order/s from the SO,<br>"
+                            f"Hello QA Team,<br>"
+                            f"Materials have been procured. Proceed to create Work order/s from the SO,<br>"
                             f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
                             f"<b>Title:</b> {doc.title}<br>"
                             f"<b>Status:</b> Received<br>"
                             f"<b>Linked Sales Order:</b> <a href='{sales_order_link}' target='_blank'>{item.sales_order}</a>"
                         )
-                        send_notification(doc, role, subject, message)
+                        send_notification(doc, qa_role, subject, message)
+                    # Notify Production Approver
+                    prod_role = production_role_map.get(cost_center)
+                    if prod_role:
+                        prod_subject = f"Production Info: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        prod_message = (
+                            f"Hello Production Team,<br>"
+                            f"Materials have been procured. You may get ready with Production activities & planning.<br>"
+                            f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
+                            f"<b>Title:</b> {doc.title}<br>"
+                            f"<b>Status:</b> Received<br>"
+                            f"<b>Linked Sales Order:</b> <a href='{sales_order_link}' target='_blank'>{item.sales_order}</a>"
+                        )
+                        send_notification(doc, prod_role, prod_subject, prod_message)
                 break  # Notify only once for first valid sales order

@@ -65,6 +65,11 @@ def send_notification(doc, role, subject, message):
                 }
             ).insert(ignore_permissions=True)
 
+def before_insert(doc, method=None):
+    if doc.amended_from:
+        doc.custom_notified_statuses = json.dumps(
+            ["Not Started", "In Process"]
+        )
 
 def on_change(doc, method=None):
     # Load notified statuses from custom field
@@ -74,11 +79,6 @@ def on_change(doc, method=None):
             notified_statuses = json.loads(doc.custom_notified_statuses)
         except Exception:
             pass  # Ignore malformed JSON
-
-    if doc.amended_from and doc.docstatus == 0:
-        doc.custom_notified_statuses = json.dumps(
-            ["Not Started", "In Process"]
-        )
 
     current_status = doc.status
     if current_status not in notified_statuses:

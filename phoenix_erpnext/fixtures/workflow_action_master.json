@@ -75,5 +75,26 @@
   "modified": "2025-05-25 11:54:25.203667",
   "name": "Stores Review",
   "workflow_action_name": "Stores Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-09 14:01:16.166724",
+  "name": "Generate",
+  "workflow_action_name": "Generate"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-09 14:21:47.303753",
+  "name": "Generated",
+  "workflow_action_name": "Generated"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-09 14:22:19.633972",
+  "name": "Complete",
+  "workflow_action_name": "Complete"
  }
 ]

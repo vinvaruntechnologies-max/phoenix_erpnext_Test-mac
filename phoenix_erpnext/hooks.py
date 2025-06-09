@@ -165,7 +165,8 @@ fixtures = [
                     "Purchase Receipt Approval V3",
                     "Purchase invoice Approval V3",
                     "SO Approval V1",
-                    "Stock Entry V1"
+                    "Stock Entry V1",
+                    "Preshipment Workflow V1"
                 ],
             ]
         ],

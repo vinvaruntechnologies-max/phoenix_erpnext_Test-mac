@@ -190,6 +190,7 @@ fixtures = [
         "doctype": "Role",
     },
     {"doctype": "Address Template"},
+    {"doctype": "Stock Entry Type"}
     # {"doctype": "Item Group"}
 ]
 
@@ -377,6 +378,10 @@ doc_events = {
     },
     "Production Plan": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series"
+    },
+     "Delivery Note": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.before_insert"
     },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"

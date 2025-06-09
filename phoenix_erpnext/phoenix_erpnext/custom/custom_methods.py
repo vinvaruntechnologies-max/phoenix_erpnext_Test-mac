@@ -103,6 +103,8 @@ def set_se_naming_series(doc, method=None):
         "Material Transfer for Manufacture": f".{abbr}.SEMTM.MM.YY.",
         "Material Consumption for Manufacture": f".{abbr}.SEMCM.MM.YY.",
         "Destruction": f".{abbr}.SEDST.MM.YY.",
+        "Preshipment Batch Creation": f".{abbr}.SEPSC.MM.YY.",
+        "Preshipment Batch Deletion": f".{abbr}.SEPSD.MM.YY.",
     }
 
     if doc.stock_entry_type in series_map:

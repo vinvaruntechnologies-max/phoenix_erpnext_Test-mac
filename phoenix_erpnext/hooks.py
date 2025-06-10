@@ -368,6 +368,10 @@ doc_events = {
         "on_change": "phoenix_erpnext.phoenix_erpnext.custom.material_request.on_change",
         "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.material_request.before_insert"
     },
+     "Sales Invoice": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.before_insert"
+    },
     "BOM": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
     },

@@ -76,9 +76,17 @@ def on_update(doc, method=None):
         frappe.throw(
             "Cost Center is mandatory to send notifications in stock entry. Please set the Cost Center before proceeding, else contact support"
         )
-
-    stock_entry_link = frappe.utils.get_url_to_form("Stock Entry", doc.name)
-    cost_center = doc.custom_cost_center
+    # Get Sales Order from Work Order (if available)
+    sales_order = None
+    if doc.work_order:
+        sales_order = frappe.db.get_value("Work Order", doc.work_order, "sales_order")
+        sales_order_link = (
+            frappe.utils.get_url_to_form("Sales Order", sales_order)
+            if sales_order
+            else None
+        )
+        stock_entry_link = frappe.utils.get_url_to_form("Stock Entry", doc.name)
+        cost_center = doc.custom_cost_center
 
     fg_item_code = None
     fg_item_name = None
@@ -126,6 +134,7 @@ def on_update(doc, method=None):
                 f"<b>Status:</b> {doc.workflow_state}<br>"
                 f"<b>Item:</b> {fg_item_code}: {fg_item_name}<br>"
                 f"<b>Batch:</b> {doc.custom_batch_no}<br>"
+                f"<b>Sales Order URL:</b> <a href='{sales_order_link}' target='_blank'>{sales_order}</a><br>"
             )
             send_notification(doc, qc_role, qc_subject, qc_message)
 
@@ -142,6 +151,7 @@ def on_update(doc, method=None):
                 f"<b>Item:</b> {fg_item_code}: {fg_item_name}<br>"
                 f"<b>Batch:</b> {doc.custom_batch_no}<br>"
                 f"<b>Transfer to FG Warehouse:</b> {fg_warehouse}<br>"
+                f"<b>Sales Order URL:</b> <a href='{sales_order_link}' target='_blank'>{sales_order}</a><br>"
             )
             send_notification(doc, qa_role, qa_subject, qa_message)
 
@@ -158,6 +168,7 @@ def on_update(doc, method=None):
                 f"<b>Item:</b> {fg_item_code}: {fg_item_name}<br>"
                 f"<b>Batch:</b> {doc.custom_batch_no}<br>"
                 f"<b>Transferred to FG Warehouse:</b> {fg_warehouse}<br>"
+                f"<b>Sales Order URL:</b> <a href='{sales_order_link}' target='_blank'>{sales_order}</a><br>"
             )
             send_notification(doc, stores_role, stores_subject, stores_message)
 

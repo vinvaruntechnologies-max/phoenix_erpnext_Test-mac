@@ -4,7 +4,7 @@ from phoenix_erpnext.phoenix_erpnext.custom.helper import (
     handle_preshipment_batch_creation,
     handle_preshipment_batch_deletion,
 )
-
+#* not in use anymore as preshipment batch field alone is enough to generate print format
 def validate(doc, method=None):
     if doc.custom_is_preshipment and doc.workflow_state in [
         "Draft",

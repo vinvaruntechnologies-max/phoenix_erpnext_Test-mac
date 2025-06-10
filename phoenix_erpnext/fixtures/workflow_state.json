@@ -48,15 +48,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-03-15 19:54:15.108669",
-  "name": "Pending Quality Review",
-  "style": "Info",
-  "workflow_state_name": "Pending Quality Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-04-20 12:23:19.127990",
   "name": "Pending Accounts Review",
   "style": "",
@@ -88,6 +79,15 @@
   "name": "Pending QA Review",
   "style": "Danger",
   "workflow_state_name": "Pending QA Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-15 19:54:15.108669",
+  "name": "Pending Quality Review",
+  "style": "Info",
+  "workflow_state_name": "Pending Quality Review"
  },
  {
   "docstatus": 0,

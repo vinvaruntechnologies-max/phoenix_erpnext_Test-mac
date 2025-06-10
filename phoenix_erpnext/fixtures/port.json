@@ -226871,20 +226871,6 @@
  },
  {
   "airport": 0,
-  "country": "Guatemala",
-  "country_code": "GT",
-  "docstatus": 0,
-  "doctype": "Port",
-  "function": "1-------",
-  "modified": "2025-05-15 12:21:42.387283",
-  "name": "5ffi2qv0la",
-  "port_code": "STC",
-  "port_name": "Puerto Santo Tomas de Castilla",
-  "seaport": 1,
-  "status": "AI"
- },
- {
-  "airport": 0,
   "country": "Paraguay",
   "country_code": "PY",
   "docstatus": 0,
@@ -319338,5 +319324,19 @@
   "port_name": "El Carmen",
   "seaport": 1,
   "status": "RL"
+ },
+ {
+  "airport": 0,
+  "country": "Guatemala",
+  "country_code": "GT",
+  "docstatus": 0,
+  "doctype": "Port",
+  "function": "1-------",
+  "modified": "2025-05-15 12:21:42.387283",
+  "name": "5ffi2qv0la",
+  "port_code": "STC",
+  "port_name": "Puerto Santo Tomas de Castilla",
+  "seaport": 1,
+  "status": "AI"
  }
 ]

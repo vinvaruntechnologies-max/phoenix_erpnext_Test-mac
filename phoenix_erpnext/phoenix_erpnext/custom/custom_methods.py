@@ -164,6 +164,7 @@ def set_bom_naming_series(doc, method=None):
             naming_series = f".{abbr}.-BOM-.{doc.item}.-.###"
             doc.name = make_autoname(naming_series)
 
+
 # work order naming
 def set_wo_naming_series(doc, method=None):
     if doc.company:
@@ -178,6 +179,7 @@ def set_wo_naming_series(doc, method=None):
             abbr = reference_doc.get("abbr")
         if abbr:
             doc.naming_series = f".{abbr}.-WO-.MM.YY.-.#####"
+
 
 # job card naming
 def set_jc_naming_series(doc, method=None):
@@ -194,6 +196,7 @@ def set_jc_naming_series(doc, method=None):
         if abbr:
             doc.naming_series = f".{abbr}.-JOB-.#####"
 
+
 # pick list naming
 def set_pl_naming_series(doc, method=None):
     if doc.company:
@@ -209,6 +212,7 @@ def set_pl_naming_series(doc, method=None):
         if abbr:
             doc.naming_series = f".{abbr}.-PICK-.MM.YY.-.#####"
 
+
 # production plan naming
 def set_pp_naming_series(doc, method=None):
     if doc.company:
@@ -223,3 +227,55 @@ def set_pp_naming_series(doc, method=None):
             abbr = reference_doc.get("abbr")
         if abbr:
             doc.naming_series = f".{abbr}.-PP-.MM.YY.-.#####"
+
+
+# sales invoice naming
+def set_si_naming_series(doc, method=None):
+    def get_abbr(company):
+        return frappe.db.get_value("Company", company, "abbr")
+
+    def get_warehouse_code(warehouse):
+        return frappe.db.get_value("Warehouse", warehouse, "custom_warehouse_code")
+
+    abbr = get_abbr(doc.company) if doc.company else ""
+    wh_code = get_warehouse_code(doc.set_warehouse) if doc.set_warehouse else ""
+
+    # Helper to format the naming series
+    def format_series(prefix, code):
+        return f".{code}.{prefix}.MM.YY.#####"
+
+    # Determine naming series based on conditions
+    if doc.is_return:
+        if abbr:
+            doc.naming_series = format_series("SCN", abbr)  # Credit Note
+    elif doc.is_debit_note:
+        if abbr:
+            doc.naming_series = format_series("SDN", abbr)  # Debit Note
+    elif wh_code:
+        export_type = doc.get("custom_domestic_or_export", "").strip()
+        if export_type == "Domestic":
+            doc.naming_series = format_series("SD", wh_code)
+        elif export_type == "Export":
+            doc.naming_series = format_series("SE", wh_code)
+        else:
+            doc.naming_series = format_series("SI", wh_code)
+
+
+# Delivery Note / Preshipment invoice naming
+def set_dn_naming_series(doc, method=None):
+    def get_warehouse_code(warehouse):
+        return frappe.db.get_value("Warehouse", warehouse, "custom_warehouse_code")
+
+    wh_code = get_warehouse_code(doc.set_warehouse) if doc.set_warehouse else ""
+
+    # Helper to format the naming series
+    def format_series(prefix, code):
+        return f".{code}.{prefix}.MM.YY.#####"
+
+    # Determine naming series based on conditions
+    if doc.is_return:
+        if wh_code:
+            doc.naming_series = format_series("RET", wh_code)  # Return
+    else:
+        if wh_code:
+            doc.naming_series = format_series("PRE", wh_code)  # Preshipment / DN naming

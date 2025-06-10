@@ -380,6 +380,12 @@ doc_events = {
     "Production Plan": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series"
     },
+    "Sales Invoice": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_si_naming_series"
+    },
+    "Delivery Note": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_dn_naming_series"
+    },
     #  "Delivery Note": {
     #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
     #     "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.before_insert",

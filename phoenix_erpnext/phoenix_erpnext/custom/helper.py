@@ -37,11 +37,10 @@ def handle_preshipment_batch_creation(doc):
 def handle_preshipment_batch_deletion(doc):
     """Delete previously created Preshipment Batch (discard logic)"""
     for item in doc.items:
-        batch = item.get("batch_no")
+        batch = item.get("custom_preshipment_batch_no")
         if not batch:
             continue  # Nothing to delete
         item.db_set("batch_no", None)    
-
         se = frappe.get_doc({
             "doctype": "Stock Entry",
             "stock_entry_type": "Preshipment Batch Deletion",

@@ -120,18 +120,18 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-03-16 09:50:26.027703",
-  "name": "Draft",
+  "modified": "2025-06-09 13:58:34.755446",
+  "name": "Preshipment Generated",
   "style": "Danger",
-  "workflow_state_name": "Draft"
+  "workflow_state_name": "Preshipment Generated"
  },
  {
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-06-09 13:58:34.755446",
-  "name": "Preshipment Generated",
+  "modified": "2025-03-16 09:50:26.027703",
+  "name": "Draft",
   "style": "Danger",
-  "workflow_state_name": "Preshipment Generated"
+  "workflow_state_name": "Draft"
  }
 ]

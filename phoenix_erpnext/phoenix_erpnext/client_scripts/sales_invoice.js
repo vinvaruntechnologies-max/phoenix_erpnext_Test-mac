@@ -32,7 +32,9 @@ function set_port_filter(frm) {
     // if (frm.doc.custom_port_country) {
     //   filters["country"] = frm.doc.custom_port_country;
     // }
-
+     if (frm.doc.custom_destination_country) {
+      filters["country"] = frm.doc.custom_destination_country;
+    }
     if (frm.doc.custom_port_type === "Seaport") {
       filters["seaport"] = 1;
     } else if (frm.doc.custom_port_type === "Airport") {

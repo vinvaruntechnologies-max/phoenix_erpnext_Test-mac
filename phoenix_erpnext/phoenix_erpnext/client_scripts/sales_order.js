@@ -14,6 +14,16 @@ frappe.ui.form.on("Sales Order", {
         ["warehouse_type", "=", "Billing"],
       ],
     }));
+
+    // Always hide by default
+    frm.set_df_property("custom_update_mrp", "hidden", 1);
+    // Show only for specific roles
+    if (
+      frappe.user.has_role("Purchase Approver") ||
+      frappe.user.has_role("Final Approver")
+    ) {
+      frm.set_df_property("custom_update_mrp", "hidden", 0);
+    }
   },
   //* can put the common logic similar to india compliance app and reuse in diff sales transactions for tax recalc if needed
   //* create utils for all sales transactions for item table to have only FG in refresh event type script
@@ -63,6 +73,19 @@ frappe.ui.form.on("Sales Order", {
   //* https://docs.frappe.io/framework/user/en/api/utils#frappesendmail
   custom_update_mrp: function (frm) {
     refresh_all_mrp(frm);
+
+     frappe.call({
+      method: "phoenix_erpnext.phoenix_erpnext.custom.sales_order.notify_role_for_mrp_update",
+      args: {
+        sales_order_name: frm.doc.name
+      },
+      callback: function(r) {
+        if (!r.exc) {
+          frappe.msgprint("Notification sent successfully.");
+        }
+      }
+    });
+
   },
 });
 

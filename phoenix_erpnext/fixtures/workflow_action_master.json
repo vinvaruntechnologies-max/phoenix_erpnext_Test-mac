@@ -23,20 +23,6 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2025-04-11 13:10:55.242859",
-  "name": "Purchase Review",
-  "workflow_action_name": "Purchase Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2024-10-29 12:12:49.978519",
-  "name": "Approve",
-  "workflow_action_name": "Approve"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
   "modified": "2025-04-20 12:24:16.855404",
   "name": "Accounts Review",
   "workflow_action_name": "Accounts Review"
@@ -72,13 +58,6 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2025-05-25 11:54:25.203667",
-  "name": "Stores Review",
-  "workflow_action_name": "Stores Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
   "modified": "2025-06-09 14:01:16.166724",
   "name": "Generate",
   "workflow_action_name": "Generate"
@@ -89,6 +68,27 @@
   "modified": "2025-06-09 14:21:47.303753",
   "name": "Generated",
   "workflow_action_name": "Generated"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-04-11 13:10:55.242859",
+  "name": "Purchase Review",
+  "workflow_action_name": "Purchase Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-10-29 12:12:49.978519",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-05-25 11:54:25.203667",
+  "name": "Stores Review",
+  "workflow_action_name": "Stores Review"
  },
  {
   "docstatus": 0,

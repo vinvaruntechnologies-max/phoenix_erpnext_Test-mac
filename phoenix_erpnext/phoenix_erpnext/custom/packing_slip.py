@@ -4,13 +4,15 @@ import frappe
 def on_submit(doc, method):
     update_delivery_note_with_packing(doc.name)
 
+
 def on_cancel(doc, method):
     if doc.delivery_note:
         dn = frappe.get_doc("Delivery Note", doc.delivery_note)
 
         # Remove rows from custom_packaged_items linked to this Packing Slip
         dn.custom_packaged_items = [
-            row for row in dn.custom_packaged_items
+            row
+            for row in dn.custom_packaged_items
             if row.packing_slip_reference != doc.name
         ]
 
@@ -59,3 +61,29 @@ def update_delivery_note_with_packing(packing_slip_name):
             row.pack_nos_range = ""
 
         dn.save(ignore_permissions=True)
+
+
+@frappe.whitelist()
+def get_batch_for_dn_item(dn_item_name):
+    if not dn_item_name:
+        return {}
+
+    dn_item = frappe.db.get_value(
+        "Delivery Note Item",
+        dn_item_name,
+        ["parent", "batch_no", "custom_preshipment_batch_no"],
+        as_dict=True,
+    )
+
+    if not dn_item:
+        return {}
+
+    is_preshipment = frappe.db.get_value(
+        "Delivery Note", dn_item.parent, "custom_is_preshipment"
+    )
+
+    return {
+        "batch_no": dn_item.custom_preshipment_batch_no
+        if is_preshipment
+        else dn_item.batch_no
+    }

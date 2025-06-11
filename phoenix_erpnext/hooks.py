@@ -166,7 +166,7 @@ fixtures = [
                     "Purchase invoice Approval V3",
                     "SO Approval V1",
                     "Stock Entry V1",
-                    "Preshipment Workflow V1"
+                    "Preshipment Workflow V1",
                 ],
             ]
         ],
@@ -191,7 +191,7 @@ fixtures = [
         "doctype": "Role",
     },
     {"doctype": "Address Template"},
-    {"doctype": "Stock Entry Type"}
+    {"doctype": "Stock Entry Type"},
     # {"doctype": "Item Group"}
 ]
 
@@ -349,7 +349,7 @@ doc_events = {
         "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item",
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_wo_naming_series",
         "on_change": "phoenix_erpnext.phoenix_erpnext.custom.work_order.on_change",
-        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.work_order.before_insert"
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.work_order.before_insert",
     },
     "Packing Slip": {
         "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",
@@ -357,21 +357,22 @@ doc_events = {
     },
     "Sales Order": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update",
-        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.before_insert"
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.before_insert",
     },
     "Stock Entry": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series",
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_update",
-        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_insert"
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_insert",
     },
     "Material Request": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series",
         "on_change": "phoenix_erpnext.phoenix_erpnext.custom.material_request.on_change",
-        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.material_request.before_insert"
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.material_request.before_insert",
     },
-     "Sales Invoice": {
+    "Sales Invoice": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.on_update",
-        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.before_insert"
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.before_insert",
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_si_naming_series",
     },
     "BOM": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
@@ -384,9 +385,6 @@ doc_events = {
     },
     "Production Plan": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series"
-    },
-    "Sales Invoice": {
-        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_si_naming_series"
     },
     "Delivery Note": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_dn_naming_series"

@@ -1,4 +1,14 @@
 frappe.ui.form.on("Delivery Note", {
+  validate: function (frm) {
+    if(frm.doc.custom_domestic_or_export && frm.doc.custom_domestic_or_export === "Domestic") {
+       frappe.throw({
+        title: "Invalid Request",
+        message: __(
+          "Cannot raise Preshipment Invoice or Delivery Note for order type Domestic, raise Invoice directly by checking update stock option in Sales Invoice"
+        ),
+      });
+    }
+  },
   refresh: function (frm) {
     frm.set_query("set_warehouse", () => ({
       filters: [

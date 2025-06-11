@@ -319317,20 +319317,6 @@
   "country_code": "GT",
   "docstatus": 0,
   "doctype": "Port",
-  "function": "123--67-",
-  "modified": "2025-05-15 12:21:12.947070",
-  "name": "569vg51ffn",
-  "port_code": "CHR",
-  "port_name": "Champerico",
-  "seaport": 1,
-  "status": "RL"
- },
- {
-  "airport": 0,
-  "country": "Guatemala",
-  "country_code": "GT",
-  "docstatus": 0,
-  "doctype": "Port",
   "function": "1-------",
   "modified": "2025-05-15 12:21:42.387283",
   "name": "5ffi2qv0la",
@@ -319338,5 +319324,19 @@
   "port_name": "Puerto Santo Tomas de Castilla",
   "seaport": 1,
   "status": "AI"
+ },
+ {
+  "airport": 0,
+  "country": "Guatemala",
+  "country_code": "GT",
+  "docstatus": 0,
+  "doctype": "Port",
+  "function": "123--67-",
+  "modified": "2025-05-15 12:21:12.947070",
+  "name": "569vg51ffn",
+  "port_code": "CHR",
+  "port_name": "Champerico",
+  "seaport": 1,
+  "status": "RL"
  }
 ]

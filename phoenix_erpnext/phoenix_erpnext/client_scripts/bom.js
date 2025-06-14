@@ -1,7 +1,7 @@
 frappe.ui.form.on("BOM", {
   refresh(frm) {
     //for items table
-    frm.set_query("item", "items", function (doc, cdt, cdn) {
+    frm.set_query("item_code", "items", function (doc, cdt, cdn) {
       // Define item filter based on 'custom_is_packing_bom' value
       let item_filter = {
         item_group: [
@@ -83,5 +83,25 @@ function get_claim_items(frm, force = false) {
         },
       });
     }
+  }
+}
+
+frappe.ui.form.on("BOM Item", {
+  custom_qty_wo_overage: function (frm, cdt, cdn) {
+    calculate_qty(cdt, cdn);
+  },
+  custom_overage: function (frm, cdt, cdn) {
+    calculate_qty(cdt, cdn);
+  },
+});
+
+function calculate_qty(cdt, cdn) {
+  let row = locals[cdt][cdn];
+  if (row.custom_qty_wo_overage && row.custom_overage >= 0) {
+    let overage_qty = (row.custom_qty_wo_overage * row.custom_overage) / 100;
+
+    row.qty = row.custom_qty_wo_overage + overage_qty;
+
+    frappe.model.set_value(cdt, cdn, "qty", row.qty);
   }
 }

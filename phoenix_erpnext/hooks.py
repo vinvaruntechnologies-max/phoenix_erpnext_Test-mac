@@ -51,6 +51,7 @@ fixtures = [
                     "Warehouse",
                     "Material Request",
                     "Workstation",
+                    "Production Plan"
                 ],
             ]
         ],
@@ -120,6 +121,7 @@ fixtures = [
                     "Warehouse",
                     "Material Request",
                     "Workstation",
+                    "Production Plan"
                 ],
             ]
         ],
@@ -247,6 +249,7 @@ doctype_js = {
     "BOM": "phoenix_erpnext/client_scripts/bom.js",
     "Job Card": "phoenix_erpnext/client_scripts/job_card.js",
     "Packing Slip": "phoenix_erpnext/client_scripts/packing_slip.js",
+    "Production Plan": "phoenix_erpnext/client_scripts/production_plan.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

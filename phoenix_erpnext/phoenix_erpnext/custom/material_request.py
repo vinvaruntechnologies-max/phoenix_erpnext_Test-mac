@@ -108,10 +108,10 @@ def on_change(doc, method=None):
                     )
                     qa_role = qa_role_map.get(cost_center)
                     if qa_role:
-                        subject = f"QA [Action]: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        subject = f"QA [Info]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         message = (
                             f"Hello QA Team,<br>"
-                            f"Materials have been procured. Proceed to create Work order/s from the SO,<br>"
+                            f"Materials have been procured. Verify if everything looks good and wait for the production plan to be created by prod. team,<br>"
                             f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
                             f"<b>Title:</b> {doc.title}<br>"
                             f"<b>Status:</b> Received<br>"
@@ -121,10 +121,10 @@ def on_change(doc, method=None):
                     # Notify Production Approver
                     prod_role = production_role_map.get(cost_center)
                     if prod_role:
-                        prod_subject = f"Production [Info]: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        prod_subject = f"Production [Action]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         prod_message = (
                             f"Hello Production Team,<br>"
-                            f"Materials have been procured. You may get ready with Production activities & planning.<br>"
+                            f"Materials have been procured. Please create a new production plan for the sales order<br>"
                             f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
                             f"<b>Title:</b> {doc.title}<br>"
                             f"<b>Status:</b> Received<br>"

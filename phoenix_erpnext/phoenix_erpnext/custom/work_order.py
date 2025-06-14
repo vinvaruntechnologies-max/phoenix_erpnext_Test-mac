@@ -46,7 +46,9 @@ def send_notification(doc, role, subject, message):
         # Email
         if email:
             frappe.sendmail(
-                recipients=[email], subject=subject, message=message,
+                recipients=[email],
+                subject=subject,
+                message=message,
             )
         # Avoid duplicate system notifications
         if not frappe.db.exists(
@@ -67,9 +69,24 @@ def send_notification(doc, role, subject, message):
 
 def before_insert(doc, method=None):
     if doc.amended_from:
-        doc.custom_notified_statuses = json.dumps(
-            ["Not Started", "In Process"]
+        doc.custom_notified_statuses = json.dumps(["Not Started", "In Process"])
+
+    # Fetch cost center from Sales Order if available
+    if doc.sales_order and not doc.custom_cost_center:
+        custom_cost_center = frappe.db.get_value(
+            "Sales Order", doc.sales_order, "cost_center"
         )
+        if custom_cost_center:
+            doc.custom_cost_center = custom_cost_center
+
+    # Fallback: Fetch from Production Plan if Sales Order not available
+    if not doc.sales_order and not doc.custom_cost_center and doc.production_plan:
+        custom_cost_center = frappe.db.get_value(
+            "Production Plan", doc.production_plan, "custom_cost_center"
+        )
+        if custom_cost_center:
+            doc.custom_cost_center = custom_cost_center
+
 
 def on_change(doc, method=None):
     # Load notified statuses from custom field

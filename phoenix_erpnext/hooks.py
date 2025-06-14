@@ -387,7 +387,9 @@ doc_events = {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pl_naming_series"
     },
     "Production Plan": {
-        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series"
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series",
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.production_plan.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.production_plan.before_insert",
     },
     "Delivery Note": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_dn_naming_series"

@@ -19,7 +19,6 @@
   "item_quantity",
   "returned_quantity",
   "item_uom",
-  "container_quantity",
   "supplier",
   "manufacturer",
   "section_break_qqid",
@@ -33,7 +32,7 @@
   "batch",
   "mfg_date",
   "expiry_date",
-  "sampled_quantity",
+  "sample_quantity",
   "retest_date"
  ],
  "fields": [
@@ -77,15 +76,9 @@
   {
    "default": "0",
    "fieldname": "item_quantity",
-   "fieldtype": "Int",
+   "fieldtype": "Float",
    "label": "Item Quantity",
    "non_negative": 1,
-   "read_only": 1
-  },
-  {
-   "fieldname": "container_quantity",
-   "fieldtype": "Data",
-   "label": "Container Quantity",
    "read_only": 1
   },
   {
@@ -161,12 +154,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "sampled_quantity",
-   "fieldtype": "Data",
-   "label": "Sampled Quantity",
-   "read_only": 1
-  },
-  {
    "fieldname": "supplier",
    "fieldtype": "Link",
    "label": "Supplier",
@@ -195,7 +182,7 @@
   {
    "default": "0",
    "fieldname": "returned_quantity",
-   "fieldtype": "Int",
+   "fieldtype": "Float",
    "label": "Returned Quantity",
    "read_only": 1
   },
@@ -223,13 +210,19 @@
    "fieldtype": "Date",
    "label": "Retest Date",
    "read_only": 1
+  },
+  {
+   "fieldname": "sample_quantity",
+   "fieldtype": "Float",
+   "label": "Sample Quantity",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-04-11 16:06:14.793588",
+ "modified": "2025-06-15 10:47:08.810250",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

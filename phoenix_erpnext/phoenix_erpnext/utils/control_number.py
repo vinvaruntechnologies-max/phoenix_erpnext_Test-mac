@@ -72,7 +72,7 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "arn_number": arn_no,
         "arn_date": arn_date,
         "arn_status": arn_status,
-        "sample_size": arn_sample_size,
+        "sample_quantity": arn_sample_size,
         "batch": batch_no,
         "mfg_date": batch_mfg,
         "expiry_date": batch_exp,

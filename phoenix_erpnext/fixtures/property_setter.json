@@ -6177,22 +6177,6 @@
  },
  {
   "default_value": null,
-  "doc_type": "Stock Entry",
-  "docstatus": 0,
-  "doctype": "Property Setter",
-  "doctype_or_field": "DocType",
-  "field_name": null,
-  "is_system_generated": 0,
-  "modified": "2025-06-08 19:50:25.072036",
-  "module": null,
-  "name": "Stock Entry-main-field_order",
-  "property": "field_order",
-  "property_type": "Data",
-  "row_name": null,
-  "value": "[\"stock_entry_details_tab\", \"workflow_state\", \"custom_notified_statuses\", \"custom_section_break_koxun\", \"naming_series\", \"stock_entry_type\", \"outgoing_stock_entry\", \"purpose\", \"add_to_transit\", \"work_order\", \"purchase_order\", \"subcontracting_order\", \"delivery_note_no\", \"sales_invoice_no\", \"pick_list\", \"purchase_receipt_no\", \"asset_repair\", \"ewaybill\", \"custom_batch_no\", \"custom_abbrev\", \"col2\", \"company\", \"posting_date\", \"posting_time\", \"custom_abbr\", \"column_break_eaoa\", \"set_posting_time\", \"inspection_required\", \"apply_putaway_rule\", \"bom_info_section\", \"from_bom\", \"use_multi_level_bom\", \"bom_no\", \"cb1\", \"fg_completed_qty\", \"get_items\", \"section_break_7qsm\", \"process_loss_percentage\", \"column_break_e92r\", \"process_loss_qty\", \"section_break_jwgn\", \"from_warehouse\", \"source_warehouse_address\", \"source_address_display\", \"cb0\", \"to_warehouse\", \"target_warehouse_address\", \"target_address_display\", \"sb0\", \"scan_barcode\", \"items_section\", \"items\", \"get_stock_and_rate\", \"section_break_taxes\", \"tax_category\", \"taxes_and_charges\", \"taxes\", \"section_break_total\", \"total_taxes\", \"cb_grand_total\", \"base_grand_total\", \"section_break_19\", \"total_outgoing_value\", \"column_break_22\", \"total_incoming_value\", \"value_difference\", \"section_break_ref_doc\", \"fetch_original_doc_ref\", \"doc_references\", \"additional_costs_section\", \"additional_costs\", \"total_additional_costs\", \"supplier_info_tab\", \"contact_section\", \"supplier\", \"supplier_name\", \"supplier_address\", \"address_display\", \"tab_break_ewaybill\", \"section_break_addresses_contact\", \"bill_from_address\", \"bill_from_address_display\", \"bill_from_gstin\", \"bill_from_gst_category\", \"cb_billing_address\", \"bill_to_address\", \"bill_to_address_display\", \"bill_to_gstin\", \"bill_to_gst_category\", \"place_of_supply\", \"section_break_shipping_address\", \"ship_from_address\", \"ship_from_address_display\", \"cb_shipping_address\", \"ship_to_address\", \"ship_to_address_display\", \"transporter_info\", \"transporter\", \"gst_transporter_id\", \"lr_no\", \"vehicle_no\", \"distance\", \"transporter_col_break\", \"transporter_name\", \"mode_of_transport\", \"lr_date\", \"gst_vehicle_type\", \"accounting_dimensions_section\", \"project\", \"custom_cost_center\", \"other_info_tab\", \"printing_settings\", \"select_print_heading\", \"print_settings_col_break\", \"letter_head\", \"more_info\", \"is_opening\", \"remarks\", \"col5\", \"per_transferred\", \"total_amount\", \"job_card\", \"amended_from\", \"credit_note\", \"is_return\", \"tab_connections\"]"
- },
- {
-  "default_value": null,
   "doc_type": "Material Request",
   "docstatus": 0,
   "doctype": "Property Setter",
@@ -6862,5 +6846,21 @@
   "property_type": "Data",
   "row_name": null,
   "value": "[\"production_item_tab\", \"company\", \"custom_bom_no\", \"item\", \"quantity\", \"uom\", \"custom_unit\", \"custom_abbr\", \"cb0\", \"is_active\", \"is_default\", \"allow_alternative_item\", \"set_rate_of_sub_assembly_item_based_on_bom\", \"custom_is_packing_bom\", \"custom_for_costing_only\", \"project\", \"image\", \"custom_pack_style\", \"custom_item_group\", \"currency_detail\", \"rm_cost_as_per\", \"buying_price_list\", \"price_list_currency\", \"plc_conversion_rate\", \"column_break_ivyw\", \"currency\", \"conversion_rate\", \"materials_section\", \"items\", \"custom_label_claim_section\", \"custom_claim_type\", \"custom_claim_items\", \"custom_reset\", \"section_break_21\", \"operations_section_section\", \"with_operations\", \"column_break_23\", \"transfer_material_against\", \"routing\", \"fg_based_operating_cost\", \"fg_based_section_section\", \"operating_cost_per_bom_quantity\", \"operations_section\", \"operations\", \"scrap_section\", \"scrap_items_section\", \"scrap_items\", \"process_loss_section\", \"process_loss_percentage\", \"column_break_ssj2\", \"process_loss_qty\", \"costing\", \"operating_cost\", \"raw_material_cost\", \"scrap_material_cost\", \"cb1\", \"base_operating_cost\", \"base_raw_material_cost\", \"base_scrap_material_cost\", \"column_break_26\", \"total_cost\", \"base_total_cost\", \"more_info_tab\", \"item_name\", \"description\", \"column_break_27\", \"has_variants\", \"quality_inspection_section_break\", \"inspection_required\", \"column_break_dxp7\", \"quality_inspection_template\", \"section_break0\", \"exploded_items\", \"website_section\", \"show_in_website\", \"route\", \"column_break_52\", \"website_image\", \"thumbnail\", \"sb_web_spec\", \"show_items\", \"show_operations\", \"web_long_description\", \"reference_section\", \"bom_creator\", \"bom_creator_item\", \"column_break_oxbz\", \"amended_from\", \"connections_tab\"]"
+ },
+ {
+  "default_value": null,
+  "doc_type": "Stock Entry",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "field_name": null,
+  "is_system_generated": 0,
+  "modified": "2025-06-15 13:39:20.478815",
+  "module": null,
+  "name": "Stock Entry-main-field_order",
+  "property": "field_order",
+  "property_type": "Data",
+  "row_name": null,
+  "value": "[\"stock_entry_details_tab\", \"workflow_state\", \"custom_notified_statuses\", \"custom_section_break_koxun\", \"naming_series\", \"stock_entry_type\", \"outgoing_stock_entry\", \"purpose\", \"add_to_transit\", \"work_order\", \"purchase_order\", \"subcontracting_order\", \"delivery_note_no\", \"sales_invoice_no\", \"pick_list\", \"purchase_receipt_no\", \"asset_repair\", \"ewaybill\", \"custom_batch_no\", \"custom_abbrev\", \"col2\", \"company\", \"posting_date\", \"posting_time\", \"custom_abbr\", \"column_break_eaoa\", \"set_posting_time\", \"inspection_required\", \"apply_putaway_rule\", \"bom_info_section\", \"from_bom\", \"use_multi_level_bom\", \"bom_no\", \"cb1\", \"fg_completed_qty\", \"get_items\", \"section_break_7qsm\", \"process_loss_percentage\", \"column_break_e92r\", \"process_loss_qty\", \"section_break_jwgn\", \"from_warehouse\", \"source_warehouse_address\", \"source_address_display\", \"cb0\", \"to_warehouse\", \"target_warehouse_address\", \"target_address_display\", \"sb0\", \"scan_barcode\", \"items_section\", \"items\", \"get_stock_and_rate\", \"section_break_taxes\", \"tax_category\", \"taxes_and_charges\", \"taxes\", \"section_break_total\", \"total_taxes\", \"cb_grand_total\", \"base_grand_total\", \"section_break_19\", \"total_outgoing_value\", \"column_break_22\", \"total_incoming_value\", \"value_difference\", \"section_break_ref_doc\", \"fetch_original_doc_ref\", \"doc_references\", \"custom_exploded_view\", \"custom_exploded_items\", \"additional_costs_section\", \"additional_costs\", \"total_additional_costs\", \"supplier_info_tab\", \"contact_section\", \"supplier\", \"supplier_name\", \"supplier_address\", \"address_display\", \"tab_break_ewaybill\", \"section_break_addresses_contact\", \"bill_from_address\", \"bill_from_address_display\", \"bill_from_gstin\", \"bill_from_gst_category\", \"cb_billing_address\", \"bill_to_address\", \"bill_to_address_display\", \"bill_to_gstin\", \"bill_to_gst_category\", \"place_of_supply\", \"section_break_shipping_address\", \"ship_from_address\", \"ship_from_address_display\", \"cb_shipping_address\", \"ship_to_address\", \"ship_to_address_display\", \"transporter_info\", \"transporter\", \"gst_transporter_id\", \"lr_no\", \"vehicle_no\", \"distance\", \"transporter_col_break\", \"transporter_name\", \"mode_of_transport\", \"lr_date\", \"gst_vehicle_type\", \"accounting_dimensions_section\", \"project\", \"custom_cost_center\", \"other_info_tab\", \"printing_settings\", \"select_print_heading\", \"print_settings_col_break\", \"letter_head\", \"more_info\", \"is_opening\", \"remarks\", \"col5\", \"per_transferred\", \"total_amount\", \"job_card\", \"amended_from\", \"credit_note\", \"is_return\", \"tab_connections\"]"
  }
 ]

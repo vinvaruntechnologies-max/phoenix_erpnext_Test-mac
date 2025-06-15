@@ -1,0 +1,102 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-15 11:34:08.261888",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "quantity",
+  "uom",
+  "batch",
+  "arn",
+  "assay",
+  "lod",
+  "retest_date",
+  "control_number"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Code"
+  },
+  {
+   "columns": 3,
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name"
+  },
+  {
+   "columns": 1,
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity"
+  },
+  {
+   "columns": 1,
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "columns": 2,
+   "fieldname": "batch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "assay",
+   "fieldtype": "Data",
+   "label": "Assay"
+  },
+  {
+   "fieldname": "lod",
+   "fieldtype": "Data",
+   "label": "LOD"
+  },
+  {
+   "columns": 2,
+   "fieldname": "arn",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ARN",
+   "options": "Quality Inspection"
+  },
+  {
+   "fieldname": "retest_date",
+   "fieldtype": "Date",
+   "label": "Retest Date"
+  },
+  {
+   "fieldname": "control_number",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Control Number",
+   "options": "Control Number"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-06-15 13:45:33.109151",
+ "modified_by": "Administrator",
+ "module": "Phoenix Erpnext",
+ "name": "Exploded Stock Entry Items",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

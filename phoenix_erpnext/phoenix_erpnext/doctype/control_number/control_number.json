@@ -221,7 +221,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-16 11:25:48.565148",
+ "modified": "2025-06-16 14:02:28.923515",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",
@@ -296,6 +296,7 @@
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "arn_number,batch,item_quantity",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

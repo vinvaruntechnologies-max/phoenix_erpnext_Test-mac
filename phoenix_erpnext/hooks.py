@@ -366,6 +366,7 @@ doc_events = {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series",
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_update",
         "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_insert",
+        "before_validate": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_validate",
     },
     "Material Request": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series",

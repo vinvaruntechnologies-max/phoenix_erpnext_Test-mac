@@ -1,5 +1,6 @@
 import frappe
 import json
+from phoenix_erpnext.phoenix_erpnext.custom.helper import load_exploded_se_items
 
 
 def get_users_by_role(role):
@@ -180,3 +181,11 @@ def on_update(doc, method=None):
             json.dumps(notified_statuses),
             update_modified=False,
         )
+
+
+# call the method which will load the exploded items table in stock entry based on the batch and qty
+def before_validate(doc, method=None):
+    # If manual selection is ON, skip auto loading
+    if doc.get("custom_select_arn_manually"):
+        return
+    load_exploded_se_items(doc)

@@ -11,8 +11,11 @@
   "batch",
   "control_number",
   "arn",
-  "quantity",
+  "available_qty",
+  "issued_qty",
   "uom",
+  "total_required_qty",
+  "column_break_xwxm",
   "assay",
   "lod",
   "retest_date"
@@ -23,28 +26,25 @@
    "fieldname": "item_code",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Item Code",
-   "options": "Item"
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
   },
   {
    "fieldname": "item_name",
    "fieldtype": "Data",
-   "label": "Item Name"
+   "label": "Item Name",
+   "read_only": 1
   },
   {
    "columns": 1,
-   "fieldname": "quantity",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Quantity"
-  },
-  {
-   "columns": 1,
+   "fetch_from": "control_number.item_uom",
    "fieldname": "uom",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "UOM",
-   "options": "UOM"
+   "options": "UOM",
+   "read_only": 1
   },
   {
    "columns": 1,
@@ -52,22 +52,26 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Batch",
-   "options": "Batch"
+   "options": "Batch",
+   "read_only": 1
   },
   {
+   "fetch_from": "control_number.assay",
    "fieldname": "assay",
    "fieldtype": "Data",
-   "label": "Assay"
+   "label": "Assay",
+   "read_only": 1
   },
   {
+   "fetch_from": "control_number.lod",
    "fieldname": "lod",
    "fieldtype": "Data",
-   "label": "LOD"
+   "label": "LOD",
+   "read_only": 1
   },
   {
    "columns": 2,
    "fetch_from": "control_number.arn_number",
-   "fetch_if_empty": 1,
    "fieldname": "arn",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -75,25 +79,52 @@
    "read_only": 1
   },
   {
+   "fetch_from": "control_number.retest_date",
    "fieldname": "retest_date",
    "fieldtype": "Date",
-   "label": "Retest Date"
+   "label": "Retest Date",
+   "read_only": 1
   },
   {
-   "columns": 2,
+   "columns": 1,
    "fieldname": "control_number",
    "fieldtype": "Link",
-   "hidden": 1,
    "in_list_view": 1,
    "label": "Control Number",
    "options": "Control Number"
+  },
+  {
+   "columns": 1,
+   "fetch_from": "control_number.item_quantity",
+   "fieldname": "available_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "ARN Avl. Qty",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "issued_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Issued Qty"
+  },
+  {
+   "fieldname": "column_break_xwxm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_required_qty",
+   "fieldtype": "Float",
+   "label": "Total Required Qty",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-16 11:53:23.875418",
+ "modified": "2025-06-16 19:51:29.273556",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Exploded Stock Entry Items",

@@ -106,9 +106,8 @@
   },
   {
    "fieldname": "arn_number",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "ARN Number",
-   "options": "Quality Inspection",
    "read_only": 1
   },
   {
@@ -222,7 +221,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-15 10:47:08.810250",
+ "modified": "2025-06-16 11:25:48.565148",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

@@ -67,10 +67,9 @@
   {
    "columns": 2,
    "fieldname": "arn",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "ARN",
-   "options": "Quality Inspection"
+   "label": "ARN"
   },
   {
    "fieldname": "retest_date",
@@ -89,7 +88,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-15 13:45:33.109151",
+ "modified": "2025-06-16 11:28:42.406219",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Exploded Stock Entry Items",

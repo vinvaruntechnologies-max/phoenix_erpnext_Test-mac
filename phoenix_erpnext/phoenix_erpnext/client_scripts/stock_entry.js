@@ -72,6 +72,32 @@ frappe.ui.form.on("Stock Entry", {
 
   custom_select_arn_manually: function (frm) {
     toggle_manual_arn_mode(frm);
+    if (frm.doc.custom_select_arn_manually) {
+      frm.fields_dict["custom_exploded_items"].grid.get_field(
+        "control_number"
+      ).get_query = function (doc, cdt, cdn) {
+        let row = locals[cdt][cdn];
+
+        if (!row.item_code) {
+          return { filters: [] };
+        }
+
+        let filters = {
+          item_code: row.item_code,
+          reference_document_status: "Submitted",
+          arn_number: ["not in", ["", null]],
+          arn_date: ["not in", ["", null]],
+          arn_status: "Accepted",
+          item_quantity: [">", 0],
+        };
+
+        if (row.batch) {
+          filters.batch = row.batch;
+        }
+
+        return { filters };
+      };
+    }
   },
 
   custom_cost_center: function (frm) {
@@ -82,7 +108,7 @@ frappe.ui.form.on("Stock Entry", {
     frappe.call({
       method:
         "phoenix_erpnext.phoenix_erpnext.custom.helper.load_exploded_se_items",
-      args: { doc: frm.doc},
+      args: { doc: frm.doc },
       freeze: true,
       callback: function (r) {
         frm.clear_table("custom_exploded_items");

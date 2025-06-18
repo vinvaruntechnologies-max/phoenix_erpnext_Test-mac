@@ -124,14 +124,12 @@
    "read_only": 1
   },
   {
-   "description": "Of Initial Receipt",
    "fieldname": "reference_doctype",
    "fieldtype": "Data",
    "label": "Reference Doctype",
    "read_only": 1
   },
   {
-   "description": "Initial Receipt",
    "fieldname": "reference_name",
    "fieldtype": "Data",
    "label": "Reference Name",
@@ -176,14 +174,12 @@
    "read_only": 1
   },
   {
-   "description": "Of Initial Receipt",
    "fieldname": "reference_document_status",
    "fieldtype": "Data",
    "label": "Reference Document Status",
    "read_only": 1
   },
   {
-   "description": "Of Initial Receipt",
    "fieldname": "reference_document_date",
    "fieldtype": "Data",
    "label": "Reference Document Date",
@@ -229,21 +225,18 @@
    "read_only": 1
   },
   {
-   "description": "Of Initial Receipt",
    "fieldname": "child_row_reference_doctype",
    "fieldtype": "Data",
    "label": "Child Row Reference Doctype",
    "read_only": 1
   },
   {
-   "description": "Of Initial Receipt",
    "fieldname": "child_row_name",
    "fieldtype": "Data",
    "label": "Child Row Name",
    "read_only": 1
   },
   {
-   "description": "Of Initial Receipt",
    "fieldname": "reference_document_time",
    "fieldtype": "Time",
    "label": "Reference Document Time",
@@ -265,7 +258,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-18 15:12:51.210144",
+ "modified": "2025-06-18 18:23:12.754509",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

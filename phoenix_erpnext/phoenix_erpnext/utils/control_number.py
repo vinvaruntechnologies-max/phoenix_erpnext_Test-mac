@@ -1,5 +1,6 @@
 import frappe
-from frappe.utils import flt
+from frappe.utils import nowdate, nowtime, flt
+
 
 def upsert_control_number(item, parent_doc, control_number_name=None):
     """
@@ -72,7 +73,7 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "arn_number": arn_no,
         "arn_date": arn_date,
         "arn_status": arn_status,
-        #TODO: add total sampled qty - Query the QI sampled qty for each PR item / CN and add as total_sampled qty, this has to be reduced in CN DT and auto se type mat issue
+        # TODO: add total sampled qty - Query the QI sampled qty for each PR item / CN and add as total_sampled qty, this has to be reduced in CN DT and auto se type mat issue
         "sample_quantity": flt(arn_sample_size) if arn_sample_size else 0.0,
         "batch": batch_no,
         "mfg_date": batch_mfg,
@@ -105,7 +106,7 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
             # control_doc.returned_quantity = (
             #     existing_returned_qty + current_returned_qty
             # )  #! due to double save its adding ret qty twice, will be fixed with the other double save issue ideally
-            control_doc.returned_quantity = item.qty # assumes full return
+            control_doc.returned_quantity = item.qty  # assumes full return
             # Remove item_quantity from update dict to preserve original received qty
             control_number_data.pop("item_quantity", None)
 
@@ -113,3 +114,61 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
             setattr(control_doc, key, value)
         control_doc.save(ignore_permissions=True)
         return control_number_name
+
+
+def get_status_label(docstatus):
+    return {0: "Draft", 1: "Submitted", 2: "Cancelled"}.get(docstatus, "Unknown")
+
+
+def update_control_number_from_exploded_items(doc, reverse=False):
+    if doc.stock_entry_type not in ["Material Issue", "Manufacture", "Destruction"]:
+        return
+    for row in doc.get("custom_exploded_items") or []:
+        cn_name = row.get("control_number")
+        arn = row.get("arn")
+        if not cn_name:
+            continue
+
+        qty = flt(row.get("issued_qty"))
+        if qty == 0:
+            continue
+
+        try:
+            cn_doc = frappe.get_doc("Control Number", cn_name)
+            current_balance = flt(cn_doc.item_quantity)
+            new_balance = current_balance + qty if reverse else current_balance - qty
+            if new_balance < 0 and not reverse:
+                frappe.throw(
+                    f"[Error] Not enough balance for ARN {arn} and Control Number {cn_name}. "
+                    f"Available: {current_balance}, Required: {qty}"
+                )
+
+            # Update balance
+            cn_doc.item_quantity = new_balance
+            # Log activity
+            cn_doc.append(
+                "control_number_activity",
+                {
+                    "reference_doctype": doc.doctype,
+                    "reference_name": doc.name,
+                    "reference_document_status": get_status_label(doc.docstatus),
+                    "child_row_reference_doctype": "Stock Entry Detail",
+                    "child_row_name": row.name,
+                    "item_code": row.item_code,
+                    "in_qty": qty if reverse else 0,
+                    "out_qty": qty if not reverse else 0,
+                    "balance_qty": new_balance,
+                    "posting_date": doc.posting_date,
+                    "posting_time": doc.posting_time,
+                    "purpose": doc.stock_entry_type,
+                    "activity_created_date": nowdate(),
+                    "activity_created_time": nowtime(),
+                    "activity_created_by": frappe.session.user,
+                },
+            )
+            cn_doc.save(ignore_permissions=True)
+
+        except Exception as e:
+            frappe.log_error(
+                frappe.get_traceback(), f"Control Number update failed for {cn_name}"
+            )

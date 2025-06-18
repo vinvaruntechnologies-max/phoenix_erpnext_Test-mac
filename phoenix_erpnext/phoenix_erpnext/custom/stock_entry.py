@@ -1,7 +1,7 @@
 import frappe
 import json
 from phoenix_erpnext.phoenix_erpnext.custom.helper import load_exploded_se_items
-
+from phoenix_erpnext.phoenix_erpnext.utils.control_number import update_control_number_from_exploded_items
 
 def get_users_by_role(role):
     return frappe.get_all(
@@ -189,3 +189,11 @@ def before_validate(doc, method=None):
     if doc.get("custom_select_arn_manually"):
         return
     load_exploded_se_items(doc)
+
+def on_submit(doc, method):
+    #reduce the qty of CN on submit from exploded items table
+    update_control_number_from_exploded_items(doc, reverse=False)
+
+def on_cancel(doc, method):
+    #adds the qty of CN on cancel into exploded items table
+    update_control_number_from_exploded_items(doc, reverse=True)

@@ -367,6 +367,8 @@ doc_events = {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_update",
         "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_insert",
         "before_validate": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_validate",
+        "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_submit",
+        "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_cancel",
     },
     "Material Request": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series",

@@ -1,7 +1,6 @@
 import frappe
-from frappe import _
-import json
 from frappe.utils import flt
+from collections import defaultdict
 
 
 def handle_preshipment_batch_creation(doc):
@@ -74,22 +73,25 @@ def handle_preshipment_batch_deletion(doc):
 def load_exploded_se_items(doc):
     """
     Populates the `custom_exploded_items` child table in Stock Entry
-    based on Control Number allocations using FIFO on reference_document_date & then on arn_date,
-    where CN's reference_document_status is 'Submitted' and ARN is accepted if exists.
-    Ignores shortfalls (partial allocation only).
+    using FIFO from Control Numbers (sorted by reference_document_date, arn_date).
+    Avoids duplicate CN allocation by tracking used quantity globally.
     """
     if isinstance(doc, str):
         doc = frappe.parse_json(doc)
     if isinstance(doc, dict):
         doc = frappe.get_doc(doc)
 
-    doc.custom_exploded_items = []  # Clear previous data if any
+    doc.custom_exploded_items = []  # Clear existing data
+
+    # Track how much quantity has already been allocated per CN
+    cn_allocated_qty = defaultdict(float)
 
     for item in doc.items:
         remaining_qty = flt(item.qty)
         if remaining_qty <= 0:
             continue
 
+        # Filters for Control Numbers
         filters = {
             "item_code": item.item_code,
             "reference_document_status": "Submitted",
@@ -102,52 +104,47 @@ def load_exploded_se_items(doc):
         if item.batch_no:
             filters["batch"] = item.batch_no
 
-        # Fetch eligible CNs FIFO by reference_document_date & then on arn_date
+        # Fetch eligible Control Numbers
         cn_records = frappe.get_all(
             "Control Number",
             filters=filters,
             fields=[
-                "name",
-                "item_name",
-                "item_quantity",
-                "item_uom",
-                "batch",
-                "assay",
-                "lod",
-                "arn_number",
-                "retest_date",
-                "arn_date",
-                "reference_document_date",
+                "name", "item_name", "item_quantity", "item_uom", "batch",
+                "assay", "lod", "arn_number", "retest_date",
+                "arn_date", "reference_document_date"
             ],
             order_by="reference_document_date asc, arn_date asc",
         )
 
         for cn in cn_records:
-            available_qty = flt(cn.item_quantity)
+            cn_name = cn.name
+            total_qty = flt(cn.item_quantity)
+            already_allocated = cn_allocated_qty[cn_name]
+            available_qty = total_qty - already_allocated
+
             if available_qty <= 0 or remaining_qty <= 0:
                 continue
 
             allocated_qty = min(remaining_qty, available_qty)
 
-            doc.append(
-                "custom_exploded_items",
-                {
-                    "item_code": item.item_code,
-                    "item_name": cn.item_name,
-                    "available_qty": flt(cn.item_quantity),
-                    "issued_qty": allocated_qty,
-                    "uom": cn.item_uom,
-                    "batch": cn.batch,
-                    "assay": cn.assay,
-                    "lod": cn.lod,
-                    "arn": cn.arn_number,
-                    "retest_date": cn.retest_date,
-                    "control_number": cn.name,
-                    "total_required_qty": flt(item.qty),
-                },
-            )
+            doc.append("custom_exploded_items", {
+                "item_code": item.item_code,
+                "item_name": cn.item_name,
+                "available_qty": total_qty,
+                "issued_qty": allocated_qty,
+                "uom": cn.item_uom,
+                "batch": cn.batch,
+                "assay": cn.assay,
+                "lod": cn.lod,
+                "arn": cn.arn_number,
+                "retest_date": cn.retest_date,
+                "control_number": cn.name,
+                "total_required_qty": flt(item.qty),
+            })
 
+            cn_allocated_qty[cn_name] += allocated_qty
             remaining_qty -= allocated_qty
 
-        # If CN qty is insufficient, silently skip the remaining quantity
+        # Optional: You can log or track shortfall if remaining_qty > 0
+
     return doc

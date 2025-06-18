@@ -1,5 +1,5 @@
 import frappe
-
+from frappe.utils import flt
 
 def upsert_control_number(item, parent_doc, control_number_name=None):
     """
@@ -72,7 +72,8 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "arn_number": arn_no,
         "arn_date": arn_date,
         "arn_status": arn_status,
-        "sample_quantity": arn_sample_size,
+        #TODO: add total sampled qty - Query the QI sampled qty for each PR item / CN and add as total_sampled qty, this has to be reduced in CN DT and auto se type mat issue
+        "sample_quantity": flt(arn_sample_size) if arn_sample_size else 0.0,
         "batch": batch_no,
         "mfg_date": batch_mfg,
         "expiry_date": batch_exp,

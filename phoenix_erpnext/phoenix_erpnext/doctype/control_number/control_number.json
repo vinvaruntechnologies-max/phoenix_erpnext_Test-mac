@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "autoname": "naming_series:",
  "creation": "2025-04-04 07:10:00.867100",
  "doctype": "DocType",
@@ -12,7 +13,9 @@
   "reference_name",
   "reference_document_status",
   "reference_document_date",
-  "no_of_containers",
+  "reference_document_time",
+  "child_row_reference_doctype",
+  "child_row_name",
   "column_break_vmpc",
   "item_code",
   "item_name",
@@ -21,6 +24,7 @@
   "item_uom",
   "supplier",
   "manufacturer",
+  "no_of_containers",
   "section_break_qqid",
   "column_break_ebyy",
   "arn_number",
@@ -32,8 +36,10 @@
   "batch",
   "mfg_date",
   "expiry_date",
+  "retest_date",
   "sample_quantity",
-  "retest_date"
+  "section_break_pmki",
+  "control_number_activity"
  ],
  "fields": [
   {
@@ -75,6 +81,7 @@
   },
   {
    "default": "0",
+   "description": "Balance Available Qty",
    "fieldname": "item_quantity",
    "fieldtype": "Float",
    "label": "Item Quantity",
@@ -117,12 +124,14 @@
    "read_only": 1
   },
   {
+   "description": "Of Initial Receipt",
    "fieldname": "reference_doctype",
    "fieldtype": "Data",
    "label": "Reference Doctype",
    "read_only": 1
   },
   {
+   "description": "Initial Receipt",
    "fieldname": "reference_name",
    "fieldtype": "Data",
    "label": "Reference Name",
@@ -167,12 +176,14 @@
    "read_only": 1
   },
   {
+   "description": "Of Initial Receipt",
    "fieldname": "reference_document_status",
    "fieldtype": "Data",
    "label": "Reference Document Status",
    "read_only": 1
   },
   {
+   "description": "Of Initial Receipt",
    "fieldname": "reference_document_date",
    "fieldtype": "Data",
    "label": "Reference Document Date",
@@ -186,6 +197,7 @@
    "read_only": 1
   },
   {
+   "description": "Initial Receipt Container Count",
    "fieldname": "no_of_containers",
    "fieldtype": "Int",
    "label": " No Of Containers",
@@ -215,13 +227,45 @@
    "fieldtype": "Float",
    "label": "Sample Quantity",
    "read_only": 1
+  },
+  {
+   "description": "Of Initial Receipt",
+   "fieldname": "child_row_reference_doctype",
+   "fieldtype": "Data",
+   "label": "Child Row Reference Doctype",
+   "read_only": 1
+  },
+  {
+   "description": "Of Initial Receipt",
+   "fieldname": "child_row_name",
+   "fieldtype": "Data",
+   "label": "Child Row Name",
+   "read_only": 1
+  },
+  {
+   "description": "Of Initial Receipt",
+   "fieldname": "reference_document_time",
+   "fieldtype": "Time",
+   "label": "Reference Document Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "control_number_activity",
+   "fieldtype": "Table",
+   "label": "Control Number Activity",
+   "options": "Control Number Activity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_pmki",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-16 14:02:28.923515",
+ "modified": "2025-06-18 15:12:51.210144",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

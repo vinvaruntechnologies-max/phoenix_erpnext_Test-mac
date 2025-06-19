@@ -48,15 +48,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-03-15 19:54:15.108669",
-  "name": "Pending Quality Review",
-  "style": "Info",
-  "workflow_state_name": "Pending Quality Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-05-25 11:37:14.514065",
   "name": "Pending Dir. Review",
   "style": "Info",
@@ -70,15 +61,6 @@
   "name": "Pending Production Review",
   "style": "Warning",
   "workflow_state_name": "Pending Production Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-15 19:54:25.873228",
-  "name": "Pending Stores Review",
-  "style": "Warning",
-  "workflow_state_name": "Pending Stores Review"
  },
  {
   "docstatus": 0,
@@ -102,19 +84,28 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-05-25 11:38:21.358415",
-  "name": "Pending QA Review",
+  "modified": "2025-06-09 13:58:34.755446",
+  "name": "Preshipment Generated",
   "style": "Danger",
-  "workflow_state_name": "Pending QA Review"
+  "workflow_state_name": "Preshipment Generated"
  },
  {
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-06-09 13:58:34.755446",
-  "name": "Preshipment Generated",
-  "style": "Danger",
-  "workflow_state_name": "Preshipment Generated"
+  "modified": "2025-03-15 19:54:15.108669",
+  "name": "Pending Quality Review",
+  "style": "Info",
+  "workflow_state_name": "Pending Quality Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-15 19:54:25.873228",
+  "name": "Pending Stores Review",
+  "style": "Warning",
+  "workflow_state_name": "Pending Stores Review"
  },
  {
   "docstatus": 0,
@@ -133,5 +124,14 @@
   "name": "Draft",
   "style": "Danger",
   "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-05-25 11:38:21.358415",
+  "name": "Pending QA Review",
+  "style": "Danger",
+  "workflow_state_name": "Pending QA Review"
  }
 ]

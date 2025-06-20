@@ -1,5 +1,5 @@
 import frappe
-from frappe.utils import nowdate, nowtime, flt
+from frappe.utils import nowdate, nowtime, flt, get_time, getdate
 
 
 def upsert_control_number(item, parent_doc, control_number_name=None):
@@ -27,7 +27,7 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         - For Purchase Invoices, it expects `custom_abbr` field.
         - If custom abbreviations are not found, falls back to `Company.abbr`.
     """
-
+    # Test - full accepted, full rejection, cancelled, partial return, full return
     # Determine correct abbreviation field based on document type
     if parent_doc.doctype == "Purchase Receipt":
         abbr_field = "custom_abbrev"
@@ -40,7 +40,7 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
     abbr_value = getattr(parent_doc, abbr_field, None) or frappe.db.get_value(
         "Company", parent_doc.company, "abbr"
     )
-
+    print("cn trigered--------", parent_doc.docstatus)
     # Validation for Quality Inspection (ARN)
     arn_no = item.get("quality_inspection")
     arn_date, arn_status, arn_sample_size = None, None, None  # Default values
@@ -57,16 +57,20 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         batch_mfg = frappe.db.get_value("Batch", batch_no, "manufacturing_date")
         batch_exp = frappe.db.get_value("Batch", batch_no, "expiry_date")
     docstatus_map = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
+    item_qty = flt(item.qty)
+    if parent_doc.docstatus == 2:
+        item_qty = 0
     control_number_data = {
         "company": parent_doc.company,
         "abbr": abbr_value,
         "reference_doctype": parent_doc.doctype,
         "reference_name": parent_doc.name,
         "reference_document_status": docstatus_map.get(parent_doc.docstatus),
-        "reference_document_date": parent_doc.posting_date,
+        "reference_document_date": getdate(parent_doc.posting_date),
+        "reference_document_time": get_time(parent_doc.posting_time),
         "supplier": getattr(parent_doc, "supplier", None),
         "item_code": item.item_code,
-        "item_quantity": item.qty,
+        "item_quantity": item_qty,
         "item_uom": item.uom,
         "manufacturer": item.get("manufacturer"),
         "no_of_containers": item.get("custom__no_of_containers"),
@@ -78,18 +82,14 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
         "batch": batch_no,
         "mfg_date": batch_mfg,
         "expiry_date": batch_exp,
+        "child_row_reference_doctype": "Purchase Receipt Item",  # change this dynamically if needed if PI receival is introduced
+        "child_row_name": item.name,
     }
 
-    # 🆕 If this is an amended doc, clear the control number and create a new one
-    #! confirm if amended doc needs new control number or same
-    # if getattr(parent_doc, "amended_from", None) and item.get("custom_clear_control__amended", 0) == 0:
-    #     control_number_name = None  # Force creation of new Control Number
-    #     item.custom_control_number = None  # Clear old reference
-    #     # Optional if item already exists in DB:
-    #     # item.db_set("custom_clear_control__amended", 1)
-
+    print("cn data object ------", control_number_data)
     if not control_number_name:
         # Create a new Control Number
+        print("new----")
         control_number_doc = frappe.get_doc(
             {"doctype": "Control Number", **control_number_data}
         )
@@ -114,6 +114,61 @@ def upsert_control_number(item, parent_doc, control_number_name=None):
             setattr(control_doc, key, value)
         control_doc.save(ignore_permissions=True)
         return control_number_name
+
+
+def log_control_number_activity(item, parent_doc, cn_name):
+    docstatus_map = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
+    print("log actiovity ct called ---------------")
+    item_qty = flt(item.qty)
+    balance_qty = flt(item.qty)
+    if parent_doc.docstatus == 2:
+        item_qty = 0
+        balance_qty = 0
+
+    cn_doc = frappe.get_doc("Control Number", cn_name)
+
+    existing_row = None
+    for row in cn_doc.control_number_activity:
+        if row.reference_name == parent_doc.name and row.child_row_name == item.name:
+            existing_row = row
+            break
+
+    if existing_row:
+        # Modify the existing row instead of appending a new one
+        existing_row.reference_document_status = docstatus_map.get(parent_doc.docstatus)
+        existing_row.in_qty = item_qty
+        existing_row.out_qty = 0
+        existing_row.balance_qty = balance_qty
+        existing_row.posting_date = getdate(parent_doc.posting_date)
+        existing_row.posting_time = get_time(parent_doc.posting_time)
+        existing_row.purpose = ""
+        existing_row.activity_created_date = nowdate()
+        existing_row.activity_created_time = nowtime()
+        existing_row.activity_created_by = frappe.session.user
+    else:
+        # Only append if not already present
+        cn_doc.append(
+            "control_number_activity",
+            {
+                "reference_doctype": parent_doc.doctype,
+                "reference_name": parent_doc.name,
+                "reference_document_status": docstatus_map.get(parent_doc.docstatus),
+                "child_row_reference_doctype": "Purchase Receipt Item",
+                "child_row_name": item.name,
+                "item_code": item.item_code,
+                "in_qty": item_qty,
+                "out_qty": 0,
+                "balance_qty": balance_qty,
+                "posting_date": getdate(parent_doc.posting_date),
+                "posting_time": get_time(parent_doc.posting_time),
+                "purpose": "",
+                "activity_created_date": nowdate(),
+                "activity_created_time": nowtime(),
+                "activity_created_by": frappe.session.user,
+            },
+        )
+
+    cn_doc.save(ignore_permissions=True)
 
 
 def get_status_label(docstatus):

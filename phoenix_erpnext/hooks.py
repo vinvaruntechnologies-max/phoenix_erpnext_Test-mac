@@ -51,7 +51,7 @@ fixtures = [
                     "Warehouse",
                     "Material Request",
                     "Workstation",
-                    "Production Plan"
+                    "Production Plan",
                 ],
             ]
         ],
@@ -121,7 +121,7 @@ fixtures = [
                     "Warehouse",
                     "Material Request",
                     "Workstation",
-                    "Production Plan"
+                    "Production Plan",
                 ],
             ]
         ],
@@ -164,7 +164,8 @@ fixtures = [
                     "Purchase Receipt Approval V1",  # disabled
                     "Purchase invoice Approval V2",  # disabled
                     "Purchase Receipt Approval V2",  # disabled
-                    "Purchase Receipt Approval V3",
+                    "Purchase Receipt Approval V3",  # disabled
+                    "Purchase Receipt Approval V4",
                     "Purchase invoice Approval V3",
                     "SO Approval V1",
                     "Stock Entry V1",
@@ -396,6 +397,9 @@ doc_events = {
     },
     "Delivery Note": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_dn_naming_series"
+    },
+    "Purchase Receipt": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.purchase_receipt.on_update",
     },
     #  "Delivery Note": {
     #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",

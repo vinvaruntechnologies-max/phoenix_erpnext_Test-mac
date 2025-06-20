@@ -40,7 +40,7 @@ def update_control_number_item_qty_with_logs():
                 fieldname=["qty", "name", "parent"],
                 as_dict=True,
             )
-
+            #TODO: check if parent document is not cancelled else make the status Cancelled and item_quantity 0
             if pr_item and flt(pr_item.qty) > 0:  # ignores returned qty
                 # Update the item_quantity
                 frappe.db.set_value(

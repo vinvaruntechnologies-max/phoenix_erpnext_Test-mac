@@ -36,6 +36,15 @@ frappe.ui.form.on("Purchase Receipt Item", {
         frappe.msgprint("Error checking Control Number in the system.");
       });
   },
+  // clear control number if an item row is duplicated in case
+  items_add: function (frm, cdt, cdn) {
+    console.log("triggered bfr fr adding CN-----");
+    const added_row = locals[cdt][cdn];
+    const cn_name = added_row.custom_control_number;
+    if (cn_name) {
+      frappe.model.set_value(cdt, cdn, "custom_control_number", null);
+    }
+  },
 });
 
 frappe.ui.form.on("Purchase Receipt", {

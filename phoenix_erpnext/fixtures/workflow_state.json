@@ -101,20 +101,20 @@
  {
   "docstatus": 0,
   "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-15 19:54:15.108669",
-  "name": "Pending Quality Review",
-  "style": "Info",
-  "workflow_state_name": "Pending Quality Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
   "icon": "ok-sign",
   "modified": "2024-10-29 12:12:49.959714",
   "name": "Approved",
   "style": "Success",
   "workflow_state_name": "Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-15 19:54:15.108669",
+  "name": "Pending Quality Review",
+  "style": "Info",
+  "workflow_state_name": "Pending Quality Review"
  },
  {
   "docstatus": 0,

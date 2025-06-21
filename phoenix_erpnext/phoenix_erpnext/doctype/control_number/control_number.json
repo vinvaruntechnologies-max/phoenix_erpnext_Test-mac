@@ -20,6 +20,7 @@
   "item_code",
   "item_name",
   "item_quantity",
+  "rejected_quantity",
   "returned_quantity",
   "item_uom",
   "supplier",
@@ -81,7 +82,7 @@
   },
   {
    "default": "0",
-   "description": "Balance Available Qty",
+   "description": "Balance Available Accepted Qty",
    "fieldname": "item_quantity",
    "fieldtype": "Float",
    "label": "Item Quantity",
@@ -252,13 +253,21 @@
   {
    "fieldname": "section_break_pmki",
    "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "description": "Rejected Qty",
+   "fieldname": "rejected_quantity",
+   "fieldtype": "Float",
+   "label": "Rejected Quantity",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-18 18:23:12.754509",
+ "modified": "2025-06-21 11:58:28.161277",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

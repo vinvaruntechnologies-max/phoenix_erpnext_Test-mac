@@ -17,6 +17,7 @@
   "item_code",
   "in_qty",
   "out_qty",
+  "rejected_qty",
   "balance_qty",
   "activity_created_date",
   "activity_created_time",
@@ -118,13 +119,19 @@
    "fieldname": "activity_created_by",
    "fieldtype": "Data",
    "label": "Activity Created By"
+  },
+  {
+   "default": "0",
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected Qty"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-18 15:13:00.026265",
+ "modified": "2025-06-21 13:58:30.568853",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number Activity",

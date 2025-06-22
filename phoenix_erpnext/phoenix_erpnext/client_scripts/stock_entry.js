@@ -53,6 +53,7 @@ frappe.ui.form.on("Stock Entry", {
         }
 
         let filters = {
+          company: frm.doc.company,
           item_code: row.item_code,
           reference_document_status: "Submitted",
           arn_number: ["not in", ["", null]],
@@ -83,6 +84,7 @@ frappe.ui.form.on("Stock Entry", {
         }
 
         let filters = {
+          company: frm.doc.company,
           item_code: row.item_code,
           reference_document_status: "Submitted",
           arn_number: ["not in", ["", null]],
@@ -105,12 +107,18 @@ frappe.ui.form.on("Stock Entry", {
   },
 
   custom_reset: function (frm) {
+    const return_to_store_from_production_wip =
+      frm.doc.is_return &&
+      frm.doc.stock_entry_type === "Material Transfer for Manufacture";
+    const method_to_call = return_to_store_from_production_wip
+      ? "phoenix_erpnext.phoenix_erpnext.custom.helper.load_issued_items_from_work_order"
+      : "phoenix_erpnext.phoenix_erpnext.custom.helper.load_exploded_se_items";
     frappe.call({
-      method:
-        "phoenix_erpnext.phoenix_erpnext.custom.helper.load_exploded_se_items",
+      method: method_to_call,
       args: { doc: frm.doc },
       freeze: true,
       callback: function (r) {
+        if (!r.message) return;
         frm.clear_table("custom_exploded_items");
         (r.message.custom_exploded_items || []).forEach((row) => {
           frm.add_child("custom_exploded_items", row);

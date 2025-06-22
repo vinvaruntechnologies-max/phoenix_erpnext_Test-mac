@@ -1,7 +1,14 @@
 import frappe
 import json
-from phoenix_erpnext.phoenix_erpnext.custom.helper import load_exploded_se_items
-from phoenix_erpnext.phoenix_erpnext.utils.control_number import update_control_number_from_exploded_items
+from phoenix_erpnext.phoenix_erpnext.custom.helper import (
+    load_exploded_se_items,
+    update_exploded_items_in_work_order,
+    load_issued_items_from_work_order,
+)
+from phoenix_erpnext.phoenix_erpnext.utils.control_number import (
+    update_control_number_from_exploded_items,
+)
+
 
 def get_users_by_role(role):
     return frappe.get_all(
@@ -53,7 +60,12 @@ def send_notification(doc, role, subject, message):
 def before_insert(doc, method=None):
     if doc.amended_from:
         doc.custom_notified_statuses = json.dumps(
-            ["Pending Quality Review", "Pending QA Review", "Approved"]
+            [
+                "Pending Quality Review",
+                "Pending QA Review",
+                "Pending Stores Review",
+                "Approved",
+            ]
         )
 
 
@@ -163,7 +175,8 @@ def on_update(doc, method=None):
             stores_subject = f"Stores [Action]: Stock Entry Type Manufacture {doc.name}, Approve the Stock Entry for the FG batch & proceed for billing"
             stores_message = (
                 f"Hello Stores Team,<br>"
-                f"The Batch is ready for billing with qty mentioned in the Manufacture type stoock entry, Please verify the stock & exploded table and ledger before approving and proceed with logistics & billing.<br>"
+                f"The Batch is ready for billing with qty mentioned in the Manufacture type stock entry, Please verify the stock before approving and proceed with logistics & billing.<br>"
+                f"<b>Note:</b> If materials are returned to stores from Production WIP, correctly add the consumed qty in the entry before approving and create a return stock entry from work order.<br>"
                 f"<b>Stock Entry:</b> <a href='{stock_entry_link}' target='_blank'>{doc.name}</a><br>"
                 f"<b>Status:</b> {doc.workflow_state}<br>"
                 f"<b>Item:</b> {fg_item_code}: {fg_item_name}<br>"
@@ -188,12 +201,26 @@ def before_validate(doc, method=None):
     # If manual selection is ON, skip auto loading
     if doc.get("custom_select_arn_manually"):
         return
-    load_exploded_se_items(doc)
+    # * check if it is not is_return and stock entry type material transfer for manufacture,
+    # * return_to_store_from_production_wip = doc.is_return and doc.stock_entry_type == "Material Transfer for Manufacture"
+    # * else if it is other fn to fetch from the work order based on the item and batch if available from issued qty child table
+    # * do not load the exploded table in stock entry type manufacture, at the customize form level add it and code level to if possible
+    return_to_store_from_production_wip = (
+        doc.is_return and doc.stock_entry_type == "Material Transfer for Manufacture"
+    )
+    if not return_to_store_from_production_wip:
+        load_exploded_se_items(doc)
+    else:
+        load_issued_items_from_work_order(doc)
+
 
 def on_submit(doc, method):
-    #reduce the qty of CN on submit from exploded items table
+    # reduce the qty of CN on submit from exploded items table
     update_control_number_from_exploded_items(doc, reverse=False)
+    update_exploded_items_in_work_order(doc)
+
 
 def on_cancel(doc, method):
-    #adds the qty of CN on cancel into exploded items table
+    # adds the qty of CN on cancel into exploded items table
     update_control_number_from_exploded_items(doc, reverse=True)
+    update_exploded_items_in_work_order(doc)

@@ -246,7 +246,14 @@ def get_status_label(docstatus):
 
 
 def update_control_number_from_exploded_items(doc, reverse=False):
-    if doc.stock_entry_type not in ["Material Issue", "Manufacture", "Destruction"]:
+    return_to_store_from_production_wip = (
+        doc.is_return and doc.stock_entry_type == "Material Transfer for Manufacture"
+    )
+    if doc.stock_entry_type not in [
+        "Material Issue",
+        "Material Transfer for Manufacture",
+        "Destruction",
+    ]:
         return
     for row in doc.get("custom_exploded_items") or []:
         cn_name = row.get("control_number")
@@ -261,7 +268,17 @@ def update_control_number_from_exploded_items(doc, reverse=False):
         try:
             cn_doc = frappe.get_doc("Control Number", cn_name)
             current_balance = flt(cn_doc.item_quantity)
-            new_balance = current_balance + qty if reverse else current_balance - qty
+            # * handle return_to_store_from_production_wip + reverse condition
+            if return_to_store_from_production_wip:
+                new_balance = current_balance - qty if reverse else current_balance + qty
+                in_qty = qty
+                out_qty = 0
+                purpose = "Return From WIP WH"
+            else:
+                new_balance = current_balance + qty if reverse else current_balance - qty
+                in_qty = 0
+                out_qty = -qty
+                purpose = doc.stock_entry_type
             if new_balance < 0 and not reverse:
                 frappe.throw(
                     f"[Error] Not enough balance for ARN {arn} and Control Number {cn_name}. "
@@ -270,26 +287,40 @@ def update_control_number_from_exploded_items(doc, reverse=False):
 
             # Update balance
             cn_doc.item_quantity = new_balance
+            if not reverse:
             # Log activity
-            cn_doc.append(
+                cn_doc.append(
+                    "control_number_activity",
+                    {
+                        "reference_doctype": doc.doctype,
+                        "reference_name": doc.name,
+                        "reference_document_status": get_status_label(doc.docstatus),
+                        "child_row_reference_doctype": "Stock Entry Detail",
+                        "child_row_name": row.name,
+                        "item_code": row.item_code,
+                        "in_qty": in_qty,
+                        "out_qty": out_qty,
+                        "balance_qty": new_balance,
+                        "posting_date": doc.posting_date,
+                        "posting_time": doc.posting_time,
+                        "purpose": purpose,
+                        "activity_created_date": nowdate(),
+                        "activity_created_time": nowtime(),
+                        "activity_created_by": frappe.session.user,
+                    },
+                )
+            else:
+                # remove the row if cancelled
+                cn_doc.set(
                 "control_number_activity",
-                {
-                    "reference_doctype": doc.doctype,
-                    "reference_name": doc.name,
-                    "reference_document_status": get_status_label(doc.docstatus),
-                    "child_row_reference_doctype": "Stock Entry Detail",
-                    "child_row_name": row.name,
-                    "item_code": row.item_code,
-                    "in_qty": qty if reverse else 0,
-                    "out_qty": qty if not reverse else 0,
-                    "balance_qty": new_balance,
-                    "posting_date": doc.posting_date,
-                    "posting_time": doc.posting_time,
-                    "purpose": doc.stock_entry_type,
-                    "activity_created_date": nowdate(),
-                    "activity_created_time": nowtime(),
-                    "activity_created_by": frappe.session.user,
-                },
+                [
+                    cn_row
+                    for cn_row in cn_doc.control_number_activity
+                    if not (
+                        cn_row.child_row_name == row.name
+                        and cn_row.purpose == purpose
+                    )
+                ],
             )
             cn_doc.save(ignore_permissions=True)
 

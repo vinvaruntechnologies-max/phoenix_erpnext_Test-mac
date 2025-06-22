@@ -194,7 +194,7 @@ def populate_control_number_activity_rows(dry_run=True):
                 "balance_qty": cn.item_quantity,
                 "posting_date": getdate(cn.reference_document_date),
                 "posting_time": get_time(pr_doc_fields.posting_time),
-                "purpose": "",
+                "purpose": "Receipt",
                 # New fields for tracking
                 "activity_created_date": nowdate(),
                 "activity_created_time": nowtime(),

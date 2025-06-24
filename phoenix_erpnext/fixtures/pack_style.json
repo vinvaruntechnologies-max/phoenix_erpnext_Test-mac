@@ -16,13 +16,6 @@
  {
   "docstatus": 0,
   "doctype": "Pack Style",
-  "modified": "2024-12-22 14:55:41.858596",
-  "name": "1 X 10",
-  "pack_style": "1 X 10"
- },
- {
-  "docstatus": 0,
-  "doctype": "Pack Style",
   "modified": "2024-12-22 14:55:48.421657",
   "name": "50 X 10",
   "pack_style": "50 X 10"
@@ -33,5 +26,12 @@
   "modified": "2024-12-22 14:55:53.679582",
   "name": "100 X 10",
   "pack_style": "100 X 10"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Pack Style",
+  "modified": "2024-12-22 14:55:41.858596",
+  "name": "1 X 10",
+  "pack_style": "1 X 10"
  }
 ]

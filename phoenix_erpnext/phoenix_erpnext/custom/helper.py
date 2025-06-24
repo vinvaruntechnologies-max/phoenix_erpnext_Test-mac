@@ -79,12 +79,12 @@ def load_exploded_se_items(doc):
     Avoids duplicate CN allocation by tracking used quantity globally.
     """
     # not showing the ARN in mfg stock entry as ARN is reduced in material transfer to manufacture itself
-    if doc.stock_entry_type == "Manufacture":
-        return
     if isinstance(doc, str):
         doc = frappe.parse_json(doc)
     if isinstance(doc, dict):
         doc = frappe.get_doc(doc)
+    if doc.stock_entry_type == "Manufacture":
+        return
     doc.set("custom_exploded_items", [])  # Clear existing data
 
     # Track how much quantity has already been allocated per CN

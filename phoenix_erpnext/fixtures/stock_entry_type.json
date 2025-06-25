@@ -4,24 +4,6 @@
   "docstatus": 0,
   "doctype": "Stock Entry Type",
   "is_standard": 1,
-  "modified": "2024-10-29 12:19:10.359117",
-  "name": "Material Issue",
-  "purpose": "Material Issue"
- },
- {
-  "add_to_transit": 0,
-  "docstatus": 0,
-  "doctype": "Stock Entry Type",
-  "is_standard": 1,
-  "modified": "2024-10-29 12:19:10.365001",
-  "name": "Material Transfer",
-  "purpose": "Material Transfer"
- },
- {
-  "add_to_transit": 0,
-  "docstatus": 0,
-  "doctype": "Stock Entry Type",
-  "is_standard": 1,
   "modified": "2024-10-29 12:19:10.368431",
   "name": "Repack",
   "purpose": "Repack"
@@ -106,5 +88,23 @@
   "modified": "2024-10-29 12:19:10.366712",
   "name": "Manufacture",
   "purpose": "Manufacture"
+ },
+ {
+  "add_to_transit": 0,
+  "docstatus": 0,
+  "doctype": "Stock Entry Type",
+  "is_standard": 1,
+  "modified": "2024-10-29 12:19:10.365001",
+  "name": "Material Transfer",
+  "purpose": "Material Transfer"
+ },
+ {
+  "add_to_transit": 0,
+  "docstatus": 0,
+  "doctype": "Stock Entry Type",
+  "is_standard": 1,
+  "modified": "2024-10-29 12:19:10.359117",
+  "name": "Material Issue",
+  "purpose": "Material Issue"
  }
 ]

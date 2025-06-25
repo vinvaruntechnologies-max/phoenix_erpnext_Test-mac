@@ -83,7 +83,11 @@ def load_exploded_se_items(doc):
         doc = frappe.parse_json(doc)
     if isinstance(doc, dict):
         doc = frappe.get_doc(doc)
-    if doc.stock_entry_type == "Manufacture":
+    if doc.stock_entry_type not in [
+        "Material Issue",
+        "Material Transfer for Manufacture",
+        "Destruction",
+    ]:
         return
     doc.set("custom_exploded_items", [])  # Clear existing data
 

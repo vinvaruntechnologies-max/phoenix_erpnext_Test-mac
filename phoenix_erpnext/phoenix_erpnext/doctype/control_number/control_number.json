@@ -182,7 +182,7 @@
   },
   {
    "fieldname": "reference_document_date",
-   "fieldtype": "Data",
+   "fieldtype": "Date",
    "label": "Reference Document Date",
    "read_only": 1
   },
@@ -266,7 +266,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-24 15:59:37.641212",
+ "modified": "2025-06-25 20:55:48.448274",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",

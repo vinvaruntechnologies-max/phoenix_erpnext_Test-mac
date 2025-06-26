@@ -52,6 +52,7 @@ fixtures = [
                     "Material Request",
                     "Workstation",
                     "Production Plan",
+                    "Item Price"
                 ],
             ]
         ],
@@ -122,6 +123,7 @@ fixtures = [
                     "Material Request",
                     "Workstation",
                     "Production Plan",
+                    "Item Price"
                 ],
             ]
         ],

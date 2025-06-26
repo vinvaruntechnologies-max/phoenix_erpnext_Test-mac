@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "autoname": "naming_series:",
  "creation": "2025-04-04 07:10:00.867100",
  "doctype": "DocType",
@@ -12,16 +13,19 @@
   "reference_name",
   "reference_document_status",
   "reference_document_date",
-  "no_of_containers",
+  "reference_document_time",
+  "child_row_reference_doctype",
+  "child_row_name",
   "column_break_vmpc",
   "item_code",
   "item_name",
   "item_quantity",
+  "rejected_quantity",
   "returned_quantity",
   "item_uom",
-  "container_quantity",
   "supplier",
   "manufacturer",
+  "no_of_containers",
   "section_break_qqid",
   "column_break_ebyy",
   "arn_number",
@@ -33,8 +37,10 @@
   "batch",
   "mfg_date",
   "expiry_date",
-  "sampled_quantity",
-  "retest_date"
+  "retest_date",
+  "sample_quantity",
+  "section_break_pmki",
+  "control_number_activity"
  ],
  "fields": [
   {
@@ -76,16 +82,11 @@
   },
   {
    "default": "0",
+   "description": "Balance Available Accepted Qty",
    "fieldname": "item_quantity",
-   "fieldtype": "Int",
+   "fieldtype": "Float",
    "label": "Item Quantity",
    "non_negative": 1,
-   "read_only": 1
-  },
-  {
-   "fieldname": "container_quantity",
-   "fieldtype": "Data",
-   "label": "Container Quantity",
    "read_only": 1
   },
   {
@@ -113,9 +114,8 @@
   },
   {
    "fieldname": "arn_number",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "ARN Number",
-   "options": "Quality Inspection",
    "read_only": 1
   },
   {
@@ -161,12 +161,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "sampled_quantity",
-   "fieldtype": "Data",
-   "label": "Sampled Quantity",
-   "read_only": 1
-  },
-  {
    "fieldname": "supplier",
    "fieldtype": "Link",
    "label": "Supplier",
@@ -188,18 +182,19 @@
   },
   {
    "fieldname": "reference_document_date",
-   "fieldtype": "Data",
+   "fieldtype": "Date",
    "label": "Reference Document Date",
    "read_only": 1
   },
   {
    "default": "0",
    "fieldname": "returned_quantity",
-   "fieldtype": "Int",
+   "fieldtype": "Float",
    "label": "Returned Quantity",
    "read_only": 1
   },
   {
+   "description": "Initial Receipt Container Count",
    "fieldname": "no_of_containers",
    "fieldtype": "Int",
    "label": " No Of Containers",
@@ -223,13 +218,55 @@
    "fieldtype": "Date",
    "label": "Retest Date",
    "read_only": 1
+  },
+  {
+   "fieldname": "sample_quantity",
+   "fieldtype": "Float",
+   "label": "Sample Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "child_row_reference_doctype",
+   "fieldtype": "Data",
+   "label": "Child Row Reference Doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "child_row_name",
+   "fieldtype": "Data",
+   "label": "Child Row Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_document_time",
+   "fieldtype": "Time",
+   "label": "Reference Document Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "control_number_activity",
+   "fieldtype": "Table",
+   "label": "Control Number Activity",
+   "options": "Control Number Activity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_pmki",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "description": "Rejected Qty",
+   "fieldname": "rejected_quantity",
+   "fieldtype": "Float",
+   "label": "Rejected Quantity",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
- "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-04-11 16:06:14.793588",
+ "modified": "2025-06-25 20:55:48.448274",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Number",
@@ -295,6 +332,7 @@
    "delete": 1,
    "email": 1,
    "export": 1,
+   "import": 1,
    "print": 1,
    "read": 1,
    "report": 1,
@@ -304,6 +342,7 @@
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "arn_number,batch,item_quantity",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

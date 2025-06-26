@@ -856,5 +856,70 @@
   "restrict_to_domain": null,
   "role_name": "Accounts Approver",
   "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 1,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2025-05-25 19:59:42.108834",
+  "name": "QA Approver PBPL",
+  "restrict_to_domain": null,
+  "role_name": "QA Approver PBPL",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 1,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2025-05-25 19:59:34.086188",
+  "name": "Production Approver PBPL",
+  "restrict_to_domain": null,
+  "role_name": "Production Approver PBPL",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2025-05-25 15:18:26.365061",
+  "name": "Production Approver Puducherry - PBPL",
+  "restrict_to_domain": null,
+  "role_name": "Production Approver Puducherry - PBPL",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2025-05-25 15:18:44.882745",
+  "name": "Production Approver Assam - PBPL",
+  "restrict_to_domain": null,
+  "role_name": "Production Approver Assam - PBPL",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2025-05-25 15:18:55.061795",
+  "name": "Production Approver Assam - PL",
+  "restrict_to_domain": null,
+  "role_name": "Production Approver Assam - PL",
+  "two_factor_auth": 0
  }
 ]

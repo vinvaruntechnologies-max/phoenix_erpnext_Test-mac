@@ -15,6 +15,7 @@ fixtures = [
                 [
                     "BOM",
                     "BOM Item",
+                    "BOM Operation",
                     "Item",
                     "Item Group",
                     "Manufacturer",
@@ -31,7 +32,26 @@ fixtures = [
                     "Quality Inspection Reading",
                     "Quality Inspection Parameter",
                     "Quality Inspection Parameter Group",
-                    "Control Number"
+                    "Control Number",
+                    "Sales Order",
+                    "Sales Order Item",
+                    "Sales Invoice",
+                    "Sales Invoice Item",
+                    "Work Order",
+                    "Work Order Item",
+                    "Stock Entry",
+                    "Stock Entry Detail",
+                    "Delivery Note ",
+                    "Pick List",
+                    "Delivery Note Item",
+                    "Packing Slip Item",
+                    "Packing Slip",
+                    "Company",
+                    "Job Card",
+                    "Warehouse",
+                    "Material Request",
+                    "Workstation",
+                    "Production Plan",
                 ],
             ]
         ],
@@ -63,6 +83,7 @@ fixtures = [
                 [
                     "BOM",
                     "BOM Item",
+                    "BOM Operation",
                     "Cost Sheet",
                     "Item",
                     "Item Group Counter",
@@ -81,19 +102,41 @@ fixtures = [
                     "Purchase Invoice",
                     "Purchase Receipt",
                     "Purchase Receipt Item",
-                    "Control Number"
+                    "Control Number",
+                    "Sales Order",
+                    "Sales Order Item",
+                    "Sales Invoice",
+                    "Sales Invoice Item",
+                    "Work Order",
+                    "Work Order Item",
+                    "Stock Entry",
+                    "Stock Entry Detail",
+                    "Delivery Note ",
+                    "Pick List",
+                    "Delivery Note Item",
+                    "Packing Slip Item",
+                    "Packing Slip",
+                    "Company",
+                    "Job Card",
+                    "Warehouse",
+                    "Material Request",
+                    "Workstation",
+                    "Production Plan",
                 ],
             ]
         ],
     },
     {
         "doctype": "Server Script",
-        "filters": [["reference_doctype", "in", ["BOM", "Manufacturer", "Quality Inspection"]]],
+        "filters": [
+            ["reference_doctype", "in", ["BOM", "Manufacturer", "Quality Inspection"]]
+        ],
     },
     {"doctype": "Label Contains"},  # Ensure these are custom Doctypes
     {"doctype": "Type Of Pack"},
     {"doctype": "Type Of Formulation"},
     {"doctype": "Pack Style"},
+    {"doctype": "Port"},
     {
         "doctype": "Notification",
         "filters": [
@@ -101,9 +144,10 @@ fixtures = [
                 "document_type",
                 "in",
                 [
-                 "Purchase Receipt",
-                 "Purchase Invoice",
-                 "Purchase Order"
+                    "Purchase Receipt",
+                    "Purchase Invoice",
+                    "Purchase Order",
+                    "Sales order",
                 ],
             ]
         ],
@@ -118,10 +162,14 @@ fixtures = [
                     "PO Approval V1",
                     "Purchase invoice Approval V1",  # disabled
                     "Purchase Receipt Approval V1",  # disabled
-                    "Purchase invoice Approval V2", #disabled
-                    "Purchase Receipt Approval V2", # disabled
-                    "Purchase Receipt Approval V3",
-                    "Purchase invoice Approval V3"
+                    "Purchase invoice Approval V2",  # disabled
+                    "Purchase Receipt Approval V2",  # disabled
+                    "Purchase Receipt Approval V3",  # disabled
+                    "Purchase Receipt Approval V4",
+                    "Purchase invoice Approval V3",
+                    "SO Approval V1",
+                    "Stock Entry V1",
+                    "Preshipment Workflow V1",
                 ],
             ]
         ],
@@ -146,6 +194,7 @@ fixtures = [
         "doctype": "Role",
     },
     {"doctype": "Address Template"},
+    {"doctype": "Stock Entry Type"},
     # {"doctype": "Item Group"}
 ]
 
@@ -190,8 +239,18 @@ fixtures = [
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 doctype_js = {
     "Purchase Receipt": "public/js/purchase_receipt_item.js",
-    "Quality Inspection": "public/js/quality_inspection.js",
-    "Purchase Invoice": "public/js/purchase_invoice.js"
+    # "Quality Inspection": "public/js/quality_inspection.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js",
+    "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
+    "Work Order": "phoenix_erpnext/client_scripts/work_order.js",
+    "Stock Entry": "phoenix_erpnext/client_scripts/stock_entry.js",
+    "Delivery Note": "phoenix_erpnext/client_scripts/delivery_note.js",
+    "Sales Invoice": "phoenix_erpnext/client_scripts/sales_invoice.js",
+    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
+    "BOM": "phoenix_erpnext/client_scripts/bom.js",
+    "Job Card": "phoenix_erpnext/client_scripts/job_card.js",
+    "Packing Slip": "phoenix_erpnext/client_scripts/packing_slip.js",
+    "Production Plan": "phoenix_erpnext/client_scripts/production_plan.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -289,7 +348,64 @@ override_doctype_class = {
 doc_events = {
     "Quality Inspection": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_qi_naming_series"
-    }
+    },
+    "Work Order": {
+        "before_save": "phoenix_erpnext.phoenix_erpnext.custom.work_order.fetch_fields_from_sales_order_item",
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_wo_naming_series",
+        "on_change": "phoenix_erpnext.phoenix_erpnext.custom.work_order.on_change",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.work_order.before_insert",
+    },
+    "Packing Slip": {
+        "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_submit",
+        "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.packing_slip.on_cancel",
+    },
+    "Sales Order": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.before_insert",
+    },
+    "Stock Entry": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series",
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_insert",
+        "before_validate": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.before_validate",
+        "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_submit",
+        "on_cancel": "phoenix_erpnext.phoenix_erpnext.custom.stock_entry.on_cancel",
+    },
+    "Material Request": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_mr_naming_series",
+        "on_change": "phoenix_erpnext.phoenix_erpnext.custom.material_request.on_change",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.material_request.before_insert",
+    },
+    "Sales Invoice": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_invoice.before_insert",
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_si_naming_series",
+    },
+    "BOM": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
+    },
+    "Job Card": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_jc_naming_series"
+    },
+    "Pick List": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pl_naming_series"
+    },
+    "Production Plan": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_pp_naming_series",
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.production_plan.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.production_plan.before_insert",
+    },
+    "Delivery Note": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_dn_naming_series"
+    },
+    "Purchase Receipt": {
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.purchase_receipt.on_update",
+    },
+    #  "Delivery Note": {
+    #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
+    #     "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.before_insert",
+    #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.validate"
+    # },
     # "Purchase Order": {
     #     "validate": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.purchase_order_set_taxes_and_totals"
     # }

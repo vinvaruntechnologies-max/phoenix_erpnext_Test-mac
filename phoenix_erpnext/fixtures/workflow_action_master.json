@@ -16,9 +16,44 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2025-04-11 11:56:34.842929",
-  "name": "Quality Review",
-  "workflow_action_name": "Quality Review"
+  "modified": "2025-04-20 12:24:16.855404",
+  "name": "Accounts Review",
+  "workflow_action_name": "Accounts Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-04-20 12:26:03.279623",
+  "name": "Final Review",
+  "workflow_action_name": "Final Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-05-25 11:43:41.082248",
+  "name": "Dir. Review",
+  "workflow_action_name": "Dir. Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-05-25 11:47:47.681123",
+  "name": "Production Review",
+  "workflow_action_name": "Production Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-09 14:01:16.166724",
+  "name": "Generate",
+  "workflow_action_name": "Generate"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-09 14:21:47.303753",
+  "name": "Generated",
+  "workflow_action_name": "Generated"
  },
  {
   "docstatus": 0,
@@ -30,22 +65,36 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+  "modified": "2025-05-25 11:54:25.203667",
+  "name": "Stores Review",
+  "workflow_action_name": "Stores Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-09 14:22:19.633972",
+  "name": "Complete",
+  "workflow_action_name": "Complete"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-04-11 11:56:34.842929",
+  "name": "Quality Review",
+  "workflow_action_name": "Quality Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-05-25 11:51:28.486667",
+  "name": "QA Review",
+  "workflow_action_name": "QA Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
   "modified": "2024-10-29 12:12:49.978519",
   "name": "Approve",
   "workflow_action_name": "Approve"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2025-04-20 12:24:16.855404",
-  "name": "Accounts Review",
-  "workflow_action_name": "Accounts Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2025-04-20 12:26:03.279623",
-  "name": "Final Review",
-  "workflow_action_name": "Final Review"
  }
 ]

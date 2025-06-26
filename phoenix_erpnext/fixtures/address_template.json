@@ -4,7 +4,7 @@
   "docstatus": 0,
   "doctype": "Address Template",
   "is_default": 1,
-  "modified": "2025-04-03 15:28:55.537732",
+  "modified": "2025-05-12 15:33:50.546850",
   "name": "India",
   "template": "{{ address_line1 }}<br>{% if address_line2 %}{{ address_line2 }}<br>{% endif -%}{{ city }}<br>\n{% if gst_state %}{{ gst_state }}{% endif -%}\n{% if gst_state_number %}, State Code: {{ gst_state_number }}<br>{% endif -%}\n{% if pincode %}PIN Code: {{ pincode }}<br>{% endif -%}\n{{ country }}<br>\n{% if phone %}Phone: {{ phone }}<br>{% endif -%}\n{% if fax %}Fax: {{ fax }}<br>{% endif -%}\n{% if email_id %}Email: {{ email_id }}<br>{% endif -%}\n{% if gstin %}GSTIN: {{ gstin }}<br>{% endif -%}\n{% if custom_pan %}PAN: {{ custom_pan }}<br>{% endif -%}\n{% if custom_dl_1 %}DL No 1: {{ custom_dl_1 }}<br>{% endif -%}\n{% if custom_dl_2 %}DL No 2: {{ custom_dl_2 }}<br>{% endif -%}"
  },

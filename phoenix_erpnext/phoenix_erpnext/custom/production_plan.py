@@ -1,39 +1,6 @@
 import frappe
 import json
-
-
-def send_notification(doc, role, subject, message):
-    # users = ["rc@pbpl.net", "sv@pbpl.net", "supplychain@pbpl.net", "accounts@pbpl.net", "crm1@pbpl.net", "crm2@pbpl.net", "crm3@pbpl.net", "sales@pbpl.net", "nd@pbpl.net"]
-    # TODO: before live comment below and uncommenty above
-    users = ["navinrc98@icloud.com", "navintheboss1998@gmail.com"]
-    for user_id in users:
-        # * for email enable the below lines
-        email = frappe.db.get_value("User", user_id, "email")
-        # Email
-        if email:
-            frappe.sendmail(
-                recipients=[email],
-                subject=subject,
-                message=message,
-            )
-
-        # Avoid duplicate system notifications
-        if not frappe.db.exists(
-            "Notification Log",
-            {"subject": subject, "document_name": doc.name, "for_user": user_id},
-        ):
-            frappe.get_doc(
-                {
-                    "doctype": "Notification Log",
-                    "subject": subject,
-                    "email_content": message,
-                    "type": "Alert",
-                    "document_type": doc.doctype,
-                    "document_name": doc.name,
-                    "for_user": user_id,
-                }
-            ).insert(ignore_permissions=True)
-
+from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
 
 def before_insert(doc, method=None):
     if doc.amended_from:
@@ -151,10 +118,10 @@ def on_update(doc, method=None):
             # Notify QA
             qa_role = qa_role_map.get(cost_center)
             if qa_role:
-                stores_subject = (
-                    f"QA [Action]: A Production plan {doc.name} has been {state}"
+                subject = (
+                    f"{get_env_prefix()} QA [Action]: A Production plan {doc.name} has been {state}"
                 )
-                stores_message = (
+                message = (
                     f"Hello QA Team,<br>"
                     f"A Production Plan has been {state}, please create, configure and submit work order/s after verifying all the details ASAP or ignore if cancelled<br>"
                     f"<b>Status:</b> {state}<br>"
@@ -164,7 +131,7 @@ def on_update(doc, method=None):
                     f"<b>Finished Product Items To Mfg.:</b><br> {fg_table}<br><br>"
                     f"<b>Semi Finished Items To Mfg.:</b><br> {sfg_table}"
                 )
-                send_notification(doc, qa_role, stores_subject, stores_message)
+                send_notification(doc, qa_role, subject, message)
 
     # After sending notifications
     if current_status in notified_statuses:

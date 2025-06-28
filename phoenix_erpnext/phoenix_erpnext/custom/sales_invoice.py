@@ -1,39 +1,6 @@
 import frappe
 import json
-
-
-def send_notification(doc, role, subject, message):
-    # users = ["rc@pbpl.net", "sv@pbpl.net", "supplychain@pbpl.net", "accounts@pbpl.net", "crm1@pbpl.net", "crm2@pbpl.net", "crm3@pbpl.net", "sales@pbpl.net", "nd@pbpl.net"]
-    # TODO: before live comment below and uncommenty above
-    users = ["navinrc98@icloud.com", "navintheboss1998@gmail.com"]
-    for user_id in users:
-        # * for email enable the below lines
-        email = frappe.db.get_value("User", user_id, "email")
-        # Email
-        if email:
-            frappe.sendmail(
-                recipients=[email],
-                subject=subject,
-                message=message,
-            )
-
-        # Avoid duplicate system notifications
-        if not frappe.db.exists(
-            "Notification Log",
-            {"subject": subject, "document_name": doc.name, "for_user": user_id},
-        ):
-            frappe.get_doc(
-                {
-                    "doctype": "Notification Log",
-                    "subject": subject,
-                    "email_content": message,
-                    "type": "Alert",
-                    "document_type": doc.doctype,
-                    "document_name": doc.name,
-                    "for_user": user_id,
-                }
-            ).insert(ignore_permissions=True)
-
+from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
 
 def before_insert(doc, method=None):
     if doc.amended_from:
@@ -60,7 +27,7 @@ def on_update(doc, method=None):
     item_lines = ""
     for item in doc.items:
         item_lines += f"{item.item_code}: {item.item_name}<br>"
-    subject = f"{doc.cost_center} Billing [Info]: {doc.custom_domestic_or_export or ''} Sales Invoice {doc.name} - {state.lower()}"
+    subject = f"{get_env_prefix()} {doc.cost_center} Billing [Info]: {doc.custom_domestic_or_export or ''} Sales Invoice {doc.name} - {state.lower()}"
     message = (
         f"Hello,<br>"
         f"Sales Invoice has been {state.lower()} successfully with the below details:<br>"
@@ -72,7 +39,7 @@ def on_update(doc, method=None):
         f"<b>Items:</b><br>{item_lines}"
     )
 
-    send_notification(doc, "All", subject, message)
+    send_notification(doc, "Billing Recipients", subject, message)
 
     # After sending notifications
     if current_status in notified_statuses:

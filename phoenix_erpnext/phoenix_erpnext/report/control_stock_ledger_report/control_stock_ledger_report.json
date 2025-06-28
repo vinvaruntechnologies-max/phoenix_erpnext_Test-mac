@@ -10,7 +10,7 @@
  "idx": 0,
  "is_standard": "Yes",
  "letterhead": null,
- "modified": "2025-04-11 16:17:02.543253",
+ "modified": "2025-06-28 15:49:21.521970",
  "modified_by": "Administrator",
  "module": "Phoenix Erpnext",
  "name": "Control Stock Ledger Report",
@@ -28,6 +28,9 @@
   },
   {
    "role": "Quality Manager"
+  },
+  {
+   "role": "Manufacturing User"
   }
  ],
  "timeout": 0

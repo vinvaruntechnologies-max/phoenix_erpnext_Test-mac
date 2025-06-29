@@ -123,7 +123,7 @@ def on_update(doc, method=None):
                 )
                 message = (
                     f"Hello QA Team,<br>"
-                    f"A Production Plan has been {state}, please create, configure and submit work order/s after verifying all the details ASAP or ignore if cancelled<br>"
+                    f"A Production Plan has been {state}, please create batch names for the items, configure and submit work order/s after verifying all the details ASAP or ignore if cancelled<br>"
                     f"<b>Status:</b> {state}<br>"
                     f"<b>Cost Center:</b> {cost_center}<br>"
                     f"<b>Linked Production Plan:</b> <a href='{production_plan_link}' target='_blank'>{doc.name}</a><br><br>"

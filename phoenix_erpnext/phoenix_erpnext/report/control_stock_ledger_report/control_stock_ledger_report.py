@@ -114,13 +114,13 @@ def get_columns():
         },
         {"label": _("Assay"), "fieldname": "assay", "fieldtype": "Data", "width": 80},
         {"label": _("LOD"), "fieldname": "lod", "fieldtype": "Data", "width": 80},
-        {
-            "label": _("Warehouse"),
-            "fieldname": "warehouse",
-            "fieldtype": "Link",
-            "options": "Warehouse",
-            "width": 120,
-        },
+        # {
+        #     "label": _("Warehouse"),
+        #     "fieldname": "warehouse",
+        #     "fieldtype": "Link",
+        #     "options": "Warehouse",
+        #     "width": 120,
+        # },
         {
             "label": _("Reference Document"),
             "fieldname": "reference_doctype",
@@ -157,7 +157,6 @@ def get_data(filters):
         "company",
         "item_code",
         "name",
-        "reference_name",
         "batch"
     ]:
         if filters.get(field):
@@ -185,18 +184,18 @@ def get_data(filters):
     )
 
     # Pull warehouse from reference doc if available
-    for row in data:
-        row["warehouse"] = ""
-        if row.get("reference_doctype") and row.get("reference_name"):
-            try:
-                ref_doc = frappe.get_doc(
-                    row["reference_doctype"], row["reference_name"]
-                )
-                if hasattr(ref_doc, "set_warehouse"):
-                    row["warehouse"] = ref_doc.set_warehouse
-                elif hasattr(ref_doc, "items") and ref_doc.items:
-                    row["warehouse"] = ref_doc.items[0].warehouse
-            except:
-                pass
+    # for row in data:
+    #     row["warehouse"] = ""
+    #     if row.get("reference_doctype") and row.get("reference_name"):
+    #         try:
+    #             ref_doc = frappe.get_doc(
+    #                 row["reference_doctype"], row["reference_name"]
+    #             )
+    #             if hasattr(ref_doc, "set_warehouse"):
+    #                 row["warehouse"] = ref_doc.set_warehouse
+    #             elif hasattr(ref_doc, "items") and ref_doc.items:
+    #                 row["warehouse"] = ref_doc.items[0].warehouse
+    #         except:
+    #             pass
 
     return data

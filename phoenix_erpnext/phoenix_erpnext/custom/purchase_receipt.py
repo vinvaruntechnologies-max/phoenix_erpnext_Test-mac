@@ -1,52 +1,6 @@
 import frappe
 import json
-
-
-def get_users_by_role(role):
-    return frappe.get_all(
-        "Has Role", filters={"role": role}, fields=["parent as user"], distinct=True
-    )
-
-
-def get_active_users_by_role(role):
-    users = get_users_by_role(role)
-    return [
-        user["user"]
-        for user in users
-        if frappe.db.get_value("User", user["user"], "enabled") == 1
-    ]
-
-
-def send_notification(doc, role, subject, message):
-    # users = get_active_users_by_role(role)
-    # TODO: before live comment below and uncommenty above
-    users = ["navinrc98@icloud.com", "navintheboss1998@gmail.com"]
-    for user_id in users:
-        # * for email
-        email = frappe.db.get_value("User", user_id, "email")
-        # Email
-        if email:
-            frappe.sendmail(
-                recipients=[email],
-                subject=subject,
-                message=message,
-            )
-        # Avoid duplicate system notifications
-        if not frappe.db.exists(
-            "Notification Log",
-            {"subject": subject, "document_name": doc.name, "for_user": user_id},
-        ):
-            frappe.get_doc(
-                {
-                    "doctype": "Notification Log",
-                    "subject": subject,
-                    "email_content": message,
-                    "type": "Alert",
-                    "document_type": doc.doctype,
-                    "document_name": doc.name,
-                    "for_user": user_id,
-                }
-            ).insert(ignore_permissions=True)
+from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
 
 
 def before_insert(doc, method=None):
@@ -83,7 +37,7 @@ def on_update(doc, method=None):
         qc_role = qc_role_map.get(cost_center)
         # Notify QC
         if qc_role:
-            qc_subject = f"QC [Action]: QC Tests needed for  Purchase Receipt: {doc.name} with status {doc.workflow_state}"
+            qc_subject = f"{get_env_prefix()} QC [Action]: QC Tests needed for  Purchase Receipt: {doc.name} with status {doc.workflow_state}"
             qc_message = (
                 f"Hello QC Team,<br>"
                 f"Please raise Quality Inspection and generate RM/PM COA for Purchase Receipt. Once generated kindly approve the request / contact purchase in case of over receipt.<br>"

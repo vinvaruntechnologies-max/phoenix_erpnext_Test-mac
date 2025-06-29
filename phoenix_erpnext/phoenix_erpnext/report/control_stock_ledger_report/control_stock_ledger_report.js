@@ -27,11 +27,5 @@ frappe.query_reports["Control Stock Ledger Report"] = {
       fieldtype: "Link",
       options: "Batch",
     },
-    {
-      fieldname: "reference_name",
-      label: "Reference Id",
-      fieldtype: "Dynamic Link",
-      options: "reference_doctype",
-    },
   ],
 };

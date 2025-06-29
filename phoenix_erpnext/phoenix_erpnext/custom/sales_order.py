@@ -1,54 +1,6 @@
 import frappe
 import json
-
-
-def get_users_by_role(role):
-    return frappe.get_all(
-        "Has Role", filters={"role": role}, fields=["parent as user"], distinct=True
-    )
-
-
-def get_active_users_by_role(role):
-    users = get_users_by_role(role)
-    return [
-        user["user"]
-        for user in users
-        if frappe.db.get_value("User", user["user"], "enabled") == 1
-    ]
-
-
-def send_notification(doc, role, subject, message):
-    # users = get_active_users_by_role(role)
-    # TODO: before live comment below and uncommenty above
-    users = ["navinrc98@icloud.com", "navintheboss1998@gmail.com"]
-    for user_id in users:
-        # * for email enable the below lines
-        email = frappe.db.get_value("User", user_id, "email")
-        # Email
-        if email:
-            frappe.sendmail(
-                recipients=[email],
-                subject=subject,
-                message=message,
-            )
-
-        # Avoid duplicate system notifications
-        if not frappe.db.exists(
-            "Notification Log",
-            {"subject": subject, "document_name": doc.name, "for_user": user_id},
-        ):
-            frappe.get_doc(
-                {
-                    "doctype": "Notification Log",
-                    "subject": subject,
-                    "email_content": message,
-                    "type": "Alert",
-                    "document_type": doc.doctype,
-                    "document_name": doc.name,
-                    "for_user": user_id,
-                }
-            ).insert(ignore_permissions=True)
-
+from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
 
 def before_insert(doc, method=None):
     if doc.amended_from:
@@ -107,7 +59,7 @@ def on_update(doc, method=None):
         role = center_role_map.get(center)
 
     if role:
-        subject = f"Approval [Action]: {doc.custom_domestic_or_export or ''} Sales Order {doc.name} - {state}"
+        subject = f"{get_env_prefix()} Approval [Action]: {doc.custom_domestic_or_export or ''} Sales Order {doc.name} - {state}"
         message = (
             f"Hello,<br>"
             f"Approval Action Needed for the Sales Order<br>"
@@ -184,11 +136,11 @@ def notify_role_for_mrp_update(sales_order_name):
     items = frappe.db.get_all(
         "Sales Order Item",
         filters={"parent": sales_order_name},
-        fields=["item_code", "item_name", "custom_mrp"]
+        fields=["item_code", "item_name"]
     )
 
     item_rows = "".join([
-        f"<tr><td>{i.item_code}</td><td>{i.item_name}</td><td>{i.custom_mrp or ''}</td></tr>"
+        f"<tr><td>{i.item_code}</td><td>{i.item_name}</td></tr>"
         for i in items
     ])
     item_table = f"""
@@ -197,7 +149,6 @@ def notify_role_for_mrp_update(sales_order_name):
                 <tr>
                     <th>Item Code</th>
                     <th>Item Name</th>
-                    <th>MRP</th>
                 </tr>
             </thead>
             <tbody>{item_rows}</tbody>
@@ -205,16 +156,16 @@ def notify_role_for_mrp_update(sales_order_name):
     """
 
     updated_by = frappe.session.user
-    subject = f"MRP Updated in Sales Order: {sales_order_name}"
+    subject = f"{get_env_prefix()} MRP Updated in Sales Order: {sales_order_name}"
     message = f"""
         Hello,<br>
-        The MRP in Sales Order <b>{sales_order_name}</b> has been updated.<br><br>
+        The MRP in Sales Order <b>{sales_order_name}</b> has been updated. Check the below SO for the updated value.<br><br>
         <b>Updated By:</b> {frappe.utils.get_fullname(updated_by)} ({updated_by})<br>
         <b>Company:</b> {so.company}<br>
         <b>Customer:</b> {so.customer}<br>
         <b>Cost Center:</b> {so.cost_center}<br>
         <b>Sales Order:</b> <a href="{frappe.utils.get_url_to_form('Sales Order', sales_order_name)}">{sales_order_name}</a><br><br>
-        <b>Updated Item MRP Details:</b><br>{item_table}
+        <b>MRP Updated for:</b><br>{item_table}
     """
 
     # Send notification and email for all resolved roles

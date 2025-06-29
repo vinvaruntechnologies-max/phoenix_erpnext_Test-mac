@@ -1,53 +1,6 @@
 import frappe
 import json
-
-
-def get_users_by_role(role):
-    return frappe.get_all(
-        "Has Role", filters={"role": role}, fields=["parent as user"], distinct=True
-    )
-
-
-def get_active_users_by_role(role):
-    users = get_users_by_role(role)
-    return [
-        user["user"]
-        for user in users
-        if frappe.db.get_value("User", user["user"], "enabled") == 1
-    ]
-
-
-def send_notification(doc, role, subject, message):
-    # users = get_active_users_by_role(role)
-    # TODO: before live comment below and uncommenty above
-    users = ["navinrc98@icloud.com", "navintheboss1998@gmail.com"]
-    for user_id in users:
-        # * for email
-        email = frappe.db.get_value("User", user_id, "email")
-        # Email
-        if email:
-            frappe.sendmail(
-                recipients=[email],
-                subject=subject,
-                message=message,
-            )
-        # Avoid duplicate system notifications
-        if not frappe.db.exists(
-            "Notification Log",
-            {"subject": subject, "document_name": doc.name, "for_user": user_id},
-        ):
-            frappe.get_doc(
-                {
-                    "doctype": "Notification Log",
-                    "subject": subject,
-                    "email_content": message,
-                    "type": "Alert",
-                    "document_type": doc.doctype,
-                    "document_name": doc.name,
-                    "for_user": user_id,
-                }
-            ).insert(ignore_permissions=True)
-
+from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
 
 def before_insert(doc, method=None):
     if doc.amended_from:
@@ -73,7 +26,7 @@ def on_change(doc, method=None):
     material_request_link = frappe.utils.get_url_to_form("Material Request", doc.name)
     if doc.docstatus == 1 and doc.status == "Pending":
         # Notify Purchase Users on submission
-        subject = f"Purchase [Action]: Material Request {doc.name} Submitted"
+        subject = f"{get_env_prefix()} Purchase [Action]: Material Request {doc.name} Submitted"
         message = (
             f"Hello Purchase Team,<br>"
             f"please process the Material Request and kindly procure the items requested.<br>"
@@ -108,7 +61,7 @@ def on_change(doc, method=None):
                     )
                     qa_role = qa_role_map.get(cost_center)
                     if qa_role:
-                        subject = f"QA [Info]: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        subject = f"{get_env_prefix()} QA [Info]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         message = (
                             f"Hello QA Team,<br>"
                             f"Materials have been procured. Verify if everything looks good and wait for the production plan to be created by prod. team,<br>"
@@ -121,7 +74,7 @@ def on_change(doc, method=None):
                     # Notify Production Approver
                     prod_role = production_role_map.get(cost_center)
                     if prod_role:
-                        prod_subject = f"Production [Action]: Material Request {doc.name} Received for the SO {item.sales_order}"
+                        prod_subject = f"{get_env_prefix()} Production [Action]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         prod_message = (
                             f"Hello Production Team,<br>"
                             f"Materials have been procured. Please create a new production plan for the sales order<br>"

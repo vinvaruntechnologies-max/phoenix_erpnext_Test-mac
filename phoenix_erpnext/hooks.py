@@ -369,6 +369,7 @@ doc_events = {
     "Sales Order": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update",
         "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.before_insert",
+        "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_submit",
     },
     "Stock Entry": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series",

@@ -1,6 +1,10 @@
 import frappe
 import json
-from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
+from phoenix_erpnext.phoenix_erpnext.utils.utils import (
+    get_env_prefix,
+    send_notification,
+)
+
 
 def before_insert(doc, method=None):
     if doc.amended_from:
@@ -81,6 +85,29 @@ def on_update(doc, method=None):
         )
 
 
+def on_submit(doc, method=None):
+    production_role_map = {
+        "Puducherry - PBPL": "Production Approver Puducherry - PBPL",
+        "Assam - PBPL": "Production Approver Assam - PBPL",
+        "Assam - PL": "Production Approver Assam - PL",
+    }
+    center = doc.cost_center
+    role = None
+    sales_order_link = frappe.utils.get_url_to_form("Sales Order", doc.name)
+    role = production_role_map.get(center)
+    if role:
+        subject = f"{get_env_prefix()} Production [Action]: {doc.custom_domestic_or_export or ''} Sales Order {doc.name} - Submitted"
+        message = (
+            f"Hello,<br>"
+            f"This SO is now submitted, Please create a new production plan for this sales order, Check the required raw materials and wait for the materials to be received before submitting the Production plan<br>"
+            f"<b>Company:</b> {doc.company}<br>"
+            f"<b>Customer:</b> {doc.customer}<br>"
+            f"<b>Cost Center:</b> {doc.cost_center}<br>"
+            f"<b>Linked Sales Order:</b> <a href='{sales_order_link}' target='_blank'>{doc.name}</a><br>"
+            f"<b>Status:</b> Submitted<br>"
+        )
+        send_notification(doc, role, subject, message)
+
 @frappe.whitelist()
 def notify_role_for_mrp_update(sales_order_name):
     # Only notify in these workflow states
@@ -89,15 +116,21 @@ def notify_role_for_mrp_update(sales_order_name):
         "Pending Production Review",
         "Pending QA Review",
         "Pending Stores Review",
-        "Approved"
+        "Approved",
     ]
 
     # Fetch only necessary fields from Sales Order
     so = frappe.db.get_value(
         "Sales Order",
         sales_order_name,
-        ["workflow_state", "cost_center", "company", "customer", "custom_domestic_or_export"],
-        as_dict=True
+        [
+            "workflow_state",
+            "cost_center",
+            "company",
+            "customer",
+            "custom_domestic_or_export",
+        ],
+        as_dict=True,
     )
 
     if not so or so.workflow_state not in states_to_notify_on_mrp_update:
@@ -136,13 +169,12 @@ def notify_role_for_mrp_update(sales_order_name):
     items = frappe.db.get_all(
         "Sales Order Item",
         filters={"parent": sales_order_name},
-        fields=["item_code", "item_name"]
+        fields=["item_code", "item_name"],
     )
 
-    item_rows = "".join([
-        f"<tr><td>{i.item_code}</td><td>{i.item_name}</td></tr>"
-        for i in items
-    ])
+    item_rows = "".join(
+        [f"<tr><td>{i.item_code}</td><td>{i.item_name}</td></tr>" for i in items]
+    )
     item_table = f"""
         <table border='1' cellpadding='5' cellspacing='0'>
             <thead>
@@ -164,7 +196,7 @@ def notify_role_for_mrp_update(sales_order_name):
         <b>Company:</b> {so.company}<br>
         <b>Customer:</b> {so.customer}<br>
         <b>Cost Center:</b> {so.cost_center}<br>
-        <b>Sales Order:</b> <a href="{frappe.utils.get_url_to_form('Sales Order', sales_order_name)}">{sales_order_name}</a><br><br>
+        <b>Sales Order:</b> <a href="{frappe.utils.get_url_to_form("Sales Order", sales_order_name)}">{sales_order_name}</a><br><br>
         <b>MRP Updated for:</b><br>{item_table}
     """
 
@@ -174,7 +206,7 @@ def notify_role_for_mrp_update(sales_order_name):
             doc=frappe._dict(name=sales_order_name, doctype="Sales Order"),
             role=role,
             subject=subject,
-            message=message
+            message=message,
         )
 
     return "Notification sent."

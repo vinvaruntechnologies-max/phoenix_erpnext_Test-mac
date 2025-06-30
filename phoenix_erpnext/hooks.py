@@ -52,7 +52,8 @@ fixtures = [
                     "Material Request",
                     "Workstation",
                     "Production Plan",
-                    "Item Price"
+                    "Item Price",
+                    "Batch"
                 ],
             ]
         ],
@@ -123,7 +124,8 @@ fixtures = [
                     "Material Request",
                     "Workstation",
                     "Production Plan",
-                    "Item Price"
+                    "Item Price",
+                    "Batch"
                 ],
             ]
         ],
@@ -403,6 +405,9 @@ doc_events = {
     "Purchase Receipt": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.purchase_receipt.on_update",
     },
+    "Batch": {
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_batch_naming_series",
+    },    
     #  "Delivery Note": {
     #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
     #     "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.before_insert",

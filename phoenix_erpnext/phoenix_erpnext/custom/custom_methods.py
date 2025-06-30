@@ -279,3 +279,15 @@ def set_dn_naming_series(doc, method=None):
     else:
         if wh_code:
             doc.naming_series = format_series("PRE", wh_code)  # Preshipment / DN naming
+
+
+# batch naming
+def set_batch_naming_series(doc, method=None):
+    if doc.batch_id and doc.item:
+        doc.name = f"{doc.item}-{doc.batch_id}"
+
+        # Optional uniqueness check
+        if frappe.db.exists("Batch", doc.name):
+            frappe.throw(
+                f"A batch with name {doc.name} already exists for the item {doc.item}. Please use a unique Batch ID. per item"
+            )

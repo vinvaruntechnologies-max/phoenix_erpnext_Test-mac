@@ -242,19 +242,22 @@ fixtures = [
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 doctype_js = {
-    "Purchase Receipt": "public/js/purchase_receipt_item.js",
-    # "Quality Inspection": "public/js/quality_inspection.js",
-    "Purchase Invoice": "public/js/purchase_invoice.js",
+    # "Purchase Receipt": "public/js/purchase_receipt_item.js", migrated to new folder
+    # "Quality Inspection": "public/js/quality_inspection.js", migrated to new folder
+    # "Purchase Invoice": "public/js/purchase_invoice.js", migrated to new folder
     "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
     "Work Order": "phoenix_erpnext/client_scripts/work_order.js",
     "Stock Entry": "phoenix_erpnext/client_scripts/stock_entry.js",
     "Delivery Note": "phoenix_erpnext/client_scripts/delivery_note.js",
     "Sales Invoice": "phoenix_erpnext/client_scripts/sales_invoice.js",
-    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
     "BOM": "phoenix_erpnext/client_scripts/bom.js",
     "Job Card": "phoenix_erpnext/client_scripts/job_card.js",
     "Packing Slip": "phoenix_erpnext/client_scripts/packing_slip.js",
     "Production Plan": "phoenix_erpnext/client_scripts/production_plan.js",
+    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
+    "Purchase Receipt": "phoenix_erpnext/client_scripts/purchase_receipt.js",
+    "Purchase Order": "phoenix_erpnext/client_scripts/purchase_order.js",
+    "Purchase Invoice": "phoenix_erpnext/client_scripts/purchase_invoice.js"
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

@@ -24,7 +24,9 @@ def before_insert(doc, method=None):
                 "Approved",
             ]
         )
-
+    
+    if doc.stock_entry_type == "Manufacture":
+        doc.inspection_required = 1
 
 def on_update(doc, method=None):
     if doc.stock_entry_type != "Manufacture":

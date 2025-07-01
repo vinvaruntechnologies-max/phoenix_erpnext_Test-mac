@@ -6,11 +6,6 @@ const valid_purposes_for_work_order = [
 ];
 
 frappe.ui.form.on("Stock Entry", {
-  setup(frm) {
-    if (frm.doc.stock_entry_type === "Manufacture") {
-      frm.set_value("inspection_required", 1);
-    }
-  },
   onload: function (frm) {
     if (
       frm.doc.work_order &&

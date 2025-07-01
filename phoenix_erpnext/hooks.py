@@ -53,7 +53,7 @@ fixtures = [
                     "Workstation",
                     "Production Plan",
                     "Item Price",
-                    "Batch"
+                    "Batch",
                 ],
             ]
         ],
@@ -125,7 +125,7 @@ fixtures = [
                     "Workstation",
                     "Production Plan",
                     "Item Price",
-                    "Batch"
+                    "Batch",
                 ],
             ]
         ],
@@ -172,10 +172,10 @@ fixtures = [
                     "Purchase Receipt Approval V4",
                     "Purchase invoice Approval V3",
                     "SO Approval V1",
-                    "Stock Entry V1", # disabled
-                    "Preshipment Workflow V1", # disabled
+                    "Stock Entry V1",  # disabled
+                    "Preshipment Workflow V1",  # disabled
                     "Stock Entry V2",
-                    "BOM Approval V1"
+                    "BOM Approval V1",
                 ],
             ]
         ],
@@ -260,7 +260,7 @@ doctype_js = {
     "Purchase Receipt": "phoenix_erpnext/client_scripts/purchase_receipt.js",
     "Purchase Order": "phoenix_erpnext/client_scripts/purchase_order.js",
     "Purchase Invoice": "phoenix_erpnext/client_scripts/purchase_invoice.js",
-    "Material Request": "phoenix_erpnext/client_scripts/material_request.js"
+    "Material Request": "phoenix_erpnext/client_scripts/material_request.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -393,7 +393,9 @@ doc_events = {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_si_naming_series",
     },
     "BOM": {
-        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series",
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.bom.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.bom.before_insert",
     },
     "Job Card": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_jc_naming_series"
@@ -414,7 +416,7 @@ doc_events = {
     },
     "Batch": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_batch_naming_series",
-    },    
+    },
     #  "Delivery Note": {
     #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
     #     "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.before_insert",

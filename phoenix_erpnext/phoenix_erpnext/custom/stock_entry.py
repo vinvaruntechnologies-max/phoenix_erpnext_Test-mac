@@ -66,13 +66,19 @@ def on_update(doc, method=None):
             fg_item_code = item.item_code
             fg_item_name = item.item_name
             fg_warehouse = item.t_warehouse
-    # warehouse_type
-    warehouse_type = frappe.db.get_value("Warehouse", fg_warehouse, "warehouse_type")
 
     if not fg_item_code:
         frappe.throw(
             "Finished Item not found in Stock Entry, recheck the items table as per correct format else contact support"
         )
+
+    if not fg_warehouse:
+        frappe.throw(
+            "FG / SFG warehouse not found in Stock Entry, recheck the items table as per correct format else contact support"
+        )
+    
+    # warehouse_type check for billing notif.
+    warehouse_type = frappe.db.get_value("Warehouse", fg_warehouse, "warehouse_type")
 
     qa_role_map = {
         "Puducherry - PBPL": "QA Approver Puducherry - PBPL",

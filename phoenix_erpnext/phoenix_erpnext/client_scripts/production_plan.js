@@ -1,4 +1,21 @@
 frappe.ui.form.on("Production Plan", {
+  refresh(frm) {
+    frm.set_query("sub_assembly_warehouse", () => ({
+      filters: [
+        ["company", "=", frm.doc.company],
+        ["is_group", "=", 0],
+        ["warehouse_type", "=", "WIP"],
+      ],
+    }));
+
+    frm.set_query("for_warehouse", () => ({
+      filters: [
+        ["company", "=", frm.doc.company],
+        ["is_group", "=", 0],
+        ["warehouse_type", "=", "Purchase"],
+      ],
+    }));
+  },
   validate(frm) {
     frm.trigger("set_cost_center_from_sales_orders");
     return frm.trigger("check_cost_centers");

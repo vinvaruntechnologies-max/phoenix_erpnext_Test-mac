@@ -258,7 +258,8 @@ doctype_js = {
     "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
     "Purchase Receipt": "phoenix_erpnext/client_scripts/purchase_receipt.js",
     "Purchase Order": "phoenix_erpnext/client_scripts/purchase_order.js",
-    "Purchase Invoice": "phoenix_erpnext/client_scripts/purchase_invoice.js"
+    "Purchase Invoice": "phoenix_erpnext/client_scripts/purchase_invoice.js",
+    "Material Request": "phoenix_erpnext/client_scripts/material_request.js"
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}

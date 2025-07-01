@@ -174,7 +174,8 @@ fixtures = [
                     "SO Approval V1",
                     "Stock Entry V1", # disabled
                     "Preshipment Workflow V1", # disabled
-                    "Stock Entry V2"
+                    "Stock Entry V2",
+                    "BOM Approval V1"
                 ],
             ]
         ],

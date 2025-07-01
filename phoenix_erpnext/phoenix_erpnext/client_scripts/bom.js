@@ -37,16 +37,17 @@ frappe.ui.form.on("BOM", {
         },
       };
     });
-
-    frm.fields_dict["operations"].grid.get_field("workstation").get_query =
-      function (doc, cdt, cdn) {
-        let row = locals[cdt][cdn];
-        return {
-          filters: {
-            custom_company: doc.company,
-          },
+    if (frm.doc.with_operations) {
+      frm.fields_dict["operations"].grid.get_field("workstation").get_query =
+        function (doc, cdt, cdn) {
+          let row = locals[cdt][cdn];
+          return {
+            filters: {
+              custom_company: doc.company,
+            },
+          };
         };
-      };
+    }
   },
   item: function (frm) {
     get_claim_items(frm);

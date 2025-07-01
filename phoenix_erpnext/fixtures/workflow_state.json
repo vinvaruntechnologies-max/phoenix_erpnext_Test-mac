@@ -75,15 +75,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-05-25 11:37:14.514065",
-  "name": "Pending Dir. Review",
-  "style": "Info",
-  "workflow_state_name": "Pending Dir. Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-03-15 19:54:25.873228",
   "name": "Pending Stores Review",
   "style": "Warning",
@@ -110,6 +101,24 @@
  {
   "docstatus": 0,
   "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-16 09:50:26.027703",
+  "name": "Draft",
+  "style": "Danger",
+  "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-05-25 11:37:14.514065",
+  "name": "Pending Dir. Review",
+  "style": "Info",
+  "workflow_state_name": "Pending Dir. Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
   "icon": "ok-sign",
   "modified": "2024-10-29 12:12:49.959714",
   "name": "Approved",
@@ -124,14 +133,5 @@
   "name": "Pending QA Review",
   "style": "Danger",
   "workflow_state_name": "Pending QA Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-16 09:50:26.027703",
-  "name": "Draft",
-  "style": "Danger",
-  "workflow_state_name": "Draft"
  }
 ]

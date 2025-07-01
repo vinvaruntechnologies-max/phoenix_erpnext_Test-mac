@@ -304,3 +304,17 @@ def load_issued_items_from_work_order(doc):
             )
 
     return doc
+
+
+def check_returnable_components(doc, method=None):
+    has_returnables = False
+    for item in doc.required_items:
+        transferred = flt(item.transferred_qty)
+        returned = flt(item.returned_qty)
+        consumed = flt(item.consumed_qty)
+
+        if consumed < (transferred - returned):
+            has_returnables = True
+            break
+
+    return has_returnables

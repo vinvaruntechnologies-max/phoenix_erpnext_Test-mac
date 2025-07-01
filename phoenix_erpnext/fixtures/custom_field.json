@@ -6618,7 +6618,7 @@
   "collapsible": 0,
   "collapsible_depends_on": null,
   "columns": 0,
-  "default": "[\"Not Started\", \"In Process\"]",
+  "default": "[\"Not Started\", \"In Process\", \"Completed\", \"Closed\"]",
   "depends_on": null,
   "description": null,
   "docstatus": 0,

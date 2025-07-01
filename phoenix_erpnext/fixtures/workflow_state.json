@@ -93,15 +93,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-05-25 11:38:21.358415",
-  "name": "Pending QA Review",
-  "style": "Danger",
-  "workflow_state_name": "Pending QA Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-03-15 19:54:25.873228",
   "name": "Pending Stores Review",
   "style": "Warning",
@@ -124,6 +115,15 @@
   "name": "Pending Purchase Review",
   "style": "Primary",
   "workflow_state_name": "Pending Purchase Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-05-25 11:38:21.358415",
+  "name": "Pending QA Review",
+  "style": "Danger",
+  "workflow_state_name": "Pending QA Review"
  },
  {
   "docstatus": 0,

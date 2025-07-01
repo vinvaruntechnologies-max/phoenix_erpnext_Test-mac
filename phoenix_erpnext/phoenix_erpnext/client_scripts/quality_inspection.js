@@ -198,9 +198,11 @@ function update_result_percentage(cdt, cdn) {
 function get_claim_items(frm, force = false) {
   if (
     frm.doc.item_code &&
-    ["Finished Product", "Finished Food Product"].includes(
-      frm.doc.custom_item_group
-    )
+    [
+      "Finished Product",
+      "Finished Food Product",
+      "Semi Finished Product",
+    ].includes(frm.doc.custom_item_group)
   ) {
     // Only fetch/populate if table is empty or if reset
     if (

@@ -66,6 +66,8 @@ def set_qi_naming_series(doc, method=None):
                         suffix = "FFP"
                     elif "Finished Product" in item_group:
                         suffix = "FP"
+                    elif "Semi Finished Product" in item_group:
+                        suffix = "SFP"
                     else:
                         suffix = "OFP"
                     break  # Use first finished item only

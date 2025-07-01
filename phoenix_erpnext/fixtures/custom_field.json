@@ -20552,7 +20552,7 @@
   "label": "Cost Center",
   "length": 0,
   "link_filters": null,
-  "mandatory_depends_on": null,
+  "mandatory_depends_on": "eval:doc.__islocal",
   "modified": "2025-05-04 16:47:36.010578",
   "module": null,
   "name": "Stock Entry-custom_cost_center",

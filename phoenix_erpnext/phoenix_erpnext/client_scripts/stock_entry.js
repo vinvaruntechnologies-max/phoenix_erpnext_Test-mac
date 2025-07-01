@@ -6,6 +6,11 @@ const valid_purposes_for_work_order = [
 ];
 
 frappe.ui.form.on("Stock Entry", {
+  setup(frm) {
+    if (frm.doc.stock_entry_type === "Manufacture") {
+      frm.set_value("inspection_required", 1);
+    }
+  },
   onload: function (frm) {
     if (
       frm.doc.work_order &&
@@ -41,6 +46,13 @@ frappe.ui.form.on("Stock Entry", {
     }
   },
   refresh: function (frm) {
+    const common_filter = {
+      company: frm.doc.company,
+      is_group: 0,
+    };
+    frm.set_query("custom_cost_center", () => ({
+      filters: common_filter,
+    }));
     toggle_manual_arn_mode(frm);
     if (frm.doc.custom_select_arn_manually) {
       frm.fields_dict["custom_exploded_items"].grid.get_field(

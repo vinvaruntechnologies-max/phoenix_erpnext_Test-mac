@@ -41,4 +41,15 @@ frappe.ui.form.on("Work Order", {
         };
       };
   },
+  setup(frm) {
+    frm.fields_dict["operations"].grid.get_field("workstation").get_query =
+      function (doc, cdt, cdn) {
+        let row = locals[cdt][cdn];
+        return {
+          filters: {
+            custom_company: doc.company,
+          },
+        };
+      };
+  },
 });

@@ -1,4 +1,103 @@
 frappe.ui.form.on("Quality Inspection", {
+  //** client script: Update supplier, control number and manufacturer in QI from ref dt
+  before_save: async function (frm) {
+    if (!frm.doc.reference_type || !frm.doc.reference_name) {
+      frappe.msgprint({
+        title: __("Missing Reference"),
+        message: __("Reference Type or Reference Name is missing."),
+        indicator: "red",
+      });
+      return;
+    }
+
+    let allowed_reference_types = [
+      "Purchase Receipt",
+      "Delivery Note",
+      "Stock Entry",
+    ];
+    if (!allowed_reference_types.includes(frm.doc.reference_type)) {
+      console.warn(
+        `Reference Type ${frm.doc.reference_type} is not yet handled.`
+      );
+      return;
+    }
+
+    try {
+      let reference_doc = await frappe.db.get_doc(
+        frm.doc.reference_type,
+        frm.doc.reference_name
+      );
+      if (
+        !reference_doc ||
+        !reference_doc.items ||
+        reference_doc.items.length === 0
+      ) {
+        frappe.msgprint({
+          title: __("No Items Found"),
+          message: __(
+            `No items found in the referenced ${frm.doc.reference_type}.`
+          ),
+          indicator: "red",
+        });
+        return;
+      }
+
+      let updated_fields = {};
+
+      // Set custom_supplier from reference document (form level)
+      if (!frm.doc.custom_supplier && reference_doc.supplier) {
+        updated_fields.custom_supplier = reference_doc.supplier;
+      }
+
+      // Find the matching item in the reference document
+      let matching_item = reference_doc.items.find(
+        (item) => item.item_code === frm.doc.item_code
+      );
+
+      if (matching_item) {
+        // Set custom_control_number only if not already set
+        if (
+          !frm.doc.custom_control_number &&
+          matching_item.custom_control_number
+        ) {
+          updated_fields.custom_control_number =
+            matching_item.custom_control_number;
+        }
+
+        if (
+          !frm.doc.custom_number_of_containers &&
+          matching_item.custom__no_of_containers
+        ) {
+          updated_fields.custom_number_of_containers =
+            matching_item.custom__no_of_containers;
+        }
+
+        // Set custom_manufacturer from item level
+        if (!frm.doc.custom_manufacturer && matching_item.manufacturer) {
+          updated_fields.custom_manufacturer = matching_item.manufacturer;
+        }
+
+        if (!frm.doc.custom_batch_qty && matching_item.qty) {
+          updated_fields.custom_batch_qty = matching_item.qty;
+        }
+      }
+
+      // Update only if there are changes
+      if (Object.keys(updated_fields).length > 0) {
+        Object.keys(updated_fields).forEach((field) => {
+          frappe.model.set_value(
+            frm.doctype,
+            frm.doc.name,
+            field,
+            updated_fields[field]
+          );
+          frm.refresh_field(field); // Refresh only updated fields
+        });
+      }
+    } catch (err) {
+      console.error(`Error fetching data from ${frm.doc.reference_type}:`, err);
+    }
+  },
   custom_print_label: function (frm) {
     if (!frm.doc.custom_control_number) {
       frappe.msgprint(
@@ -99,9 +198,11 @@ function update_result_percentage(cdt, cdn) {
 function get_claim_items(frm, force = false) {
   if (
     frm.doc.item_code &&
-    ["Finished Product", "Finished Food Product"].includes(
-      frm.doc.custom_item_group
-    )
+    [
+      "Finished Product",
+      "Finished Food Product",
+      "Semi Finished Product",
+    ].includes(frm.doc.custom_item_group)
   ) {
     // Only fetch/populate if table is empty or if reset
     if (

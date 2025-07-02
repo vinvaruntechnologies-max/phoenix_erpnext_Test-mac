@@ -23,6 +23,11 @@ frappe.ui.form.on("Sales Invoice", {
   onload_post_render: function (frm) {
     set_port_filter(frm); // Apply initial filter if values exist
   },
+  setup: function (frm) {
+    if (frm.doc.custom_domestic_or_export === "Domestic") {
+      frm.set_value("update_stock", 1);
+    }
+  }
 });
 
 function set_port_filter(frm) {

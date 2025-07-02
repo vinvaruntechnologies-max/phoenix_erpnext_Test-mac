@@ -64,7 +64,7 @@ def on_change(doc, method=None):
                         subject = f"{get_env_prefix()} QA [Info]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         message = (
                             f"Hello QA Team,<br>"
-                            f"Materials have been procured. Verify if everything looks good and wait for the production plan to be created by prod. team,<br>"
+                            f"Materials have been procured. Verify if everything looks good and wait for the production plan to be submitted by prod. team,<br>"
                             f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
                             f"<b>Title:</b> {doc.title}<br>"
                             f"<b>Status:</b> Received<br>"
@@ -77,7 +77,7 @@ def on_change(doc, method=None):
                         prod_subject = f"{get_env_prefix()} Production [Action]: Material Request {doc.name} Received for the SO {item.sales_order}"
                         prod_message = (
                             f"Hello Production Team,<br>"
-                            f"Materials have been procured. Please create a new production plan for the sales order<br>"
+                            f"Materials have been procured. Please verify the raw materials stock and submit the production plan for the sales order<br>"
                             f"<b>Material Request:</b> <a href='{material_request_link}' target='_blank'>{doc.name}</a><br>"
                             f"<b>Title:</b> {doc.title}<br>"
                             f"<b>Status:</b> Received<br>"

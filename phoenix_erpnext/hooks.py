@@ -52,7 +52,8 @@ fixtures = [
                     "Material Request",
                     "Workstation",
                     "Production Plan",
-                    "Item Price"
+                    "Item Price",
+                    "Batch",
                 ],
             ]
         ],
@@ -123,7 +124,8 @@ fixtures = [
                     "Material Request",
                     "Workstation",
                     "Production Plan",
-                    "Item Price"
+                    "Item Price",
+                    "Batch",
                 ],
             ]
         ],
@@ -170,8 +172,10 @@ fixtures = [
                     "Purchase Receipt Approval V4",
                     "Purchase invoice Approval V3",
                     "SO Approval V1",
-                    "Stock Entry V1",
-                    "Preshipment Workflow V1",
+                    "Stock Entry V1",  # disabled
+                    "Preshipment Workflow V1",  # disabled
+                    "Stock Entry V2",
+                    "BOM Approval V1",
                 ],
             ]
         ],
@@ -240,19 +244,23 @@ fixtures = [
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 doctype_js = {
-    "Purchase Receipt": "public/js/purchase_receipt_item.js",
-    # "Quality Inspection": "public/js/quality_inspection.js",
-    "Purchase Invoice": "public/js/purchase_invoice.js",
+    # "Purchase Receipt": "public/js/purchase_receipt_item.js", migrated to new folder
+    # "Quality Inspection": "public/js/quality_inspection.js", migrated to new folder
+    # "Purchase Invoice": "public/js/purchase_invoice.js", migrated to new folder
     "Sales Order": "phoenix_erpnext/client_scripts/sales_order.js",
     "Work Order": "phoenix_erpnext/client_scripts/work_order.js",
     "Stock Entry": "phoenix_erpnext/client_scripts/stock_entry.js",
     "Delivery Note": "phoenix_erpnext/client_scripts/delivery_note.js",
     "Sales Invoice": "phoenix_erpnext/client_scripts/sales_invoice.js",
-    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
     "BOM": "phoenix_erpnext/client_scripts/bom.js",
     "Job Card": "phoenix_erpnext/client_scripts/job_card.js",
     "Packing Slip": "phoenix_erpnext/client_scripts/packing_slip.js",
     "Production Plan": "phoenix_erpnext/client_scripts/production_plan.js",
+    "Quality Inspection": "phoenix_erpnext/client_scripts/quality_inspection.js",
+    "Purchase Receipt": "phoenix_erpnext/client_scripts/purchase_receipt.js",
+    "Purchase Order": "phoenix_erpnext/client_scripts/purchase_order.js",
+    "Purchase Invoice": "phoenix_erpnext/client_scripts/purchase_invoice.js",
+    "Material Request": "phoenix_erpnext/client_scripts/material_request.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -364,6 +372,7 @@ doc_events = {
     "Sales Order": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_update",
         "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.before_insert",
+        "on_submit": "phoenix_erpnext.phoenix_erpnext.custom.sales_order.on_submit",
     },
     "Stock Entry": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_se_naming_series",
@@ -384,7 +393,9 @@ doc_events = {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_si_naming_series",
     },
     "BOM": {
-        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series"
+        "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_bom_naming_series",
+        "on_update": "phoenix_erpnext.phoenix_erpnext.custom.bom.on_update",
+        "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.bom.before_insert",
     },
     "Job Card": {
         "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_jc_naming_series"
@@ -403,6 +414,9 @@ doc_events = {
     "Purchase Receipt": {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.purchase_receipt.on_update",
     },
+    # "Batch": {
+    #     "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_batch_naming_series", 
+    # },#! revert batch naming by item - batch id as its causing complications in link fields
     #  "Delivery Note": {
     #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
     #     "before_insert": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.before_insert",

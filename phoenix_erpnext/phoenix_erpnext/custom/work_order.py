@@ -1,6 +1,11 @@
 import frappe
 import json
-from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_notification
+from phoenix_erpnext.phoenix_erpnext.utils.utils import (
+    get_env_prefix,
+    send_notification,
+)
+from phoenix_erpnext.phoenix_erpnext.custom.helper import check_returnable_components
+
 
 def fetch_fields_from_sales_order_item(doc, method):
     if doc.sales_order and doc.production_item:
@@ -23,7 +28,9 @@ def fetch_fields_from_sales_order_item(doc, method):
 
 def before_insert(doc, method=None):
     if doc.amended_from:
-        doc.custom_notified_statuses = json.dumps(["Not Started", "In Process"])
+        doc.custom_notified_statuses = json.dumps(
+            ["Not Started", "In Process", "Completed", "Closed"]
+        )
 
     # Fetch cost center from Sales Order if available
     if doc.sales_order and not doc.custom_cost_center:
@@ -144,6 +151,22 @@ def on_change(doc, method=None):
                     f"<b>Type:</b> {doc.custom_domestic__export_order}<br>"
                 )
                 send_notification(doc, prod_role, prod_subject, prod_message)
+
+    if doc.docstatus == 1 and doc.status in ["Completed", "Closed"]:
+        has_return = check_returnable_components(doc)
+        if cost_center and has_return:
+            # Notify Stores
+            stores_role = stores_role_map.get(cost_center)
+            if stores_role:
+                stores_subject = f"{get_env_prefix()} Stores [Action]: Work Order {doc.name} has some items to be returned"
+                stores_message = (
+                    f"Hello Stores Team,<br>"
+                    f"Work Order has some items which are to be returned to stores from WIP Warehouse ( Production WH. ),<br>"
+                    f"Please open the Work Order and click <b>'Return Components'</b> to initiate the return process.<br>"
+                    f"<b>Work Order with Return Items:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
+                    f"<b>Status:</b> {doc.status}<br>"
+                )
+                send_notification(doc, stores_role, stores_subject, stores_message)
 
     # After sending notifications
     if current_status in notified_statuses:

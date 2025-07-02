@@ -6,7 +6,14 @@ frappe.ui.form.on("BOM", {
       let item_filter = {
         item_group: [
           "in",
-          ["RM", "Active", "PM", "SEMI FINISHED", "Finished Product"],
+          [
+            "RM",
+            "Active",
+            "PM",
+            "Semi Finished Product",
+            "Finished Product",
+            "Finished Food Product",
+          ],
         ],
       };
 
@@ -19,20 +26,28 @@ frappe.ui.form.on("BOM", {
     frm.set_query("item", () => {
       return {
         filters: {
-          item_group: ["in", ["Finished Product", "SEMI FINISHED"]],
+          item_group: [
+            "in",
+            [
+              "Finished Product",
+              "Semi Finished Product",
+              "Finished Food Product",
+            ],
+          ],
         },
       };
     });
-
-    frm.fields_dict["operations"].grid.get_field("workstation").get_query =
-      function (doc, cdt, cdn) {
-        let row = locals[cdt][cdn];
-        return {
-          filters: {
-            custom_company: doc.company,
-          },
+    if (frm.doc.with_operations) {
+      frm.fields_dict["operations"].grid.get_field("workstation").get_query =
+        function (doc, cdt, cdn) {
+          let row = locals[cdt][cdn];
+          return {
+            filters: {
+              custom_company: doc.company,
+            },
+          };
         };
-      };
+    }
   },
   item: function (frm) {
     get_claim_items(frm);
@@ -49,9 +64,11 @@ frappe.ui.form.on("BOM", {
 function get_claim_items(frm, force = false) {
   if (
     frm.doc.item &&
-    ["Finished Product", "Finished Food Product"].includes(
-      frm.doc.custom_item_group
-    )
+    [
+      "Finished Product",
+      "Finished Food Product",
+      "Semi Finished Product",
+    ].includes(frm.doc.custom_item_group)
   ) {
     // Only fetch/populate if table is empty or if reset
     if (

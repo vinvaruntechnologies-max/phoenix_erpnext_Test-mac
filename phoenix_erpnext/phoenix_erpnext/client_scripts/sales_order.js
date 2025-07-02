@@ -67,6 +67,14 @@ frappe.ui.form.on("Sales Order", {
       return;
     }
   },
+  custom_port_type: function (frm) {
+    frm.set_value("custom_port_of_discharge", null); // Reset selection
+    set_port_filter(frm);
+  },
+
+  onload_post_render: function (frm) {
+    set_port_filter(frm); // Apply initial filter if values exist
+  },
   //TODO:
   //* update MRP in linked work orders and sales invoices
   //* Mail all the approvers / receipeints about this MRP change (only after sales order document is submitted)
@@ -74,18 +82,19 @@ frappe.ui.form.on("Sales Order", {
   custom_update_mrp: function (frm) {
     refresh_all_mrp(frm);
 
-     frappe.call({
-      method: "phoenix_erpnext.phoenix_erpnext.custom.sales_order.notify_role_for_mrp_update",
+    frappe.call({
+      method:
+        "phoenix_erpnext.phoenix_erpnext.custom.sales_order.notify_role_for_mrp_update",
       args: {
-        sales_order_name: frm.doc.name
+        sales_order_name: frm.doc.name,
       },
-      callback: function(r) {
+      callback: function (r) {
         if (!r.exc) {
-          frappe.msgprint("Notification sent successfully.");
+          if (r.message === "Notification sent.")
+            frappe.msgprint("Notification sent successfully.");
         }
-      }
+      },
     });
-
   },
 });
 
@@ -318,4 +327,24 @@ function apply_cost_center_to_items(frm) {
     item.cost_center = frm.doc.cost_center;
   });
   frm.refresh_field("items");
+}
+
+function set_port_filter(frm) {
+  frm.set_query("custom_port_of_discharge", () => {
+    let filters = {};
+
+    // if (frm.doc.custom_port_country) {
+    //   filters["country"] = frm.doc.custom_port_country;
+    // }
+    if (frm.doc.custom_destination_country) {
+      filters["country"] = frm.doc.custom_destination_country;
+    }
+    if (frm.doc.custom_port_type === "Seaport") {
+      filters["seaport"] = 1;
+    } else if (frm.doc.custom_port_type === "Airport") {
+      filters["airport"] = 1;
+    }
+
+    return { filters };
+  });
 }

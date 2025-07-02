@@ -5,7 +5,7 @@ from phoenix_erpnext.phoenix_erpnext.utils.utils import get_env_prefix,send_noti
 
 def before_insert(doc, method=None):
     if doc.amended_from:
-        doc.custom_notified_statuses = json.dumps([["Pending Quality Review"]])
+        doc.custom_notified_statuses = json.dumps(["Pending Quality Review"])
 
 
 def on_update(doc, method=None):

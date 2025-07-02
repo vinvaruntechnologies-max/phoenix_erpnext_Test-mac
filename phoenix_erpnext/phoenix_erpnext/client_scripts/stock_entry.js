@@ -41,6 +41,13 @@ frappe.ui.form.on("Stock Entry", {
     }
   },
   refresh: function (frm) {
+    const common_filter = {
+      company: frm.doc.company,
+      is_group: 0,
+    };
+    frm.set_query("custom_cost_center", () => ({
+      filters: common_filter,
+    }));
     toggle_manual_arn_mode(frm);
     if (frm.doc.custom_select_arn_manually) {
       frm.fields_dict["custom_exploded_items"].grid.get_field(

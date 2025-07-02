@@ -66,6 +66,8 @@ def set_qi_naming_series(doc, method=None):
                         suffix = "FFP"
                     elif "Finished Product" in item_group:
                         suffix = "FP"
+                    elif "Semi Finished Product" in item_group:
+                        suffix = "SFP"
                     else:
                         suffix = "OFP"
                     break  # Use first finished item only
@@ -163,6 +165,7 @@ def set_bom_naming_series(doc, method=None):
         if abbr and doc.item:
             naming_series = f".{abbr}.-BOM-.{doc.item}.-.###"
             doc.name = make_autoname(naming_series)
+            doc.flags.name_set = True
 
 
 # work order naming
@@ -279,3 +282,16 @@ def set_dn_naming_series(doc, method=None):
     else:
         if wh_code:
             doc.naming_series = format_series("PRE", wh_code)  # Preshipment / DN naming
+
+#! revert batch naming by item - batch id as its causing complications in link fields
+# batch naming
+# def set_batch_naming_series(doc, method=None):
+#     if doc.batch_id and doc.item:
+#         doc.name = f"{doc.item}-{doc.batch_id}"
+#         doc.flags.name_set = True
+
+#         # Optional uniqueness check
+#         if frappe.db.exists("Batch", doc.name):
+#             frappe.throw(
+#                 f"A batch with name {doc.name} already exists for the item {doc.item}. Please use a unique Batch ID. per item"
+#             )

@@ -231,6 +231,165 @@ def populate_control_number_activity_rows(dry_run=True):
     return {"updated": updated, "skipped": skipped, "failed": failed, "log": logs}
 
 
+def create_old_series_control_numbers():
+    """ Creates CN records for old CN series CTRN if exists in Purchase Receipt Items"""
+    logs = []
+    created = 0
+    failed = 0
+    script_start = now_datetime()
+
+    logs.append(f"🔧 Script Start Time: {format_datetime(script_start)}")
+    logs.append("------------------------------------------------------")
+
+    # Get all Purchase Receipt Items with old ctrn number series
+    pri_list = frappe.get_all(
+        "Purchase Receipt Item",
+        filters={"custom_control_number": ["like", "%CTRN%"]},
+        fields=[
+            "name",
+            "docstatus",
+            "item_code",
+            "item_name",
+            "qty",
+            "uom",
+            "rejected_qty",
+            "quality_inspection",
+            "batch_no",
+            "manufacturer",
+            "custom_control_number",
+            "custom__no_of_containers",
+            "parent",
+        ],
+    )
+    logs.append(f"📦 Total CNs to create: {len(pri_list)}")
+    logs.append("")
+    docstatus_map = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
+    for pri in pri_list:
+        if pri.docstatus == 2:
+            continue
+        timestamp = format_datetime(now_datetime(), "HH:mm:ss")
+        parent = pri.get("parent")
+        batch_no = pri.get("batch_no")
+        batch_mfg, batch_exp = None, None  # Default values
+        if batch_no and frappe.db.exists("Batch", batch_no):
+            batch_mfg = frappe.db.get_value("Batch", batch_no, "manufacturing_date")
+            batch_exp = frappe.db.get_value("Batch", batch_no, "expiry_date")
+        # Validation for Quality Inspection (ARN)
+        ar_no = pri.get("quality_inspection")
+        arn_date, arn_status, arn_sample_size = None, None, None  # Default values
+        if ar_no:
+            arn_date = frappe.db.get_value("Quality Inspection", ar_no, "report_date")
+            arn_status = frappe.db.get_value("Quality Inspection", ar_no, "status")
+            arn_sample_size = frappe.db.get_value(
+                "Quality Inspection", ar_no, "sample_size"
+            )
+
+        item_qty = flt(
+            pri.qty
+        )  # balance available accepted qty which will show in balance
+        rejected_qty = flt(pri.rejected_qty)
+        parent_doc = frappe.db.get_value(
+            "Purchase Receipt",
+            parent,
+            [
+                "posting_date",
+                "posting_time",
+                "docstatus",
+                "company",
+                "supplier",
+                "custom_abbrev",
+            ],
+            as_dict=True,
+        )
+        # Fetch abbreviation, fallback to Company abbr if missing
+        abbr_value = parent_doc.get("custom_abbrev") or frappe.db.get_value(
+            "Company", parent_doc.company, "abbr"
+        )
+        control_number_data = {
+            "company": parent_doc.company,
+            "abbr": abbr_value,
+            "reference_doctype": "Purchase Receipt",
+            "reference_name": parent,
+            "reference_document_status": docstatus_map.get(parent_doc.docstatus),
+            "reference_document_date": getdate(parent_doc.posting_date),
+            "reference_document_time": get_time(parent_doc.posting_time),
+            "supplier": parent_doc.get("supplier"),
+            "item_code": pri.item_code,
+            "item_quantity": item_qty,
+            "rejected_quantity": rejected_qty,
+            "item_uom": pri.uom,
+            "manufacturer": pri.get("manufacturer"),
+            "no_of_containers": pri.get("custom__no_of_containers"),
+            "arn_number": ar_no,
+            "arn_date": arn_date,
+            "arn_status": arn_status,
+            "sample_quantity": flt(arn_sample_size) if arn_sample_size else 0.0,
+            "batch": batch_no,
+            "mfg_date": batch_mfg,
+            "expiry_date": batch_exp,
+            "child_row_reference_doctype": "Purchase Receipt Item",
+            "child_row_name": pri.name,
+        }
+        try:
+            # Create a new Control Number
+            control_number_data["name"] = pri.custom_control_number
+            if not frappe.db.exists("Control Number", control_number_data["name"]):
+                control_number_doc = frappe.get_doc(
+                    {"doctype": "Control Number", **control_number_data}
+                )
+                control_number_doc.insert(ignore_permissions=True)
+
+            created += 1
+            logs.append(
+                f"[{timestamp}]: (Success) CN `{control_number_doc.name}` created for PR `{pri.parent}` (Item: `{pri.item_code}:{pri.name}`)"
+            )
+            # docstatus 1 then add the cn activity row, 2 already being skipped, 0 not needed as actual submission will add row
+            if pri.docstatus == 1:
+                control_number_doc.append(
+                    "control_number_activity",
+                    {
+                        "reference_doctype": "Purchase Receipt",
+                        "reference_name": parent,
+                        "reference_document_status": docstatus_map.get(
+                            parent_doc.docstatus
+                        ),
+                        "child_row_reference_doctype": "Purchase Receipt Item",
+                        "child_row_name": pri.name,
+                        "item_code": pri.item_code,
+                        "in_qty": item_qty,
+                        "out_qty": 0,
+                        "rejected_qty": rejected_qty,
+                        "balance_qty": item_qty,  # same as item qty
+                        "posting_date": getdate(parent_doc.posting_date),
+                        "posting_time": get_time(parent_doc.posting_time),
+                        "purpose": "Receipt",
+                        "activity_created_date": nowdate(),
+                        "activity_created_time": nowtime(),
+                        "activity_created_by": frappe.session.user,
+                    },
+                )
+                control_number_doc.save(ignore_permissions=True)
+
+        except Exception as e:
+            frappe.log_error(
+                frappe.get_traceback(),
+                f"CN Creation for Series CNTR Error - {control_number_doc.name}",
+            )
+            logs.append(f"[ERROR] CN `{control_number_doc.name}`: {str(e)}")
+            failed += 1
+    logs.append(f"Script completed at {now_datetime()}")
+    logs.append(f"Summary: created: {created}, Failed: {failed}")
+
+    # Save logs
+    save_fix_logs_to_custom_doctype("CN Creation for Series CNTR", logs)
+
+    return {
+        "created": created,
+        "failed": failed,
+        "log": logs,
+    }
+
+
 #! Run the below script only once as a migration or fix as it will mess up if run mutiple tries due to replacing logic
 @frappe.whitelist()
 def run_update_cn_qty_script():
@@ -240,3 +399,8 @@ def run_update_cn_qty_script():
 @frappe.whitelist()
 def run_cn_activity_migration(dry_run=True):
     return populate_control_number_activity_rows(frappe.parse_json(dry_run))
+
+
+@frappe.whitelist()
+def run_old_series_cn_script():
+    return create_old_series_control_numbers()

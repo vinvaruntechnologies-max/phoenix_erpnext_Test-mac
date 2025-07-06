@@ -246918,20 +246918,6 @@
   "status": "AI"
  },
  {
-  "airport": 0,
-  "country": "Guatemala",
-  "country_code": "GT",
-  "docstatus": 0,
-  "doctype": "Port",
-  "function": "1-3-5---",
-  "modified": "2025-05-15 12:21:45.909411",
-  "name": "5gj00b61hh",
-  "port_code": "SNJ",
-  "port_name": "San Jose",
-  "seaport": 1,
-  "status": "AI"
- },
- {
   "airport": 1,
   "country": "Philippines",
   "country_code": "PH",
@@ -319338,5 +319324,19 @@
   "port_name": "Champerico",
   "seaport": 1,
   "status": "RL"
+ },
+ {
+  "airport": 0,
+  "country": "Guatemala",
+  "country_code": "GT",
+  "docstatus": 0,
+  "doctype": "Port",
+  "function": "1-3-5---",
+  "modified": "2025-05-15 12:21:45.909411",
+  "name": "5gj00b61hh",
+  "port_code": "SNJ",
+  "port_name": "San Jose",
+  "seaport": 1,
+  "status": "AI"
  }
 ]

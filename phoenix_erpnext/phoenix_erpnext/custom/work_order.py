@@ -1,5 +1,7 @@
 import frappe
 import json
+from frappe.utils import now_datetime
+from datetime import timedelta
 from phoenix_erpnext.phoenix_erpnext.utils.utils import (
     get_env_prefix,
     send_notification,
@@ -151,28 +153,96 @@ def on_change(doc, method=None):
                     f"<b>Type:</b> {doc.custom_domestic__export_order}<br>"
                 )
                 send_notification(doc, prod_role, prod_subject, prod_message)
-
-    if doc.docstatus == 1 and doc.status in ["Completed", "Closed"]:
-        has_return = check_returnable_components(doc)
-        if cost_center and has_return:
-            # Notify Stores
-            stores_role = stores_role_map.get(cost_center)
-            if stores_role:
-                stores_subject = f"{get_env_prefix()} Stores [Action]: Work Order {doc.name} has some items to be returned"
-                stores_message = (
-                    f"Hello Stores Team,<br>"
-                    f"Work Order has some items which are to be returned to stores from WIP Warehouse ( Production WH. ),<br>"
-                    f"Please open the Work Order and click <b>'Return Components'</b> to initiate the return process.<br>"
-                    f"<b>Work Order with Return Items:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
-                    f"<b>Status:</b> {doc.status}<br>"
-                )
-                send_notification(doc, stores_role, stores_subject, stores_message)
+    # * currently this does not trigger notification as expected, since work order items gets updated later after status is changed
+    # * hence notifying the stores users through a scheduled job
+    # if doc.docstatus == 1 and doc.status in ["Completed", "Closed"]:
+    #     has_return = check_returnable_components(doc)
+    #     if cost_center and has_return:
+    #         # Notify Stores
+    #         stores_role = stores_role_map.get(cost_center)
+    #         if stores_role:
+    #             stores_subject = f"{get_env_prefix()} Stores [Action]: Work Order {doc.name} has some items to be returned"
+    #             stores_message = (
+    #                 f"Hello Stores Team,<br>"
+    #                 f"Work Order has some items which are to be returned to stores from WIP Warehouse ( Production WH. ),<br>"
+    #                 f"Please open the Work Order and click <b>'Return Components'</b> to initiate the return process.<br>"
+    #                 f"<b>Work Order with Return Items:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
+    #                 f"<b>Status:</b> {doc.status}<br>"
+    #             )
+    #             send_notification(doc, stores_role, stores_subject, stores_message)
 
     # After sending notifications
-    if current_status in notified_statuses:
+    if current_status in notified_statuses and current_status not in [
+        "Completed",
+        "Closed",
+    ]:  # removal of completed and closed will be done by scheduled job run
         notified_statuses.remove(current_status)
         doc.db_set(
             "custom_notified_statuses",
             json.dumps(notified_statuses),
             update_modified=False,
+        )
+#* does not seem to run correctly for some reason in local env scheduled time
+def notify_returnable_work_orders():
+    stores_role_map = {
+        "Puducherry - PBPL": "Stores Approver Puducherry - PBPL",
+        "Assam - PBPL": "Stores Approver Assam - PBPL",
+        "Assam - PL": "Stores Approver Assam - PL",
+    }
+    try:
+        start_time = now_datetime() - timedelta(hours=36)
+        work_orders = frappe.get_all(
+            "Work Order",
+            filters={
+                "status": ["in", ["Completed", "Closed"]],
+                "docstatus": 1,
+                "modified": [">=", start_time],
+            },
+            fields=["name", "custom_cost_center", "custom_notified_statuses"],
+        )
+        for wo in work_orders:
+            doc = frappe.get_doc("Work Order", wo.name)
+            current_status = doc.status
+            cost_center = doc.custom_cost_center
+            notified_statuses = []
+            if doc.custom_notified_statuses:
+                try:
+                    notified_statuses = json.loads(doc.custom_notified_statuses)
+                except Exception:
+                    pass
+            if not cost_center:
+                continue
+
+            if current_status not in notified_statuses:
+                continue  # Status already notified
+
+            has_return = check_returnable_components(doc)
+            if has_return:
+                stores_role = stores_role_map.get(doc.custom_cost_center)
+                if stores_role:
+                    work_order_link = frappe.utils.get_url_to_form(
+                        "Work Order", doc.name
+                    )
+                    subject = f"{get_env_prefix()} Stores [Action]: Work Order {doc.name} has some items to be returned"
+                    message = (
+                        f"Hello Stores Team,<br>"
+                        f"Work Order has some items which are to be returned to stores from WIP Warehouse ( Production WH. ),<br>"
+                        f"Please open the Work Order and click <b>'Return Components'</b> to initiate the return process.<br>"
+                        f"<b>Work Order with Return Items:</b> <a href='{work_order_link}' target='_blank'>{doc.name}</a><br>"
+                        f"<b>Status:</b> {doc.status}<br>"
+                    )
+                    send_notification(doc, stores_role, subject, message)
+
+            # After sending notifications
+            if current_status in notified_statuses:
+                notified_statuses.remove(current_status)
+                doc.db_set(
+                    "custom_notified_statuses",
+                    json.dumps(notified_statuses),
+                    update_modified=False,
+                )
+    except Exception:
+        frappe.log_error(
+            frappe.get_traceback(),
+            "Failed while processing Work Orders to determine 'Returnable Items'",
         )

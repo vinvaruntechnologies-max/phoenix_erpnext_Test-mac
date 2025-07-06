@@ -415,7 +415,7 @@ doc_events = {
         "on_update": "phoenix_erpnext.phoenix_erpnext.custom.purchase_receipt.on_update",
     },
     # "Batch": {
-    #     "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_batch_naming_series", 
+    #     "autoname": "phoenix_erpnext.phoenix_erpnext.custom.custom_methods.set_batch_naming_series",
     # },#! revert batch naming by item - batch id as its causing complications in link fields
     #  "Delivery Note": {
     #     "on_update": "phoenix_erpnext.phoenix_erpnext.custom.delivery_note.on_update",
@@ -435,23 +435,27 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"phoenix_erpnext.tasks.all"
-# 	],
-# 	"daily": [
-# 		"phoenix_erpnext.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"phoenix_erpnext.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"phoenix_erpnext.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"phoenix_erpnext.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+    # "all": [
+    # 	"phoenix_erpnext.tasks.all"
+    # ],
+    # "daily": [
+    # 	"phoenix_erpnext.tasks.daily"
+    # ],
+    # "hourly": [
+    # 	"phoenix_erpnext.tasks.hourly"
+    # ],
+    # "weekly": [
+    # 	"phoenix_erpnext.tasks.weekly"
+    # ],
+    # "monthly": [
+    # 	"phoenix_erpnext.tasks.monthly"
+    # ],
+    "daily_long": [
+        "phoenix_erpnext.phoenix_erpnext.custom.work_order.notify_returnable_work_orders"
+    ],
+    #     "cron": {"*/2 * * * *": ["phoenix_erpnext.phoenix_erpnext.custom.work_order.notify_returnable_work_orders"]},
+}
 
 # Testing
 # -------

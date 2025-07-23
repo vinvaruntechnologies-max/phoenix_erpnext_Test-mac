@@ -319338,5 +319338,19 @@
   "port_name": "San Jose",
   "seaport": 1,
   "status": "AI"
+ },
+ {
+  "airport": 0,
+  "country": "Guatemala",
+  "country_code": "GT",
+  "docstatus": 0,
+  "doctype": "Port",
+  "function": "1-------",
+  "modified": "2025-07-23 20:31:58.333582",
+  "name": "ffv2nt1vnk",
+  "port_code": "PRQ",
+  "port_name": "Puerto Quetzal",
+  "seaport": 1,
+  "status": "RQ"
  }
 ]

@@ -39,15 +39,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-05-25 11:37:43.356921",
-  "name": "Pending Production Review",
-  "style": "Warning",
-  "workflow_state_name": "Pending Production Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-06-09 13:58:53.974193",
   "name": "Completed",
   "style": "Success",
@@ -84,15 +75,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-05-25 11:37:14.514065",
-  "name": "Pending Dir. Review",
-  "style": "Info",
-  "workflow_state_name": "Pending Dir. Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-05-25 11:38:21.358415",
   "name": "Pending QA Review",
   "style": "Danger",
@@ -115,6 +97,24 @@
   "name": "Pending Purchase Review",
   "style": "Primary",
   "workflow_state_name": "Pending Purchase Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-05-25 11:37:43.356921",
+  "name": "Pending Production Review",
+  "style": "Warning",
+  "workflow_state_name": "Pending Production Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-05-25 11:37:14.514065",
+  "name": "Pending Dir. Review",
+  "style": "Info",
+  "workflow_state_name": "Pending Dir. Review"
  },
  {
   "docstatus": 0,

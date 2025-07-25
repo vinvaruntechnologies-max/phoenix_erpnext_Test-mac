@@ -62,11 +62,11 @@ def set_qi_naming_series(doc, method=None):
                         frappe.db.get_value("Item", se_item.item_code, "item_group")
                         or ""
                     )
-                    if "Finished Food Product" in item_group:
+                    if item_group == "Finished Food Product":
                         suffix = "FFP"
-                    elif "Finished Product" in item_group:
+                    elif item_group == "Finished Product":
                         suffix = "FP"
-                    elif "Semi Finished Product" in item_group:
+                    elif item_group == "Semi Finished Product":
                         suffix = "SFP"
                     else:
                         suffix = "OFP"

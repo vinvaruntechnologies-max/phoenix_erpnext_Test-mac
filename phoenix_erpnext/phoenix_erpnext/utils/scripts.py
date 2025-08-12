@@ -391,16 +391,16 @@ def create_old_series_control_numbers():
 
 
 #! Run the below script only once as a migration or fix as it will mess up if run mutiple tries due to replacing logic
-@frappe.whitelist()
-def run_update_cn_qty_script():
-    return update_control_number_item_qty_with_logs()
+# @frappe.whitelist()
+# def run_update_cn_qty_script():
+#     return update_control_number_item_qty_with_logs()
 
 
-@frappe.whitelist()
-def run_cn_activity_migration(dry_run=True):
-    return populate_control_number_activity_rows(frappe.parse_json(dry_run))
+# @frappe.whitelist()
+# def run_cn_activity_migration(dry_run=True):
+#     return populate_control_number_activity_rows(frappe.parse_json(dry_run))
 
 
-@frappe.whitelist()
-def run_old_series_cn_script():
-    return create_old_series_control_numbers()
+# @frappe.whitelist()
+# def run_old_series_cn_script():
+#     return create_old_series_control_numbers()

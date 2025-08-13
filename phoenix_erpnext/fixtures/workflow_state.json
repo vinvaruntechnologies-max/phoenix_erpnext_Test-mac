@@ -21,6 +21,15 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2025-03-15 19:55:20.215017",
+  "name": "Final Approval",
+  "style": "Danger",
+  "workflow_state_name": "Final Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2025-04-20 12:23:19.127990",
   "name": "Pending Accounts Review",
   "style": "",
@@ -66,10 +75,28 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2025-05-25 11:38:21.358415",
+  "name": "Pending QA Review",
+  "style": "Danger",
+  "workflow_state_name": "Pending QA Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2025-03-15 19:54:15.108669",
   "name": "Pending Quality Review",
   "style": "Info",
   "workflow_state_name": "Pending Quality Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-15 19:54:46.340407",
+  "name": "Pending Purchase Review",
+  "style": "Primary",
+  "workflow_state_name": "Pending Purchase Review"
  },
  {
   "docstatus": 0,
@@ -88,33 +115,6 @@
   "name": "Pending Dir. Review",
   "style": "Info",
   "workflow_state_name": "Pending Dir. Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-05-25 11:38:21.358415",
-  "name": "Pending QA Review",
-  "style": "Danger",
-  "workflow_state_name": "Pending QA Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-15 19:54:46.340407",
-  "name": "Pending Purchase Review",
-  "style": "Primary",
-  "workflow_state_name": "Pending Purchase Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-15 19:55:20.215017",
-  "name": "Final Approval",
-  "style": "Danger",
-  "workflow_state_name": "Final Approval"
  },
  {
   "docstatus": 0,

@@ -56,31 +56,3 @@ def send_notification(doc, role, subject, message):
                     "for_user": user_id,
                 }
             ).insert(ignore_permissions=True)
-
-@frappe.whitelist()
-def get_warehouse_address(warehouse):
-    try:
-        # Get address linked to warehouse
-        address_links = frappe.get_all("Dynamic Link",
-            filters={
-                "link_doctype": "Warehouse",
-                "link_name": warehouse,
-                "parenttype": "Address"
-            },
-            fields=["parent"]
-        )
-        
-        if address_links:
-            # Get active addresses only
-            for link in address_links:
-                address_doc = frappe.get_doc("Address", link.parent)
-                if not address_doc.disabled:  # Check address is active
-                    return address_doc.get_display()
-            
-            return "No active address found for this warehouse"
-        else:
-            return "No address found for this warehouse"
-            
-    except Exception as e:
-        frappe.log_error(f"Error getting warehouse address: {str(e)}")
-        return "Error fetching address"

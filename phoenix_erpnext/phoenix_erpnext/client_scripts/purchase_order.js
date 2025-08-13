@@ -18,50 +18,13 @@ frappe.ui.form.on("Purchase Order", {
         ],
       };
     };
-    warehouse_type = frm.doc.custom_send_to_external_warehouse
-      ? "External"
-      : "Purchase";
     frm.set_query("set_warehouse", () => ({
       filters: [
         ["company", "=", frm.doc.company],
         ["is_group", "=", 0],
-        ["warehouse_type", "=", warehouse_type],
+        ["warehouse_type", "=", "Purchase"],
       ],
     }));
-  },
-  custom_send_to_external_warehouse: function (frm) {
-    frm.set_value("set_warehouse", "");
-    warehouse_type = frm.doc.custom_send_to_external_warehouse
-      ? "External"
-      : "Purchase";
-    frm.set_query("set_warehouse", () => ({
-      filters: [
-        ["company", "=", frm.doc.company],
-        ["is_group", "=", 0],
-        ["warehouse_type", "=", warehouse_type],
-      ],
-    }));
-  },
-  set_warehouse: function (frm) {
-    if (frm.doc.set_warehouse && frm.doc.custom_send_to_external_warehouse) {
-      frappe.call({
-        method:
-          "phoenix_erpnext.phoenix_erpnext.utils.utils.get_warehouse_address",
-        args: {
-          warehouse: frm.doc.set_warehouse,
-        },
-        callback: function (r) {
-          if (r.message) {
-            frm.set_value(
-              "custom_external_warehouse_address_display",
-              html2text(r.message)
-            );
-          }
-        },
-      });
-    } else {
-      frm.set_value("custom_external_warehouse_address_display", "");
-    }
   },
   //**client script: PO tax template selection based on cost center
   cost_center: function (frm) {
@@ -369,20 +332,4 @@ function fetch_contact_details(frm, contact_field, target_field) {
   } else {
     frm.set_value(target_field, "");
   }
-}
-
-function html2text(html) {
-    if (!html) return '';
-    
-    // Convert HTML to text and preserve whitespace
-    html = html
-        .replace(/<\/div>/gi, "<br></div>")     // replace end of blocks (case insensitive)
-        .replace(/<\/p>/gi, "<br></p>")         // replace end of paragraphs
-        .replace(/<br\s*\/?>/gi, "\n")          // handle <br>, <br/>, <br />
-        .replace(/<\/li>/gi, "<br></li>");      // handle list items if any
-    
-    const text = frappe.utils.html2text(html);
-    return text
-        .replace(/\n{3,}/g, "\n")             // remove excess newlines
-        .trim();                                // remove leading/trailing whitespace
 }

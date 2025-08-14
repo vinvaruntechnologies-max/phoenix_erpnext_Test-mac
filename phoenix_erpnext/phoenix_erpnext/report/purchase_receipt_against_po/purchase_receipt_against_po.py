@@ -51,7 +51,7 @@ def execute(filters=None):
         {
             "label": "Item Code",
             "fieldname": "item_code",
-            "fieldtype": "Link",
+            "fieldtype": "Data",
             "options": "Item",
             "width": 120,
         },

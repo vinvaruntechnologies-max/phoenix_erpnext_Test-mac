@@ -129,7 +129,7 @@ class CustomPurchaseReceipt(PurchaseReceipt):
                     cn_doc = frappe.get_doc("Control Number", cn_name)
 
                     if (
-                        len(cn_doc.control_number_activity) == 1
+                        len(cn_doc.control_number_activity) <= 1
                         and cn_doc.control_number_activity[0].child_row_name
                         == item.name
                     ):

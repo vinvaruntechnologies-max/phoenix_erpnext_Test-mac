@@ -169,7 +169,8 @@ fixtures = [
                     "Purchase invoice Approval V2",  # disabled
                     "Purchase Receipt Approval V2",  # disabled
                     "Purchase Receipt Approval V3",  # disabled
-                    "Purchase Receipt Approval V4",
+                    "Purchase Receipt Approval V4",  # disabled
+                    "Purchase Receipt Approval V5",
                     "Purchase invoice Approval V3",
                     "SO Approval V1",
                     "Stock Entry V1",  # disabled

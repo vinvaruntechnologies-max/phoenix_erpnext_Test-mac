@@ -57,24 +57,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-03-15 19:54:25.873228",
-  "name": "Pending Stores Review",
-  "style": "Warning",
-  "workflow_state_name": "Pending Stores Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-15 19:54:15.108669",
-  "name": "Pending Quality Review",
-  "style": "Info",
-  "workflow_state_name": "Pending Quality Review"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2025-05-25 11:37:43.356921",
   "name": "Pending Production Review",
   "style": "Warning",
@@ -133,5 +115,32 @@
   "name": "Draft",
   "style": "Danger",
   "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-08-14 14:19:31.864429",
+  "name": "AR Submitted",
+  "style": "Inverse",
+  "workflow_state_name": "AR Submitted"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-15 19:54:25.873228",
+  "name": "Pending Stores Review",
+  "style": "Warning",
+  "workflow_state_name": "Pending Stores Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-15 19:54:15.108669",
+  "name": "Pending Quality Review",
+  "style": "Info",
+  "workflow_state_name": "Pending Quality Review"
  }
 ]

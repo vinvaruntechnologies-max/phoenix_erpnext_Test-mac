@@ -34,11 +34,15 @@ frappe.query_reports["Purchase Receipt Against PO"] = {
     // Color code workflow state
     if (column.fieldname == "workflow_state") {
       if (value && value.includes("Draft")) {
-        value = `<span style="color: #ff9500; font-weight: bold;">${value}</span>`;
+        value = `<span style="color: #c82712ff; font-weight: bold;">${value}</span>`;
       } else if (value && value.includes("Approved")) {
         value = `<span style="color: #28a745; font-weight: bold;">${value}</span>`;
       } else if (value && value.includes("Quality Review")) {
         value = `<span style="color: #17a2b8; font-weight: bold;">${value}</span>`;
+      } else if (value && value.includes("Pending Stores Review")) {
+        value = `<span style="color: #d45f11ff; font-weight: bold;">${value}</span>`;
+      } else if (value && value.includes("AR Submitted")) {
+        value = `<span style="color: #3f4343ff; font-weight: bold;">${value}</span>`;
       }
     }
 
@@ -56,9 +60,9 @@ frappe.query_reports["Purchase Receipt Against PO"] = {
     // Highlight balance quantities
     if (column.fieldname == "balance_qty") {
       if (data.balance_qty > 0) {
-        value = `<span style="color: #dc3545; font-weight: bold;">${value}</span>`;
+        value = `<span style="color: #de293bff; font-weight: bold;">${value}</span>`;
       } else if (data.balance_qty == 0) {
-        value = `<span style="color: #28a745;">${value}</span>`;
+        value = `<span style="color: #11b638ff;">${value}</span>`;
       }
     }
 

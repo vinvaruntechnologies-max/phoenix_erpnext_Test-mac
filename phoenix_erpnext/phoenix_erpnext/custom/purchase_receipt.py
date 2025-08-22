@@ -42,9 +42,15 @@ def on_update(doc, method=None):
         "Assam - PBPL": "Stores Approver Assam - PBPL",
         "Assam - PL": "Stores Approver Assam - PL",
     }
+    qa_role_map = {
+        "Puducherry - PBPL": "QA Approver Puducherry - PBPL",
+        "Assam - PBPL": "QA Approver Assam - PBPL",
+        "Assam - PL": "QA Approver Assam - PL",
+    }
     pr_link = frappe.utils.get_url_to_form("Purchase Receipt", doc.name)
     if doc.workflow_state == "Pending Quality Review":
         qc_role = qc_role_map.get(cost_center)
+        qa_role = qa_role_map.get(cost_center)
         # Notify QC
         if qc_role:
             qc_subject = f"{get_env_prefix()} QC [Action]: QC Tests needed for Purchase Receipt: {doc.name} with status {doc.workflow_state}"
@@ -57,6 +63,18 @@ def on_update(doc, method=None):
                 f"<b>Supplier:</b> {doc.supplier}<br>"
             )
             send_notification(doc, qc_role, qc_subject, qc_message)
+
+        if qa_role:
+            qa_subject = f"{get_env_prefix()} QA [Info]: A Purchase Receipt is sent for QC tests {doc.name} with status {doc.workflow_state}"
+            qa_message = (
+                f"Hello QA Team,<br>"
+                f"FYI, QC team should raise the RM / PM COA for the required items W.R.T. this receipt and approve this to load the items balance into the stock ledger<br>"
+                f"<b>Purchase Receipt:</b> <a href='{pr_link}' target='_blank'>{doc.name}</a><br>"
+                f"<b>Status:</b> {doc.workflow_state}<br>"
+                f"<b>Company:</b> {doc.company}<br>"
+                f"<b>Supplier:</b> {doc.supplier}<br>"
+            )
+            send_notification(doc, qa_role, qa_subject, qa_message)
 
     if doc.workflow_state == "Pending Stores Review":
         stores_role = stores_role_map.get(cost_center)

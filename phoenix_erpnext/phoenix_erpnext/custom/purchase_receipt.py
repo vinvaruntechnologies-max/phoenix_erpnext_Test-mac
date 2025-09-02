@@ -9,7 +9,11 @@ from phoenix_erpnext.phoenix_erpnext.utils.utils import (
 def before_insert(doc, method=None):
     if doc.amended_from:
         doc.custom_notified_statuses = json.dumps(
-            ["Pending Quality Review", "Pending Stores Review"]
+            [
+                "Pending Quality Review",
+                "Pending Stores Review",
+                "Pending Purchase Review",
+            ]
         )
 
 
@@ -90,6 +94,19 @@ def on_update(doc, method=None):
                 f"<b>Supplier:</b> {doc.supplier}<br>"
             )
             send_notification(doc, stores_role, stores_subject, stores_message)
+
+    if doc.workflow_state == "Pending Purchase Review":
+        # Notify Stores Incharge
+        purchase_subject = f"{get_env_prefix()} Purchase [Action]: Purchase Review needed for Purchase Receipt: {doc.name} with status {doc.workflow_state}"
+        purchase_message = (
+            f"Hello,<br>"
+            f"Purchase user has raised the Purchase Receipt most likely for <b>cylinder</b> and its in Draft stage, kindly review and take action to approve.<br>"
+            f"<b>Purchase Receipt:</b> <a href='{pr_link}' target='_blank'>{doc.name}</a><br>"
+            f"<b>Status:</b> {doc.workflow_state}<br>"
+            f"<b>Company:</b> {doc.company}<br>"
+            f"<b>Supplier:</b> {doc.supplier}<br>"
+        )
+        send_notification(doc, "Purchase Approver", purchase_subject, purchase_message)
 
     # After sending notifications
     if current_status in notified_statuses:

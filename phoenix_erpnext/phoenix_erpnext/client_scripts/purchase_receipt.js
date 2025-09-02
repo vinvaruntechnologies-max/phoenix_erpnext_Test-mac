@@ -24,7 +24,7 @@ frappe.ui.form.on("Purchase Receipt", {
         ["company", "=", frm.doc.company],
         ["is_group", "=", 0],
         ["is_rejected_warehouse", "=", 0],
-        ["warehouse_type", "=", "Purchase"],
+        ["warehouse_type", "in", ["Purchase", "External"]],
       ],
     }));
 

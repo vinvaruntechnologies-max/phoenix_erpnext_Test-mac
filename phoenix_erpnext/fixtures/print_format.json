@@ -34,9 +34,11 @@
   "print_designer_template_app": "print_designer",
   "print_format_builder": 0,
   "print_format_builder_beta": 1,
+  "print_format_for": null,
   "print_format_type": "Jinja",
   "raw_commands": null,
   "raw_printing": 0,
+  "report": null,
   "show_section_headings": 0,
   "standard": "No"
  },
@@ -75,9 +77,11 @@
   "print_designer_template_app": "print_designer",
   "print_format_builder": 1,
   "print_format_builder_beta": 0,
+  "print_format_for": null,
   "print_format_type": "Jinja",
   "raw_commands": null,
   "raw_printing": 0,
+  "report": null,
   "show_section_headings": 0,
   "standard": "No"
  },
@@ -116,9 +120,11 @@
   "print_designer_template_app": "print_designer",
   "print_format_builder": 0,
   "print_format_builder_beta": 0,
+  "print_format_for": null,
   "print_format_type": "Jinja",
   "raw_commands": null,
   "raw_printing": 0,
+  "report": null,
   "show_section_headings": 0,
   "standard": "No"
  }

@@ -389,6 +389,113 @@ def create_old_series_control_numbers():
         "log": logs,
     }
 
+def update_all_uom_references(item_code, new_stock_uom):
+    """
+    Updates Stock UOM for the given item across all key doctypes.
+    WARNING: Run this only after taking a full database backup.
+    not handled:
+    tabSales Order Item
+    tabDelivery Note Item
+    tabSales Invoice Item
+    tabMaterial Request Item
+    tabStock Entry Detail
+    """
+    logs = []
+    # --- Step 1: Update Bin ---
+    bins = frappe.get_all("Bin", filters={"item_code": item_code}, pluck="name")
+    for bin_name in bins:
+        frappe.db.set_value("Bin", bin_name, "stock_uom", new_stock_uom)
+    logs.append(f"✅ Updated {len(bins)} Bin records.")
+
+    # --- Step 2: Update Stock Ledger Entry ---
+    sle_count = frappe.db.count("Stock Ledger Entry", {"item_code": item_code})
+    if sle_count:
+        frappe.db.sql("""
+            UPDATE `tabStock Ledger Entry`
+            SET stock_uom = %s
+            WHERE item_code = %s
+        """, (new_stock_uom, item_code))
+        logs.append(f"✅ Updated {sle_count} Stock Ledger Entries.")
+
+    # --- Step 3: Update Item Price ---
+    item_prices = frappe.db.count("Item Price", {"item_code": item_code})
+    if item_prices:
+        frappe.db.sql("""
+            UPDATE `tabItem Price`
+            SET uom = %s
+            WHERE item_code = %s
+        """, (new_stock_uom, item_code))
+        logs.append(f"✅ Updated {item_prices} Item Price records.")
+
+    # --- Step 4: Update Purchase Receipts ---
+    pr_items = frappe.db.count("Purchase Receipt Item", {"item_code": item_code})
+    if pr_items:
+        frappe.db.sql("""
+            UPDATE `tabPurchase Receipt Item`
+            SET uom = %s, stock_uom = %s
+            WHERE item_code = %s
+        """, (new_stock_uom, new_stock_uom, item_code))
+        logs.append(f"✅ Updated {pr_items} Purchase Receipt Items.")
+
+    # --- Step 5: Update Purchase Invoices ---
+    pi_items = frappe.db.count("Purchase Invoice Item", {"item_code": item_code})
+    if pi_items:
+        frappe.db.sql("""
+            UPDATE `tabPurchase Invoice Item`
+            SET uom = %s, stock_uom = %s
+            WHERE item_code = %s
+        """, (new_stock_uom, new_stock_uom, item_code))
+        logs.append(f"✅ Updated {pi_items} Purchase Invoice Items.")
+
+    # --- Step 6: Update Purchase Orders ---
+    po_items = frappe.db.count("Purchase Order Item", {"item_code": item_code})
+    if po_items:
+        frappe.db.sql("""
+            UPDATE `tabPurchase Order Item`
+            SET uom = %s, stock_uom = %s
+            WHERE item_code = %s
+        """, (new_stock_uom, new_stock_uom, item_code))
+        logs.append(f"✅ Updated {po_items} Purchase Order Items.")
+
+    cn_items = frappe.db.count("Control Number", {"item_code": item_code})
+    if cn_items:
+        frappe.db.sql("""
+            UPDATE `tabControl Number`
+            SET item_uom = %s
+            WHERE item_code = %s
+        """, (new_stock_uom, item_code))
+        logs.append(f"✅ Updated {cn_items} Control Numbers.")
+
+    #! sr not reqd as no uom
+    # # --- Step 7: Update Stock Reconciliation ---
+    # sr_items = frappe.db.count("Stock Reconciliation Item", {"item_code": item_code})
+    # if sr_items:
+    #     frappe.db.sql("""
+    #         UPDATE `tabStock Reconciliation Item`
+    #         SET uom = %s, stock_uom = %s
+    #         WHERE item_code = %s
+    #     """, (new_stock_uom, new_stock_uom, item_code))
+    #      logs.append(f"✅ Updated {sr_items} Stock Reconciliation Items.")
+
+    # --- Step 8: Update Item Master (last, after dependencies) ---
+    # frappe.db.sql("""
+    #     UPDATE `tabItem`
+    #     SET stock_uom = %s, uom = %s
+    #     WHERE name = %s
+    # """, (new_stock_uom, new_stock_uom, item_code))
+
+    # --- Commit all changes ---
+    frappe.db.commit()
+    logs.append(f"🎯 All references updated for item {item_code} to UOM '{new_stock_uom}'. You can now safely change Default UOM.")
+
+    save_fix_logs_to_custom_doctype(
+        "Item UOM changed in all reference transactions", logs
+    )
+    return {
+        "status": "success",
+        "log": logs,
+    }
+
 
 #! Run the below script only once as a migration or fix as it will mess up if run mutiple tries due to replacing logic
 # @frappe.whitelist()
@@ -404,3 +511,7 @@ def create_old_series_control_numbers():
 # @frappe.whitelist()
 # def run_old_series_cn_script():
 #     return create_old_series_control_numbers()
+
+@frappe.whitelist()
+def fix_item_uom_including_dependancies(item_code, new_stock_uom):
+     return update_all_uom_references(item_code, new_stock_uom)

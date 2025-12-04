@@ -1,4 +1,5 @@
 import frappe
+from frappe import _
 import json
 from phoenix_erpnext.phoenix_erpnext.custom.helper import (
     load_exploded_se_items,
@@ -24,9 +25,10 @@ def before_insert(doc, method=None):
                 "Approved",
             ]
         )
-    
+
     if doc.stock_entry_type == "Manufacture":
         doc.inspection_required = 1
+
 
 def on_update(doc, method=None):
     if doc.stock_entry_type != "Manufacture":
@@ -78,7 +80,7 @@ def on_update(doc, method=None):
         frappe.throw(
             "FG / SFG warehouse not found in Stock Entry, recheck the items table as per correct format else contact support"
         )
-    
+
     # warehouse_type check for billing notif.
     warehouse_type = frappe.db.get_value("Warehouse", fg_warehouse, "warehouse_type")
 
@@ -162,6 +164,216 @@ def on_update(doc, method=None):
 
 # call the method which will load the exploded items table in stock entry based on the batch and qty
 def before_validate(doc, method=None):
+    # Run only for Repack
+
+    def checked_label(flag):
+        # Convert 0/1 or False/True to user-friendly label
+        return _("Checked") if flag else _("Unchecked")
+
+    # Run only for Repack
+    if doc.purpose == "Repack":
+        items = doc.items or []
+
+        # 1. Only 2 rows allowed
+        if len(items) != 2:
+            frappe.throw(
+                _(
+                    "Exactly 2 rows must be present in the Items table for Repack entries."
+                )
+            )
+
+        row1, row2 = items[0], items[1]
+
+        # 2. s_warehouse only in row 1, t_warehouse only in row 2, both same
+
+        # Row 1 checks
+        if not row1.s_warehouse:
+            frappe.throw(_("Row 1 must have a Source Warehouse."))
+
+        if row1.t_warehouse:
+            frappe.throw(
+                _(
+                    "Row 1 should not have a Target Warehouse."
+                    "Please clear the Target Warehouse in Row 1."
+                )
+            )
+
+        # Row 2 checks
+        if not row2.t_warehouse:
+            frappe.throw(_("Row 2 must have a Target Warehouse."))
+
+        if row2.s_warehouse:
+            frappe.throw(
+                _(
+                    "Row 2 should not have a Source Warehouse."
+                    "Please clear the Source Warehouse in Row 2."
+                )
+            )
+
+        # Warehouses must match
+        if row1.s_warehouse != row2.t_warehouse:
+            frappe.throw(
+                _(
+                    "Source Warehouse in Row 1 and Target Warehouse in Row 2 must be the same.<br><br>"
+                    "Row 1 - Source Warehouse: {0}<br>"
+                    "Row 2 - Target Warehouse: {1}"
+                ).format(row1.s_warehouse, row2.t_warehouse)
+            )
+
+        # 3. qty and UOM should be same in both rows
+
+        if row1.uom != row2.uom:
+            frappe.throw(
+                _(
+                    "UOM must be the same in both rows.<br><br>"
+                    "Row 1 - Item {0}: UOM {1}<br>"
+                    "Row 2 - Item {2}: UOM {3}"
+                ).format(row1.item_code, row1.uom, row2.item_code, row2.uom)
+            )
+
+        if row1.qty != row2.qty:
+            frappe.throw(
+                _(
+                    "Quantity must be the same in both rows.<br><br>"
+                    "Row 1 - Item {0}: Qty {1}<br>"
+                    "Row 2 - Item {2}: Qty {3}"
+                ).format(row1.item_code, row1.qty, row2.item_code, row2.qty)
+            )
+
+        # 4. Default UOM, has_batch_no, has_expiry_date, and quality inspection settings must match
+
+        item_codes = [row1.item_code, row2.item_code]
+        item_map = {
+            d.name: d
+            for d in frappe.get_all(
+                "Item",
+                filters={"name": ["in", item_codes]},
+                fields=[
+                    "name",
+                    "stock_uom",
+                    "has_batch_no",
+                    "has_expiry_date",
+                    "inspection_required_before_purchase",  # QI before purchase
+                    "item_group",
+                    "gst_hsn_code",
+                ],
+                as_list=False,
+            )
+        }
+
+        item1 = item_map.get(row1.item_code)
+        item2 = item_map.get(row2.item_code)
+
+        if not item1 or not item2:
+            frappe.throw(_("Both items must exist in the Item master."))
+
+        # Default UOM
+        if item1.stock_uom != item2.stock_uom:
+            frappe.throw(
+                _(
+                    "Default UOM (Stock UOM) must be the same for both items.<br><br>"
+                    "{0}: {1}<br>"
+                    "{2}: {3}"
+                ).format(
+                    item1.name,
+                    item1.stock_uom,
+                    item2.name,
+                    item2.stock_uom,
+                )
+            )
+
+        # Item Group
+        if item1.item_group != item2.item_group:
+            frappe.throw(
+                _(
+                    "Item Group must be the same for both items.<br><br>"
+                    "{0}: {1}<br>"
+                    "{2}: {3}"
+                ).format(
+                    item1.name,
+                    item1.item_group,
+                    item2.name,
+                    item2.item_group,
+                )
+            )
+
+        # HSN/SAC – if not set, show 'Not Set'
+        hsn1 = item1.gst_hsn_code or _("Not Set")
+        hsn2 = item2.gst_hsn_code or _("Not Set")
+
+        if hsn1 != hsn2:
+            frappe.throw(
+                _(
+                    "HSN/SAC Code must be the same for both items.<br><br>"
+                    "{0}: {1}<br>"
+                    "{2}: {3}"
+                ).format(
+                    item1.name,
+                    hsn1,
+                    item2.name,
+                    hsn2,
+                )
+            )
+
+        # Has Batch
+        batch1 = checked_label(item1.has_batch_no)
+        batch2 = checked_label(item2.has_batch_no)
+
+        if item1.has_batch_no != item2.has_batch_no:
+            frappe.throw(
+                _(
+                    "Has Batch setting must be the same for both items.<br><br>"
+                    "{0}: {1}<br>"
+                    "{2}: {3}"
+                ).format(
+                    item1.name,
+                    batch1,
+                    item2.name,
+                    batch2,
+                )
+            )
+
+        # Has Expiry
+        exp1 = checked_label(item1.has_expiry_date)
+        exp2 = checked_label(item2.has_expiry_date)
+
+        if item1.has_expiry_date != item2.has_expiry_date:
+            frappe.throw(
+                _(
+                    "Has Expiry Date setting must be the same for both items.<br><br>"
+                    "{0}: {1}<br>"
+                    "{2}: {3}"
+                ).format(
+                    item1.name,
+                    exp1,
+                    item2.name,
+                    exp2,
+                )
+            )
+
+        # Quality Inspection before Purchase
+        qi1 = checked_label(item1.inspection_required_before_purchase)
+        qi2 = checked_label(item2.inspection_required_before_purchase)
+
+        if (
+            item1.inspection_required_before_purchase
+            != item2.inspection_required_before_purchase
+        ):
+            frappe.throw(
+                _(
+                    "Quality Inspection Required Before Purchase must be the same for both items.<br><br>"
+                    "{0}: {1}<br>"
+                    "{2}: {3}"
+                ).format(
+                    item1.name,
+                    qi1,
+                    item2.name,
+                    qi2,
+                )
+            )
+
+        # Stop here for Repack
+        return
     # If manual selection is ON, skip auto loading
     if doc.get("custom_select_arn_manually"):
         return

@@ -26,7 +26,7 @@ def before_insert(doc, method=None):
             ]
         )
 
-    if doc.stock_entry_type == "Manufacture":
+    if doc.stock_entry_type in ["Manufacture","Repack"]:
         doc.inspection_required = 1
 
 
